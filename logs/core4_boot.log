@@ -1,0 +1,1456 @@
+----- <ENTER> -----
+
+System Bootstrap, Version 15.0(1r)M16, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 2012 by cisco Systems, Inc.
+
+Total memory size = 512 MB - On-board = 512 MB, DIMM0 = 0 MB
+
+----- wait WAIT:3 -----
+CISCO2921/K9 platform with 524288 Kbytes of main memory
+Main memory is configured to 72/-1(On-board/DIMM0) bit mode with ECC enabled
+
+
+Readonly ROMMON initialized
+
+----- enable -----
+program load complete, entry point: 0x80803000, size: 0x1b340
+program load complete, entry point: 0x80803000, size: 0x1b340
+
+
+----- wait WAIT:175 -----
+
+IOS Image Load Test 
+___________________ 
+Digitally Signed Release Software 
+program load complete, entry point: 0x81000000, size: 0x5d736b0
+Self decompressing the image : ######################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################### [OK]
+
+Smart Init is enabled
+smart init is sizing iomem
+                 TYPE      MEMORY_REQ
+               PVDM 0      0x00200000
+    Onboard devices &
+         buffer pools      0x0228F000 
+-----------------------------------------------
+               TOTAL:      0x0248F000
+
+Rounded IOMEM up to: 40Mb.
+Using 7 percent iomem. [40Mb/512Mb]
+
+              Restricted Rights Legend
+
+Use, duplication, or disclosure by the Government is
+subject to restrictions as set forth in subparagraph
+(c) of the Commercial Computer Software - Restricted
+Rights clause at FAR sec. 52.227-19 and subparagraph
+(c) (1) (ii) of the Rights in Technical Data and Computer
+Software clause at DFARS sec. 252.227-7013.
+
+           cisco Systems, Inc.
+           170 West Tasman Drive
+           San Jose, California 95134-1706
+
+
+
+Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M), Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Wed 07-Nov-12 14:08 by prod_rel_team
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+Cisco CISCO2921/K9 (revision 1.0) with 483328K/40960K bytes of memory.
+Processor board ID FCZ171160GH
+3 Gigabit Ethernet interfaces
+1 terminal line
+DRAM configuration is 64 bits wide with parity enabled.
+255K bytes of non-volatile configuration memory.
+250880K bytes of ATA System CompactFlash 0 (Read/Write)
+
+
+
+Press RETURN to get started!
+
+
+*Jan  2 00:00:03.775: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c2900 Next reboot level = ipbasek9 and License = ipbasek9
+*Jan  2 00:00:03.911: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c2900 Next reboot level = uck9 and License = uck9
+*Dec  9 03:16:37.639: %IFMGR-7-NO_IFINDEX_FILE: Unable to open nvram:/ifIndex-table No such file or directory
+*Dec  9 03:16:37.643: c3600_scp_set_dstaddr2_idb(184)add = 80 name is Embedded-Service-Engine0/0
+*Dec  9 03:16:44.571: 
+-----------------------------------------------------------------------
+Cisco Configuration Professional (Cisco CP) is installed on this device. 
+This feature requires the one-time use of the username "cisco" with the 
+password "cisco". These default credentials have a privilege level of 15.
+ 
+YOU MUST USE CISCO CP or the CISCO IOS CLI TO CHANGE THESE  PUBLICLY-KNOWN 
+CREDENTIALS
+
+Here are the Cisco IOS commands.
+
+username <myuser>  privilege 15 secret 0 <mypassword>
+no username cisco
+
+Repla%PVDM-6-UNSUPPORTED: Codec G.723 is not supported on PVDM3.
+*Dec  9 03:16:47.283: Platform value is 194
+*Dec  9 03:16:49.871: %LINEPROTO-5-UPDOWN: Line protocol on Interface VoIP-Null0, changed state to up
+*Dec  9 03:16:49.871: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to down
+*Dec  9 03:16:49.871: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state toce <myuser> and <mypassword> with the username and password you want 
+to use. 
+
+IF YOU DO NOT CHANGE THE PUBLICLY-KNOWN CREDENTIALS, YOU WILL NOT BE ABLE 
+TO LOG INTO THE DEVICE AGAIN AFTER YOU HAVE LOGGED OFF.
+ 
+For more information about Cisco CP please follow the instructions in the 
+QUICK START GUIDE for your router or go to http://www.cisco.com/go/ciscocp 
+-----------------------------------------------------------------------
+
+
+User Access Verification
+
+Username:  down
+*Dec  9 03:16:49.871: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to down
+*Dec  9 03:16:51.079: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to down
+*Dec  9 03:16:51.079: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down
+*Dec  9 03:16:51.079: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to down
+*Dec  9 03:16:52.199: %SYS-5-CONFIG_I: Configured from memory by console
+*Dec  9 03:16:54.199: %LINK-5-CHANGED: Interface Embedded-Service-Engine0/0, changed state to administratively down
+*Dec  9 03:16:54.199: %LINK-5-CHANGED: Interface GigabitEthernet0/1, changed state to administratively down
+*Dec  9 03:16:54.203: %LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+*Dec  9 03:16:55.307: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M), Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Wed 07-Nov-12 14:08 by prod_rel_team
+*Dec  9 03:16:55.347: %SNMP-5-COLDSTART: SNMP agent on host yourname is undergoing a cold start
+*Dec  9 03:16:55.963: %SYS-6-BOOTTIME: Time taken to reboot after reload = 433662016 seconds
+*Dec  9 03:16:56.579: %SSH-5-ENABLED: SSH 1.99 has been enabled
+*Dec  9 03:16:56.583: %LINEPROTO-5-UPDOWN: Line protocol on Interface Embedded-Service-Engine0/0, changed state to down
+*Dec  9 03:17:22.123: %DSPRM-5-UPDOWN: DSP 1 in slot 0, changed state to up
+% Username:  timeout expired!
+Username: 
+% Username:  timeout expired!
+Username: 
+% Username:  timeout expired!
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+yourname con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+
+
+
+
+
+
+----- <ENTER> -----
+
+-----------------------------------------------------------------------
+Cisco Configuration Professional (Cisco CP) is installed on this device. 
+This feature requires the one-time use of the username "cisco" with the 
+password "cisco". These default credentials have a privilege level of 15.
+ 
+YOU MUST USE CISCO CP or the CISCO IOS CLI TO CHANGE THESE  PUBLICLY-KNOWN 
+CREDENTIALS
+
+Here are the Cisco IOS commands.
+
+username <myuser>  privilege 15 secret 0 <mypassword>
+no username cisco
+
+Replace <myuser> and <mypassword> with the username and password you want 
+to use. 
+
+IF YOU DO NOT CHANGE THE PUBLICLY-KNOWN CREDENTIALS, YOU WILL NOT BE ABLE 
+TO LOG INTO THE DEVICE AGAIN AFTER YOU HAVE LOGGED OFF.
+ 
+For more information about Cisco CP please follow the instructions in the 
+QUICK START GUIDE for your router or go to http://www.cisco.com/go/ciscocp 
+-----------------------------------------------------------------------
+
+
+User Access Verification
+
+Username: 
+----- <ENTER> -----
+
+Username: 
+----- cisco -----
+cisco
+Password: 
+----- cisco -----
+
+% Password expiration warning.
+-----------------------------------------------------------------------
+ 
+Cisco Configuration Professional (Cisco CP) is installed on this device 
+and it provides the default username "cisco" for  one-time use. If you have 
+already used the username "cisco" to login to the router and your IOS image 
+supports the "one-time" user option, then this username has already expired. 
+You will not be able to login to the router with this username after you exit 
+this session.
+ 
+It is strongly suggested that you create a new username with a privilege level 
+of 15 using the following command.
+ 
+username <myuser> privilege 15 secret 0 <mypassword>
+ 
+Replace <myuser> and <mypassword> with the username and password you want to 
+use.
+ 
+-----------------------------------------------------------------------
+
+yourname#
+----- enable -----
+enable
+yourname#
+----- show version | include IOS|Processor|Configuration register -----
+show version | include IOS|Processor|Configuration register
+Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M), Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+Processor board ID FCZ171160GH
+Configuration register is 0x2102
+yourname#
+----- show license feature | include securityk9 -----
+show license feature | include securityk9
+securityk9               yes          yes         no             no       yes        
+yourname#
+----- show environment all -----
+show environment all
+SYSTEM POWER SUPPLY STATUS
+==========================
+ Internal Power Supply  Type: AC
+ Internal Power Supply  12V Output Status: Normal
+
+ External Redundant Power Supply is absent or powered off
+
+SYSTEM FAN STATUS
+=================
+ Fan 1 OK, Low speed setting
+ Fan 2 OK, Low speed setting
+ Fan 3 OK, Low speed setting
+ Fan 4 OK, Low speed setting
+
+SYSTEM TEMPERATURE STATUS
+=========================
+ Intake Left temperature: 17 Celsius, Normal
+ Intake Right temperature: 17 Celsius, Normal
+ Exhaust Left temperature: 22 Celsius, Normal
+ Exhaust Right temperature: 20 Celsius, Normal
+ CPU temperature: 44 Celsius, Normal
+ Power Supply Unit temperature: 35 Celsius, Normal
+
+          REAL TIME CLOCK BATTERY STATUS
+==============================
+ Battery OK (checked at power up)
+
+SYSTEM POWER
+===============
+ Motherboard Components Power consumption = 60.2 W
+ Total System Power consumption is: 60.2 W
+
+ Environmental information last updated 00:00:21 ago
+
+yourname#
+----- show clock -----
+show clock
+*03:20:01.423 UTC Wed Dec 9 2026
+yourname#
+----- show run -----
+show run
+Building configuration...
+
+
+Current configuration : 5343 bytes
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname yourname
+!
+boot-start-marker
+boot-end-marker
+!
+!
+logging buffered 51200 warnings
+!
+no aaa new-model
+!
+ip cef
+!
+!
+!
+ip dhcp excluded-address 10.10.10.1
+          !
+ip dhcp pool ccp-pool
+ import all
+ network 10.10.10.0 255.255.255.248
+ default-router 10.10.10.1 
+ lease 0 2
+!
+!
+!
+ip domain name yourdomain.com
+no ipv6 cef
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-895707419
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-895707419
+ revocation-check none
+ rsakeypair TP-self-signed-895707419
+          !
+!
+crypto pki certificate chain TP-self-signed-895707419
+ certificate self-signed 01
+  30820229 30820192 A0030201 02020101 300D0609 2A864886 F70D0101 05050030 
+  30312E30 2C060355 04031325 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 38393537 30373431 39301E17 0D313330 33313232 31333533 
+  305A170D 32303031 30313030 30303030 5A303031 2E302C06 03550403 1325494F 
+  532D5365 6C662D53 69676E65 642D4365 72746966 69636174 652D3839 35373037 
+  34313930 819F300D 06092A86 4886F70D 01010105 0003818D 00308189 02818100 
+  98DDD97C DC1049EE E3A66E25 F5CB75AB 971B0E7D A76144D3 DF3A1436 2699F401 
+  476EC6F2 B81CA681 60AC65B2 2C5DB64E 86D0B173 9A5A5126 12010113 553531D2 
+  5F61647B 4D053303 C68B8DD7 7896CF3C FDA09B85 158FF819 600076F7 4B69326A 
+  0399091F F8642B02 709AEC8D C52EBF4D 50B81AB1 692EF659 57BF40AB 07B06C2F 
+  02030100 01A35330 51300F06 03551D13 0101FF04 05300301 01FF301F 0603551D 
+  23041830 1680145C C918DB26 C6E02CA7 9EAFB99D BC3EA40B FBE89F30 1D060355 
+  1D0E0416 04145CC9 18DB26C6 E02CA79E AFB99DBC 3EA40BFB E89F300D 06092A86 
+  4886F70D 01010505 00038181 004A4680 8527CB4C 2E8D53B4 D834CC87 BDC5CFA7 
+  76D7B6E2 B5DFCF4C 8528872B 70481027 613AC8D3 BBC16910 5AD92BB9 AAFE9B62 
+  EA68CF9A 6258A081 CCF15974 17E5A3B0 1C299DDD 17034D7D 1FD43F1F A0E22274 
+  D03D7FE5 06BEDA21 0B678139 16726A43 447DC684 413E9736 E75873FD 4731B2B2 
+  AEF6C01F B9EF55DC 46141BCD 39
+  	quit
+          voice-card 0
+!
+!
+!
+!
+!
+!
+!
+!
+license udi pid CISCO2921/K9 sn FCZ171160GH
+hw-module pvdm 0/0
+!
+!
+!
+!
+redundancy
+!
+!
+csdb tcp synwait-time 30
+csdb tcp idle-time 3600
+csdb tcp finwait-time 5
+csdb tcp reassembly max-memory 1024
+csdb tcp reassembly max-queue-length 16
+          csdb udp idle-time 30
+csdb icmp idle-time 10
+csdb session max-session 65535
+!
+!
+!
+!
+interface Embedded-Service-Engine0/0
+ no ip address
+ shutdown
+!
+interface GigabitEthernet0/0
+ description $ETH-LAN$$ETH-SW-LAUNCH$$INTF-INFO-GE 0/0$
+ ip address 10.10.10.1 255.255.255.248
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+          interface GigabitEthernet0/2
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+!
+ip http server
+ip http access-class 23
+ip http authentication local
+ip http secure-server
+ip http timeout-policy idle 60 life 86400 requests 10000
+!
+!
+access-list 23 permit 10.10.10.0 0.0.0.7
+!
+!
+!
+control-plane
+!
+ !
+ !
+           !
+!
+!
+!
+mgcp profile default
+!
+!
+!
+!
+!
+gatekeeper
+ shutdown
+!
+!
+banner exec ^C
+% Password expiration warning.
+-----------------------------------------------------------------------
+ 
+Cisco Configuration Professional (Cisco CP) is installed on this device 
+and it provides the default username "cisco" for  one-time use. If you have 
+already used the username "cisco" to login to the router and your IOS image 
+supports the "one-time" user option, then this username has already expired. 
+You will not be able to login to the router with this username after you exit 
+          this session.
+ 
+It is strongly suggested that you create a new username with a privilege level 
+of 15 using the following command.
+ 
+username <myuser> privilege 15 secret 0 <mypassword>
+ 
+Replace <myuser> and <mypassword> with the username and password you want to 
+use.
+ 
+-----------------------------------------------------------------------
+^C
+banner login ^C
+-----------------------------------------------------------------------
+Cisco Configuration Professional (Cisco CP) is installed on this device. 
+This feature requires the one-time use of the username "cisco" with the 
+password "cisco". These default credentials have a privilege level of 15.
+ 
+YOU MUST USE CISCO CP or the CISCO IOS CLI TO CHANGE THESE  PUBLICLY-KNOWN 
+CREDENTIALS
+
+Here are the Cisco IOS commands.
+
+          
+username <myuser>  privilege 15 secret 0 <mypassword>
+no username cisco
+
+Replace <myuser> and <mypassword> with the username and password you want 
+to use. 
+
+IF YOU DO NOT CHANGE THE PUBLICLY-KNOWN CREDENTIALS, YOU WILL NOT BE ABLE 
+TO LOG INTO THE DEVICE AGAIN AFTER YOU HAVE LOGGED OFF.
+ 
+For more information about Cisco CP please follow the instructions in the 
+QUICK START GUIDE for your router or go to http://www.cisco.com/go/ciscocp 
+-----------------------------------------------------------------------
+^C
+!
+line con 0
+ login local
+line aux 0
+line 2
+ no activation-character
+ no exec
+ transport preferred none
+ transport input all
+           transport output pad telnet rlogin lapb-ta mop udptn v120 ssh
+ stopbits 1
+line vty 0 4
+ access-class 23 in
+ privilege level 15
+ login local
+ transport input telnet ssh
+line vty 5 15
+ access-class 23 in
+ privilege level 15
+ login local
+ transport input telnet ssh
+!
+scheduler allocate 20000 1000
+!
+end
+
+yourname#
+----- dir flash0: -----
+dir flash0:
+Directory of flash0:/
+
+    1  -rw-    97991400  Mar 12 2013 21:20:00 +00:00  c2900-universalk9-mz.SPA.152-4.M2.bin
+    2  -rw-        3064  Mar 12 2013 21:29:00 +00:00  cpconfig-29xx.cfg
+    3  drw-           0  Mar 12 2013 21:29:30 +00:00  ccpexp
+  239  -rw-        2464  Mar 12 2013 21:31:12 +00:00  home.shtml
+
+256487424 bytes total (156315648 bytes free)
+yourname#
+----- write erase -----
+write erase
+Erasing the nvram filesystem will remove all configuration files! Continue? [confirm]
+----- wait WAIT:3 -----
+
+[OK]
+Erase of nvram: complete
+yourname#
+*Dec  9 03:21:08.311: %SYS-7-NV_BLOCK_INIT: Initialized the geometry of nvram
+----- reload -----
+reload
+
+System configuration has been modified. Save? [yes/no]: 
+----- no -----
+no
+Proceed with reload? [confirm]
+----- wait WAIT:5 -----
+
+
+*Dec  9 03:21:26.415: %SYS-5-RELOAD: Reload requested by cisco on console. Reload Reason: Reload Command.
+----- wait WAIT:175 -----
+
+System Bootstrap, Version 15.0(1r)M16, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 2012 by cisco Systems, Inc.
+
+Total memory size = 512 MB - On-board = 512 MB, DIMM0 = 0 MB
+CISCO2921/K9 platform with 524288 Kbytes of main memory
+Main memory is configured to 72/-1(On-board/DIMM0) bit mode with ECC enabled
+
+
+Readonly ROMMON initialized
+program load complete, entry point: 0x80803000, size: 0x1b340
+program load complete, entry point: 0x80803000, size: 0x1b340
+
+
+IOS Image Load Test 
+___________________ 
+Digitally Signed Release Software 
+program load complete, entry point: 0x81000000, size: 0x5d736b0
+Self decompressing the image : ######################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################### [OK]
+
+Smart Init is enabled
+smart init is sizing iomem
+                 TYPE      MEMORY_REQ
+               PVDM 0      0x00200000
+    Onboard devices &
+         buffer pools      0x0228F000 
+-----------------------------------------------
+               TOTAL:      0x0248F000
+
+Rounded IOMEM up to: 40Mb.
+Using 7 percent iomem. [40Mb/512Mb]
+
+              Restricted Rights Legend
+
+Use, duplication, or disclosure by the Government is
+subject to restrictions as set forth in subparagraph
+(c) of the Commercial Computer Software - Restricted
+Rights clause at FAR sec. 52.227-19 and subparagraph
+(c) (1) (ii) of the Rights in Technical Data and Computer
+Software clause at DFARS sec. 252.227-7013.
+
+           cisco Systems, Inc.
+           170 West Tasman Drive
+           San Jose, California 95134-1706
+
+
+
+Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M), Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Wed 07-Nov-12 14:08 by prod_rel_team
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+Cisco CISCO2921/K9 (revision 1.0) with 483328K/40960K bytes of memory.
+Processor board ID FCZ171160GH
+3 Gigabit Ethernet interfaces
+1 terminal line
+DRAM configuration is 64 bits wide with parity enabled.
+255K bytes of non-volatile configuration memory.
+250880K bytes of ATA System CompactFlash 0 (Read/Write)
+
+
+         --- System Configuration Dialog ---
+
+Would you like to enter the initial configuration dialog? [yes/no]: 
+----- <ENTER> -----
+
+% Please answer 'yes' or 'no'.
+Would you like to enter the initial configuration dialog? [yes/no]: 
+----- no -----
+no
+----- wait WAIT:3 -----
+
+
+
+Press RETURN to get started!
+
+
+----- show run | include hostname -----
+%PVDM-6-UNSUPPORTED: Codec G.723 is not supported on PVDM3.
+*Dec  9 03:23:22.271: Platform value is 194
+*Dec  9 03:23:24.907: %LINEPROTO-5-UPDOWN: Line protocol on Interface VoIP-Null0, changed state to up
+*Dec  9 03:23:24.907: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to down
+*Dec  9 03:23:24.907: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down
+*Dec  9 03:23:24.907: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to down
+*Dec  9 03:23:26.119: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, cha659: %LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to administratively down
+*Dec  9 03:24:48.663: %LINK-5-CHANGED: Interface GigabitEthernet0/1, changed state to administratively down
+*Dec  9 03:24:48.663: %LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+*Dec  9 03:24:49.659: %LINEPROTO-5-UPDOWN: Line protocol on Interface Embedded-Service-Engine0/0, changed state to down
+*Dec  9 03:24:55.971: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C
+----- wait WAIT:4 -----
+2900 Software (C2900-UNIVERSALK9-M), Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Wed 07-Nov-12 14:08 by prod_rel_team
+*Dec  9 03:24:56.031: %SNMP-5-COLDSTART: SNMP agent on host Router is undergoing a cold start
+*Dec  9 03:24:56.643: %SYS-6-BOOTTIME: Time taken to reboot after reload =  211 seconds
+----- <ENTER> -----
+
+Router>
+----- wait WAIT:3 -----
+
+*Dec  9 03:25:22.239: %DSPRM-5-UPDOWN: DSP 1 in slot 0, changed state to up
+----- enable -----
+enable
+Router#
+----- configure terminal -----
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#
+----- license accept end user agreement -----
+license accept end user agreement
+PLEASE  READ THE  FOLLOWING TERMS  CAREFULLY. INSTALLING THE LICENSE OR
+LICENSE  KEY  PROVIDED FOR  ANY CISCO  PRODUCT  FEATURE  OR  USING SUCH
+PRODUCT  FEATURE  CONSTITUTES  YOUR  FULL ACCEPTANCE  OF  THE FOLLOWING
+TERMS. YOU MUST NOT PROCEED FURTHER IF YOU ARE NOT WILLING TO  BE BOUND
+BY ALL THE TERMS SET FORTH HEREIN.
+
+Use of this product feature requires  an additional license from Cisco,
+together with an additional  payment.  You may use this product feature
+on an evaluation basis, without payment to Cisco, for 60 days. Your use
+of the  product,  including  during the 60 day  evaluation  period,  is
+subject to the Cisco end user license agreement
+http://www.cisco.com/en/US/docs/general/warranty/English/EU1KEN_.html
+If you use the product feature beyond the 60 day evaluation period, you
+must submit the appropriate payment to Cisco for the license. After the
+60 day  evaluation  period,  your  use of the  product  feature will be
+governed  solely by the Cisco  end user license agreement (link above),
+together  with any supplements  relating to such product  feature.  The
+above  applies  even if the evaluation  license  is  not  automatically
+terminated  and you do  not receive any notice of the expiration of the
+evaluation  period.  It is your  responsibility  to  determine when the
+evaluation  period is complete and you are required to make  payment to
+Cisco for your use of the product feature beyond the evaluation period.
+
+Your  acceptance  of  this agreement  for the software  features on one
+product  shall be deemed  your  acceptance  with  respect  to all  such
+software  on all Cisco  products  you purchase  which includes the same
+software.  (The foregoing  notwithstanding, you must purchase a license
+for each software  feature you use past the 60 days evaluation  period,
+so  that  if you enable a software  feature on  1000  devices, you must
+purchase 1000 licenses for use past  the 60 day evaluation period.)    
+
+Activation  of the  software command line interface will be evidence of
+your acceptance of this agreement.
+
+
+ACCEPT? [yes/no]: 
+----- yes -----
+yes
+Router(config)#
+*Dec  9 03:25:48.859: %LICENSE-6-EULA_ACCEPT_ALL: The Right to Use End User License Agreement is accepted
+----- license boot module c2900 technology-package securityk9 -----
+license boot module c2900 technology-package securityk9
+% use 'write' command to make license boot config take effect on next boot
+
+Router(config)#
+*Dec  9 03:25:57.635: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c2900 Next reboot level = securityk9 and License = securityk9
+*Dec  9 03:25:58.015: %LICENSE-6-EULA_ACCEPTED: EULA for feature securityk9 1.0 has been accepted. UDI=CISCO2921/K9:FCZ171160GH; StoreIndex=0:Built-In License Storage
+----- end -----
+end
+Router#
+*Dec  9 03:26:05.403: %SYS-5-CONFIG_I: Configured from console by console
+----- write memory -----
+write memory
+Building configuration...
+
+----- wait WAIT:6 -----
+
+[OK]
+Router#
+----- <ENTER> -----
+
+Router#
+----- reload -----
+reload
+Proceed with reload? [confirm]
+----- wait WAIT:5 -----
+
+
+*Dec  9 03:26:32.911: %SYS-5-RELOAD: Reload requested by console. Reload Reason: Reload Command.
+----- wait WAIT:175 -----
+
+System Bootstrap, Version 15.0(1r)M16, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 2012 by cisco Systems, Inc.
+
+Total memory size = 512 MB - On-board = 512 MB, DIMM0 = 0 MB
+CISCO2921/K9 platform with 524288 Kbytes of main memory
+Main memory is configured to 72/-1(On-board/DIMM0) bit mode with ECC enabled
+
+
+Readonly ROMMON initialized
+program load complete, entry point: 0x80803000, size: 0x1b340
+program load complete, entry point: 0x80803000, size: 0x1b340
+
+
+IOS Image Load Test 
+___________________ 
+Digitally Signed Release Software 
+program load complete, entry point: 0x81000000, size: 0x5d736b0
+Self decompressing the image : ######################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################### [OK]
+
+Smart Init is enabled
+smart init is sizing iomem
+                 TYPE      MEMORY_REQ
+               PVDM 0      0x00200000
+    Onboard devices &
+         buffer pools      0x0228F000 
+-----------------------------------------------
+               TOTAL:      0x0248F000
+
+Rounded IOMEM up to: 40Mb.
+Using 7 percent iomem. [40Mb/512Mb]
+
+              Restricted Rights Legend
+
+Use, duplication, or disclosure by the Government is
+subject to restrictions as set forth in subparagraph
+(c) of the Commercial Computer Software - Restricted
+Rights clause at FAR sec. 52.227-19 and subparagraph
+(c) (1) (ii) of the Rights in Technical Data and Computer
+Software clause at DFARS sec. 252.227-7013.
+
+           cisco Systems, Inc.
+           170 West Tasman Drive
+           San Jose, California 95134-1706
+
+
+
+Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M), Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Wed 07-Nov-12 14:08 by prod_rel_team
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+Installed image archive
+Cisco CISCO2921/K9 (revision 1.0) with 483328K/40960K bytes of memory.
+Processor board ID FCZ171160GH
+3 Gigabit Ethernet interfaces
+1 terminal line
+1 Virtual Private Network (VPN) Module
+DRAM configuration is 64 bits wide with parity enabled.
+255K bytes of non-volatile configuration memory.
+250880K bytes of ATA System CompactFlash 0 (Read/Write)
+
+
+
+Press RETURN to get started!
+
+
+*Jan  2 00:00:03.695: %LICENSE-6-EULA_ACCEPT_ALL: The Right to Use End User License Agreement is accepted
+*Jan  2 00:00:03.771: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c2900 Next reboot level = ipbasek9 and License = ipbasek9
+*Jan  2 00:00:03.959: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c2900 Next reboot level = securityk9 and License = securityk9
+*Jan  2 00:00:04.083: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c2900 Next reboot level = uck9 and License = uck9
+*Dec  9 03:28:22.635: %IFMGR-7-NO_IFINDEX_FILE: Unable to open nvram:/ifIndex-table No such file or directory
+*Dec  9 03:28:22.639: c3600_scp_set_dstaddr2_idb(184)add = 80 name is Embedded-Service-Engine0/0
+*Dec  9 03:28:29.567: %PVDM-6-UNSUPPORTED: Codec G.723 is not supported on PVDM3.
+*Dec  9 03:28:37.683: Platform value is 194
+*Dec  9 03:28:39.739: %VPN_HW-6-INFO_LOC: Crypto engine: onboard 0  State changed to: Initialized 
+*Dec  9 03:28:39.739: %VPN_HW-6-INFO_LOC: Crypto engine: onboard 0  State changed to: Enabled 
+*Dec  9 03:28:40.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface VoIP-Null0, changed state to up
+*Dec  9 03:28:40.503: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to down
+*Dec  9 03:28:40.503: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down
+*Dec  9 03:28:40.503: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to down
+*Dec  9 03:28:41.651: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to down
+*Dec  9 03:28:41.651: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down
+*Dec  9 03:28:41.651: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to down
+*Dec  9 03:28:42.867: %SYS-5-CONFIG_I: Configured from memory by console
+*Dec  9 03:28:44.855: %LINK-5-CHANGED: Interface Embedded-Service-Engine0/0, changed state to administratively down
+*Dec  9 03:28:44.855: %LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to administratively down
+*Dec  9 03:28:44.855: %LINK-5-CHANGED: Interface GigabitEthernet0/1, changed state to administratively down
+*Dec  9 03:28:44.855: %LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+*Dec  9 03:28:45.919: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M), Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Wed 07-Nov-12 14:08 by prod_rel_team
+*Dec  9 03:28:45.959: %SNMP-5-COLDSTART: SNMP agent on host Router is undergoing a cold start
+*Dec  9 03:28:46.575: %SYS-6-BOOTTIME: Time taken to reboot after reload =  131 seconds
+*Dec  9 03:28:47.195: %LINEPROTO-5-UPDOWN: Line protocol on Interface Embedded-Service-Engine0/0, changed state to down
+*Dec  9 03:28:47.203: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is OFF
+*Dec  9 03:28:47.203: %CRYPTO-6-GDOI_ON_OFF: GDOI is OFF
+*Dec  9 03:28:47.203: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is OFF
+*Dec  9 03:28:47.203: %CRYPTO-6-GDOI_ON_OFF: GDOI is OFF
+*Dec  9 03:29:12.047: %DSPRM-5-UPDOWN: DSP 1 in slot 0, changed state to up
+----- <ENTER> -----
+
+Router>
+----- enable -----
+enable
+Router#
+----- show license feature | include securityk9 -----
+show license feature | include securityk9
+securityk9               yes          yes         no             yes      yes        
+Router#
+----- configure terminal -----
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#
+----- hostname core4 -----
+hostname core4
+core4(config)#
+----- ip domain name core4.local -----
+ip domain name core4.local
+core4(config)#
+----- username admin secret award -----
+username admin secret award
+core4(config)#
+----- license accept end user agreement -----
+license accept end user agreement
+core4(config)#
+----- license boot module c2900 technology-package securityk9 -----
+license boot module c2900 technology-package securityk9
+% use 'write' command to make license boot config take effect on next boot
+
+core4(config)#
+----- crypto key generate rsa general-keys modulus 1024 -----
+crypto key generate rsa general-keys modulus 1024
+The name for the keys will be: core4.core4.local
+
+% The key modulus size is 1024 bits
+% Generating 1024 bit RSA keys, keys will be non-exportable...
+----- ip ssh version 2 -----
+
+[OK] (elapsed time was 2 seconds)
+
+core4(config)#ip ssh version 2
+core4(config)#
+*Dec  9 03:30:31.335: %SSH-5-ENABLED: SSH 1.99 has been enabled
+----- ip ssh time-out 60 -----
+ip ssh time-out 60
+core4(config)#
+----- ip ssh authentication-retries 3 -----
+ip ssh authentication-retries 3
+core4(config)#
+----- no ip http server -----
+no ip http server
+core4(config)#
+----- no ip http secure-server -----
+no ip http secure-server
+core4(config)#
+----- ip dns server -----
+ip dns server
+core4(config)#
+----- ip name-server 8.8.8.8 -----
+ip name-server 8.8.8.8
+core4(config)#
+----- interface Loopback0 -----
+interface Loopback0
+core4(config-if)#
+-----  ip address 10.255.4.1 255.255.255.255 -----
+ ip address 10.255.4.1 255.255.255.255
+core4(config-if)#
+*Dec  9 03:30:44.103: %LINEPROTO-5-UPDOWN: Line protocol on Interface Loopback0, changed state to up
+----- interface GigabitEthernet0/0 -----
+interface GigabitEthernet0/0
+core4(config-if)#
+-----  ip address 192.0.2.13 255.255.255.252 -----
+ ip address 192.0.2.13 255.255.255.252
+core4(config-if)#
+-----  no shutdown -----
+ no shutdown
+core4(config-if)#
+----- interface GigabitEthernet0/1 -----
+interface GigabitEthernet0/1
+core4(config-if)#
+*Dec  9 03:30:51.799: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to down
+-----  shutdown -----
+ shutdown
+core4(config-if)#
+----- interface GigabitEthernet0/2 -----
+interface GigabitEthernet0/2
+core4(config-if)#
+-----  no ip address -----
+ no ip address
+core4(config-if)#
+-----  no shutdown -----
+ no shutdown
+core4(config-if)#
+----- interface GigabitEthernet0/2.3 -----
+interface GigabitEthernet0/2.3
+core4(config-subif)#
+-----  description DATA -----
+ description DATA
+core4(config-subif)#
+*Dec  9 03:31:00.055: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to down
+-----  encapsulation dot1Q 3 -----
+ encapsulation dot1Q 3
+core4(config-subif)#
+-----  ip address 10.10.41.1 255.255.255.0 -----
+ ip address 10.10.41.1 255.255.255.0
+core4(config-subif)#
+----- interface GigabitEthernet0/2.4 -----
+interface GigabitEthernet0/2.4
+core4(config-subif)#
+-----  description VOICE -----
+ description VOICE
+core4(config-subif)#
+-----  encapsulation dot1Q 4 -----
+ encapsulation dot1Q 4
+core4(config-subif)#
+-----  ip address 10.10.42.1 255.255.255.0 -----
+ ip address 10.10.42.1 255.255.255.0
+core4(config-subif)#
+----- interface GigabitEthernet0/2.5 -----
+interface GigabitEthernet0/2.5
+core4(config-subif)#
+-----  description ASU-izolyaciya -----
+ description ASU-izolyaciya
+core4(config-subif)#
+-----  encapsulation dot1Q 5 -----
+ encapsulation dot1Q 5
+core4(config-subif)#
+-----  ip address 10.10.43.1 255.255.255.0 -----
+ ip address 10.10.43.1 255.255.255.0
+core4(config-subif)#
+-----  ip access-group ASU-IN in -----
+ ip access-group ASU-IN in
+core4(config-subif)#
+-----  ip access-group ASU-OUT out -----
+ ip access-group ASU-OUT out
+core4(config-subif)#
+----- interface GigabitEthernet0/2.99 -----
+interface GigabitEthernet0/2.99
+core4(config-subif)#
+-----  description MGMT -----
+ description MGMT
+core4(config-subif)#
+-----  encapsulation dot1Q 99 -----
+ encapsulation dot1Q 99
+core4(config-subif)#
+-----  ip address 172.16.4.10 255.255.255.240 -----
+ ip address 172.16.4.10 255.255.255.240
+core4(config-subif)#
+----- ip route 203.0.113.1 255.255.255.255 192.0.2.14 -----
+ip route 203.0.113.1 255.255.255.255 192.0.2.14
+core4(config)#
+----- ip route 198.51.100.1 255.255.255.255 192.0.2.14 -----
+ip route 198.51.100.1 255.255.255.255 192.0.2.14
+core4(config)#
+----- ip access-list extended ASU-IN -----
+ip access-list extended ASU-IN
+core4(config-ext-nacl)#
+-----  permit udp any any eq bootps -----
+ permit udp any any eq bootps
+core4(config-ext-nacl)#
+-----  permit udp any any eq domain -----
+ permit udp any any eq domain
+core4(config-ext-nacl)#
+-----  permit tcp any any eq domain -----
+ permit tcp any any eq domain
+core4(config-ext-nacl)#
+-----  permit ospf any any -----
+ permit ospf any any
+core4(config-ext-nacl)#
+-----  permit ip any 10.10.13.0 0.0.0.255 -----
+ permit ip any 10.10.13.0 0.0.0.255
+core4(config-ext-nacl)#
+-----  permit ip any 10.10.23.0 0.0.0.255 -----
+ permit ip any 10.10.23.0 0.0.0.255
+core4(config-ext-nacl)#
+-----  permit ip any 10.10.33.0 0.0.0.255 -----
+ permit ip any 10.10.33.0 0.0.0.255
+core4(config-ext-nacl)#
+-----  permit ip any 10.10.43.0 0.0.0.255 -----
+ permit ip any 10.10.43.0 0.0.0.255
+core4(config-ext-nacl)#
+-----  permit ip any 10.10.53.0 0.0.0.255 -----
+ permit ip any 10.10.53.0 0.0.0.255
+core4(config-ext-nacl)#
+-----  permit ip any 10.10.63.0 0.0.0.255 -----
+ permit ip any 10.10.63.0 0.0.0.255
+core4(config-ext-nacl)#
+-----  deny   ip any any -----
+ deny   ip any any
+core4(config-ext-nacl)#
+----- ip access-list extended ASU-OUT -----
+ip access-list extended ASU-OUT
+core4(config-ext-nacl)#
+-----  permit ip 10.10.13.0 0.0.0.255 any -----
+ permit ip 10.10.13.0 0.0.0.255 any
+core4(config-ext-nacl)#
+-----  permit ip 10.10.23.0 0.0.0.255 any -----
+ permit ip 10.10.23.0 0.0.0.255 any
+core4(config-ext-nacl)#
+-----  permit ip 10.10.33.0 0.0.0.255 any -----
+ permit ip 10.10.33.0 0.0.0.255 any
+core4(config-ext-nacl)#
+-----  permit ip 10.10.43.0 0.0.0.255 any -----
+ permit ip 10.10.43.0 0.0.0.255 any
+core4(config-ext-nacl)#
+-----  permit ip 10.10.53.0 0.0.0.255 any -----
+ permit ip 10.10.53.0 0.0.0.255 any
+core4(config-ext-nacl)#
+-----  permit ip 10.10.63.0 0.0.0.255 any -----
+ permit ip 10.10.63.0 0.0.0.255 any
+core4(config-ext-nacl)#
+-----  deny   ip any any -----
+ deny   ip any any
+core4(config-ext-nacl)#
+----- crypto isakmp policy 10 -----
+crypto isakmp policy 10
+core4(config-isakmp)#
+-----  encr aes -----
+ encr aes
+core4(config-isakmp)#
+-----  hash sha256 -----
+ hash sha256
+core4(config-isakmp)#
+-----  authentication pre-share -----
+ authentication pre-share
+core4(config-isakmp)#
+-----  group 14 -----
+ group 14
+core4(config-isakmp)#
+-----  lifetime 86400 -----
+ lifetime 86400
+core4(config-isakmp)#
+----- crypto isakmp key DIPLOMA-IPsec-KEY address 203.0.113.1 -----
+crypto isakmp key DIPLOMA-IPsec-KEY address 203.0.113.1
+core4(config)#
+----- crypto isakmp key DIPLOMA-IPsec-KEY address 198.51.100.1 -----
+crypto isakmp key DIPLOMA-IPsec-KEY address 198.51.100.1
+core4(config)#
+----- crypto ipsec transform-set TS esp-aes esp-sha256-hmac -----
+crypto ipsec transform-set TS esp-aes esp-sha256-hmac
+core4(cfg-crypto-trans)#
+-----  mode transport -----
+ mode transport
+core4(cfg-crypto-trans)#
+----- crypto ipsec profile GRE-PROF -----
+crypto ipsec profile GRE-PROF
+core4(ipsec-profile)#
+-----  set transform-set TS -----
+ set transform-set TS
+core4(ipsec-profile)#
+----- interface Tunnel0 -----
+interface Tunnel0
+core4(config-if)#
+-----  ip address 172.16.10.2 255.255.255.252 -----
+ ip address 172.16.10.2 255.255.255.252
+core4(config-if)#
+*Dec  9 03:32:24.731: %LINEPROTO-5-UPDOWN: Line protocol on Interface Tunnel0, changed state to down
+-----  ip ospf cost 10 -----
+ ip ospf cost 10
+core4(config-if)#
+-----  tunnel source GigabitEthernet0/0 -----
+ tunnel source GigabitEthernet0/0
+core4(config-if)#
+-----  tunnel destination 203.0.113.1 -----
+ tunnel destination 203.0.113.1
+core4(config-if)#
+-----  tunnel mode gre ip -----
+ tunnel mode gre ip
+core4(config-if)#
+-----  tunnel protection ipsec profile GRE-PROF -----
+ tunnel protection ipsec profile GRE-PROF
+core4(config-if)#
+*Dec  9 03:32:33.451: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is ON
+----- interface Tunnel1 -----
+interface Tunnel1
+core4(config-if)#
+-----  ip address 172.16.20.2 255.255.255.252 -----
+ ip address 172.16.20.2 255.255.255.252
+core4(config-if)#
+*Dec  9 03:32:36.147: %LINEPROTO-5-UPDOWN: Line protocol on Interface Tunnel1, changed state to down
+-----  ip ospf cost 100 -----
+ ip ospf cost 100
+core4(config-if)#
+-----  tunnel source GigabitEthernet0/0 -----
+ tunnel source GigabitEthernet0/0
+core4(config-if)#
+-----  tunnel destination 198.51.100.1 -----
+ tunnel destination 198.51.100.1
+core4(config-if)#
+-----  tunnel mode gre ip -----
+ tunnel mode gre ip
+core4(config-if)#
+-----  tunnel protection ipsec profile GRE-PROF -----
+ tunnel protection ipsec profile GRE-PROF
+core4(config-if)#
+----- router ospf 1 -----
+router ospf 1
+core4(config-router)#
+-----  router-id 10.255.4.1 -----
+ router-id 10.255.4.1
+core4(config-router)#
+-----  auto-cost reference-bandwidth 10000 -----
+ auto-cost reference-bandwidth 10000
+% OSPF: Reference bandwidth is changed. 
+        Please ensure reference bandwidth is consistent across all routers.
+core4(config-router)#
+-----  passive-interface default -----
+ passive-interface default
+core4(config-router)#
+-----  no passive-interface Tunnel0 -----
+ no passive-interface Tunnel0
+core4(config-router)#
+-----  no passive-interface Tunnel1 -----
+ no passive-interface Tunnel1
+core4(config-router)#
+-----  network 10.255.4.1 0.0.0.0 area 0 -----
+ network 10.255.4.1 0.0.0.0 area 0
+core4(config-router)#
+-----  network 172.16.10.2 0.0.0.0 area 0 -----
+ network 172.16.10.2 0.0.0.0 area 0
+core4(config-router)#
+-----  network 172.16.20.2 0.0.0.0 area 0 -----
+ network 172.16.20.2 0.0.0.0 area 0
+core4(config-router)#
+-----  network 10.10.41.0 0.0.0.255 area 4 -----
+ network 10.10.41.0 0.0.0.255 area 4
+core4(config-router)#
+-----  network 10.10.42.0 0.0.0.255 area 4 -----
+ network 10.10.42.0 0.0.0.255 area 4
+core4(config-router)#
+-----  network 10.10.43.0 0.0.0.255 area 4 -----
+ network 10.10.43.0 0.0.0.255 area 4
+core4(config-router)#
+-----  network 172.16.4.0 0.0.0.15 area 4 -----
+ network 172.16.4.0 0.0.0.15 area 4
+core4(config-router)#
+----- ip dhcp excluded-address 10.10.41.1 10.10.41.99 -----
+ip dhcp excluded-address 10.10.41.1 10.10.41.99
+core4(config)#
+----- ip dhcp excluded-address 10.10.41.201 10.10.41.254 -----
+ip dhcp excluded-address 10.10.41.201 10.10.41.254
+core4(config)#
+----- ip dhcp pool DATA -----
+ip dhcp pool DATA
+core4(dhcp-config)#
+-----  network 10.10.41.0 255.255.255.0 -----
+ network 10.10.41.0 255.255.255.0
+core4(dhcp-config)#
+-----  default-router 10.10.41.1 -----
+ default-router 10.10.41.1
+core4(dhcp-config)#
+-----  dns-server 10.10.41.1 -----
+ dns-server 10.10.41.1
+core4(dhcp-config)#
+-----  lease 0 8 -----
+ lease 0 8
+core4(dhcp-config)#
+----- ip dhcp excluded-address 10.10.42.1 10.10.42.99 -----
+ip dhcp excluded-address 10.10.42.1 10.10.42.99
+core4(config)#
+----- ip dhcp excluded-address 10.10.42.201 10.10.42.254 -----
+ip dhcp excluded-address 10.10.42.201 10.10.42.254
+core4(config)#
+----- ip dhcp pool VOICE -----
+ip dhcp pool VOICE
+core4(dhcp-config)#
+-----  network 10.10.42.0 255.255.255.0 -----
+ network 10.10.42.0 255.255.255.0
+core4(dhcp-config)#
+-----  default-router 10.10.42.1 -----
+ default-router 10.10.42.1
+core4(dhcp-config)#
+-----  dns-server 10.10.42.1 -----
+ dns-server 10.10.42.1
+core4(dhcp-config)#
+-----  lease 0 8 -----
+ lease 0 8
+core4(dhcp-config)#
+----- ip dhcp excluded-address 10.10.43.1 10.10.43.99 -----
+ip dhcp excluded-address 10.10.43.1 10.10.43.99
+core4(config)#
+----- ip dhcp excluded-address 10.10.43.201 10.10.43.254 -----
+ip dhcp excluded-address 10.10.43.201 10.10.43.254
+core4(config)#
+----- ip dhcp pool ASU -----
+ip dhcp pool ASU
+core4(dhcp-config)#
+-----  network 10.10.43.0 255.255.255.0 -----
+ network 10.10.43.0 255.255.255.0
+core4(dhcp-config)#
+-----  default-router 10.10.43.1 -----
+ default-router 10.10.43.1
+core4(dhcp-config)#
+-----  dns-server 10.10.43.1 -----
+ dns-server 10.10.43.1
+core4(dhcp-config)#
+-----  lease 1 0 -----
+ lease 1 0
+core4(dhcp-config)#
+----- ntp server 172.16.5.10 prefer -----
+ntp server 172.16.5.10 prefer
+core4(config)#
+----- ntp server 172.16.6.10 -----
+ntp server 172.16.6.10
+core4(config)#
+----- line con 0 -----
+line con 0
+core4(config-line)#
+-----  login local -----
+ login local
+core4(config-line)#
+----- line vty 0 15 -----
+line vty 0 15
+core4(config-line)#
+-----  login local -----
+ login local
+core4(config-line)#
+-----  transport input ssh -----
+ transport input ssh
+core4(config-line)#
+----- end -----
+end
+core4#
+*Dec  9 03:33:54.303: %SYS-5-CONFIG_I: Configured from console by console
+----- write memory -----
+write memory
+Building configuration...
+
+----- wait WAIT:6 -----
+
+[OK]
+core4#
+----- <ENTER> -----
+
+core4#
+----- show license feature | include securityk9 -----
+show license feature | include securityk9
+securityk9               yes          yes         no             yes      yes        
+core4#
+----- show ip int br -----
+show ip int br
+Interface                  IP-Address      OK? Method Status                Protocol
+Embedded-Service-Engine0/0 unassigned      YES NVRAM  administratively down down    
+GigabitEthernet0/0         192.0.2.13      YES manual down                  down    
+GigabitEthernet0/1         unassigned      YES NVRAM  administratively down down    
+GigabitEthernet0/2         unassigned      YES NVRAM  down                  down    
+GigabitEthernet0/2.3       10.10.41.1      YES manual down                  down    
+GigabitEthernet0/2.4       10.10.42.1      YES manual down                  down    
+GigabitEthernet0/2.5       10.10.43.1      YES manual down                  down    
+GigabitEthernet0/2.99      172.16.4.10     YES manual down                  down    
+Loopback0                  10.255.4.1      YES manual up                    up      
+Tunnel0                    172.16.10.2     YES manual up                    down    
+Tunnel1                    172.16.20.2     YES manual up                    down    
+core4#
+----- show crypto isakmp policy -----
+show crypto isakmp policy
+
+Global IKE policy
+Protection suite of priority 10
+	encryption algorithm:	AES - Advanced Encryption Standard (128 bit keys).
+	hash algorithm:		Secure Hash Standard 2 (256 bit)
+	authentication method:	Pre-Shared Key
+	Diffie-Hellman group:	#14 (2048 bit)
+	lifetime:		86400 seconds, no volume limit
+core4#
+----- show ip ospf interface brief -----
+show ip ospf interface brief
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          1     0               10.255.4.1/32      1     LOOP  0/0
+Tu1          1     0               172.16.20.2/30     100   DOWN  0/0
+Tu0          1     0               172.16.10.2/30     10    DOWN  0/0
+Gi0/2.99     1     4               172.16.4.10/28     10    DOWN  0/0
+Gi0/2.5      1     4               10.10.43.1/24      10    DOWN  0/0
+Gi0/2.4      1     4               10.10.42.1/24      10    DOWN  0/0
+Gi0/2.3      1     4               10.10.41.1/24      10    DOWN  0/0
+core4#
+----- show run | include hostname|tunnel protection|transport input ssh -----
+show run | include hostname|tunnel protection|transport input ssh
+hostname core4
+ tunnel protection ipsec profile GRE-PROF
+ tunnel protection ipsec profile GRE-PROF
+ transport input ssh
+ transport input ssh
+core4#
+----- show version | include Configuration register -----
+show version | include Configuration register
+Configuration register is 0x2102
+core4#
+----- show run | include ^ip route|^ip dhcp|network 10.10.4|network 172.16.4 -----
+show run | include ^ip route|^ip dhcp|network 10.10.4|network 172.16.4
+ip dhcp excluded-address 10.10.41.1 10.10.41.99
+ip dhcp excluded-address 10.10.41.201 10.10.41.254
+ip dhcp excluded-address 10.10.42.1 10.10.42.99
+ip dhcp excluded-address 10.10.42.201 10.10.42.254
+ip dhcp excluded-address 10.10.43.1 10.10.43.99
+ip dhcp excluded-address 10.10.43.201 10.10.43.254
+ip dhcp pool DATA
+ network 10.10.41.0 255.255.255.0
+ip dhcp pool VOICE
+ network 10.10.42.0 255.255.255.0
+ip dhcp pool ASU
+ network 10.10.43.0 255.255.255.0
+ network 10.10.41.0 0.0.0.255 area 4
+ network 10.10.42.0 0.0.0.255 area 4
+ network 10.10.43.0 0.0.0.255 area 4
+ network 172.16.4.0 0.0.0.15 area 4
+ip route 198.51.100.1 255.255.255.255 192.0.2.14
+ip route 203.0.113.1 255.255.255.255 192.0.2.14
+core4#
+----- show run | include tunnel destination|ip address 172.16.1|ip address 192.0.2 -----
+show run | include tunnel destination|ip address 172.16.1|ip address 19$include tunnel destination|ip address 172.16.1|ip address 192         .0.2
+ ip address 172.16.10.2 255.255.255.252
+ tunnel destination 203.0.113.1
+ tunnel destination 198.51.100.1
+ ip address 192.0.2.13 255.255.255.252
+core4#
+----- dir flash0: -----
+dir flash0:
+Directory of flash0:/
+
+    1  -rw-    97991400  Mar 12 2013 21:20:00 +00:00  c2900-universalk9-mz.SPA.152-4.M2.bin
+    2  -rw-        3064  Mar 12 2013 21:29:00 +00:00  cpconfig-29xx.cfg
+    3  drw-           0  Mar 12 2013 21:29:30 +00:00  ccpexp
+  239  -rw-        2464  Mar 12 2013 21:31:12 +00:00  home.shtml
+
+256487424 bytes total (156315648 bytes free)
+core4#
+----- show logging | include Log Buffer|dropped -----
+show logging | include Log Buffer|dropped
+Syslog logging: enabled (0 messages dropped, 3 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+Log Buffer (8192 bytes):
+core4#
+----- show cdp neighbors -----
+show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 
+                  D - Remote, C - CVTA, M - Two-port Mac Relay 
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+core4#
+----- show interfaces summary -----
+show interfaces summary
+
+ *: interface is up
+ IHQ: pkts in input hold queue     IQD: pkts dropped from input queue
+ OHQ: pkts in output hold queue    OQD: pkts dropped from output queue
+ RXBS: rx rate (bits/sec)          RXPS: rx rate (pkts/sec)
+ TXBS: tx rate (bits/sec)          TXPS: tx rate (pkts/sec)
+ TRTL: throttle count
+
+  Interface                   IHQ       IQD       OHQ       OQD      RXBS      RXPS      TXBS      TXPS      TRTL
+-----------------------------------------------------------------------------------------------------------------
+  Em0/0                         0         0         0         0         0         0         0         0         0
+  GigabitEthernet0/0            0         0         0         0         0         0         0         0         0
+  GigabitEthernet0/1            0         0         0         0         0         0         0         0         0
+  GigabitEthernet0/2            0         0         0         0         0         0         0         0         0
+  GigabitEthernet0/2.3          -         -         -         -         -         -         -         -         -
+  GigabitEthernet0/2.4          -         -         -         -         -         -         -         -         -
+          
+  Interface                   IHQ       IQD       OHQ       OQD      RXBS      RXPS      TXBS      TXPS      TRTL
+-----------------------------------------------------------------------------------------------------------------
+  GigabitEthernet0/2.5          -         -         -         -         -         -         -         -         -
+  GigabitEthernet0/2.99         -         -         -         -         -         -         -         -         -
+* Loopback0                     0         0         0         0         0         0         0         0         0
+  Tunnel0                       0         0         0         0         0         0         0         0         0
+  Tunnel1                       0         0         0         0         0         0         0         0         0
+NOTE:No separate counters are maintained for subinterfaces
+     Hence Details of subinterface are not shown
+core4#

@@ -1,0 +1,191 @@
+================================================================================
+Звіт з діагностики та переналаштування роутера Cisco ISR G2 2921  (core4)
+Файл: core4_log.txt
+Дата виконання: 09.12.2026
+Консоль: кабель COM3 (USB-SERIAL CH340), 9600 8N1
+Повний транскрипт сесії: core4_boot.log
+================================================================================
+
+1. ДІАГНОСТИКА ПРИСТРОЮ (до втручання)
+--------------------------------------------------------------------------------
+Платформа ........... CISCO2921/K9 (ISR G2), ревізія 1.0
+Пам'ять ............. Cisco CISCO2921/K9, 483328K/40960K bytes of memory
+                      (512 MB DRAM; DIMM0 = 0 MB)
+IOS ................. Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M),
+                      Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+ROM ................. System Bootstrap 15.0(1r)M16, RELEASE SOFTWARE (fc1)
+Образ ............... flash0:c2900-universalk9-mz.SPA.152-4.M2.bin (97 991 400)
+Серійний номер ...... FCZ171160GH
+Інтерфейси .......... 3x GigabitEthernet (Gi0/0, Gi0/1, Gi0/2)
+                      voice-card 0, hw-module pvdm 0/0
+Конфіг-регистр ...... 0x2102 (штатний)
+Ліцензії до втручання: ipbasek9 (yes), uck9 (yes)
+                      securityk9 -> Enabled: NO (EULA не прийнято)
+Флеш ................. c2900-universalk9-mz.SPA.152-4.M2.bin, cpconfig-29xx.cfg,
+                      ccpexp/, home.shtml
+                      256 487 424 Б всього, 156 315 648 Б вільно
+
+2. АПАРАТНА ДІАГНОСТИКА -- УСЕ СПРАВНЕ
+--------------------------------------------------------------------------------
+2.1 Живлення: Internal Power Supply Type AC, 12V Output Normal,
+      External RPS absent; motherboard 60.2 W / total 60.2 W
+      REAL TIME CLOCK BATTERY: Battery OK
+2.2 Вентилятори: Fan 1..4 OK, Low speed setting
+2.3 Температура (усе Normal): Intake L 17 C, Intake R 17 C,
+      Exhaust L 22 C, Exhaust R 20 C, CPU 44 C, PSU 35 C
+2.4 Навантаження: процеси 0.00-0.55% -> норма
+2.5 Інтерфейси (show interfaces summary): усі черги 0, RXBS/TXBS = 0
+      (кабелів немає); Loopback0 і Tunnel0/Tunnel1 -- up
+2.6 show cdp neighbors: порожньо (сусідів немає)
+2.7 Лог: 0 dropped / 0 flushes / 0 overruns, 3 rate-limited,
+      Log Buffer 8192 Б. Жодних помилок/аварій, лише штатні
+      %IOS_LICENSE..., %IFMGR-7-NO_IFINDEX_FILE, %PVDM-6-UNSUPPORTED
+2.8 Час: *03:20:01 UTC Wed Dec 9 2026 -> RTC справний, час правильний
+2.9 ВИСНОВОК: апаратно пристрій 100% справний, зауважень немає.
+
+3. ДОСТУП І СТАРИЙ КОНФІГ
+--------------------------------------------------------------------------------
+3.1 one-time юзер Cisco CP ще НЕ був вичерпаний:
+        Username: cisco / Password: cisco -> yourname#    [OK]
+3.2 Старий конфіг знято "show run" (5343 Б) у core4_boot.log. Зміст:
+    hostname yourname, ip domain name yourdomain.com
+    ip dhcp pool ccp-pool (10.10.10.0/29, default-router 10.10.10.1)
+    Gi0/0 = 10.10.10.1 255.255.255.248 (! no shut)
+    Gi0/1, Gi0/2 -- shutdown, без IP
+    ip http server + ip http secure-server + access-class 23
+      (access-list 23 permit 10.10.10.0 0.0.0.7)
+    banner exec / banner login (текст Cisco CP)
+    line vty 0 4 / 5 15 -> access-class 23 in, privilege level 15,
+                           login local, transport input telnet ssh
+    crypto pki trustpoint TP-self-signed-895707419 + сертифікат
+    username у конфігу НЕ було
+3.3 СТАРИЙ КОНФІГ У ФЛЕШІ НЕ ЗБЕРЕЖЕНО (вимога завдання -- стирати
+    повністю; архів робився тільки на core1). Повний текст -- у
+    core4_boot.log -> відтворюється вручну за потреби.
+
+4. ЩО ЗРОБЛЕНО (порядок робіт -- ідентичний core3)
+--------------------------------------------------------------------------------
+4.1 Діагностика: show version / show license feature / show environment all
+    / show clock / show run / dir flash0:  -> усе у core4_boot.log  [OK]
+4.2 write erase -> [OK] Erase of nvram: complete
+4.3 reload -> "Save? [no]" -> завантаження 211 с, порожній конфіг
+              -> System Configuration Dialog -> no -> Router>
+4.4 АКТИВАЦІЯ ЛІЦЕНЗІЇ securityk9 (до накладання конфігу):
+      license accept end user agreement -> ACCEPT? [yes/no]: yes
+          -> %LICENSE-6-EULA_ACCEPT_ALL ... accepted
+      license boot module c2900 technology-package securityk9
+          -> %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL:
+             Next reboot level = securityk9 and License = securityk9
+          -> %LICENSE-6-EULA_ACCEPTED ... UDI=CISCO2921/K9:FCZ171160GH
+      write memory -> [OK] ; reload -> завантаження 131 с
+          -> "1 Virtual Private Network (VPN) Module"
+          -> %VPN_HW-6-INFO_LOC: Crypto engine: onboard 0
+             State changed to: Initialized -> Enabled
+          -> show license feature: securityk9 yes/yes/no/yes/yes   [OK]
+4.5 Накладення cfg_core4.txt -- ОДИН ПРОХІД: 131 з 131, ПОМИЛОК 0
+      Застасовано (адреси -- офіс 4):
+        hostname core4, ip domain name core4.local
+        username admin secret award
+        crypto key generate rsa general-keys modulus 1024 -> [OK]
+        ip ssh version 2 / time-out 60 / authentication-retries 3
+        no ip http server / no ip http secure-server
+        ip dns server + ip name-server 8.8.8.8
+        Loopback0 = 10.255.4.1/32 (router-id OSPF)
+        Gi0/0 = 192.0.2.13/30 (WAN, джерело GRE), no shutdown
+        Gi0/1 shutdown; Gi0/2 trunk (router-on-a-stick) до SW4
+        Gi0/2.3  10.10.41.1/24  DATA
+        Gi0/2.4  10.10.42.1/24  VOICE
+        Gi0/2.5  10.10.43.1/24  ASU (+ ACL ASU-IN/ASU-OUT)
+        Gi0/2.99 172.16.4.10/28 MGMT
+        статики: 203.0.113.1/32, 198.51.100.1/32 via 192.0.2.14 (gw офісу)
+        IPsec: isakmp policy 10 (aes/sha256/pre-share/group 14/86400),
+               isakmp key DIPLOMA-IPsec-KEY до 203.0.113.1 і 198.51.100.1,
+               transform-set TS esp-aes esp-sha256-hmac, mode transport,
+               profile GRE-PROF -> set transform-set TS
+        Tunnel0 172.16.10.2/30 -> 203.0.113.1 (core5, cost 10),
+               tunnel protection ipsec profile GRE-PROF
+        Tunnel1 172.16.20.2/30 -> 198.51.100.1 (core6, cost 100),
+               tunnel protection ipsec profile GRE-PROF
+        router ospf 1, router-id 10.255.4.1,
+               auto-cost reference-bandwidth 10000,
+               area 0 = Tu0/Tu1/Lo0, area 4 = LAN офісу,
+               passive-interface default + no passive-interface Tu0/Tu1
+        DHCP: DATA/VOICE/ASU (.100-.200, DNS = шлюз), excluded .1-.99/.201-.254
+        ntp server 172.16.5.10 prefer / 172.16.6.10
+        line con 0 -> login local; line vty 0-15 -> login local,
+               transport input ssh   (telnet/HTTP ВИМКНЕНО)
+      %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is ON
+4.6 write memory -> [OK]  (верифікація -- розділ 5)
+
+5. ФІНАЛЬНА ВЕРИФІКАЦІЯ
+--------------------------------------------------------------------------------
+show license feature:  securityk9 -> yes  yes  no  yes  yes
+show version: Configuration register is 0x2102
+show crypto isakmp policy:
+    priority 10: AES-128, SHA-256, Pre-Shared Key, DH #14 (2048 bit),
+                 lifetime 86400 s
+show ip interface brief:
+    Gi0/0     192.0.2.13      down/down      (WAN, кабелю немає)
+    Gi0/1     unassigned      administratively down/down
+    Gi0/2     unassigned      down/down      (trunk до SW4)
+    Gi0/2.3   10.10.41.1      down/down      DATA
+    Gi0/2.4   10.10.42.1      down/down      VOICE
+    Gi0/2.5   10.10.43.1      down/down      ASU
+    Gi0/2.99  172.16.4.10     down/down      MGMT
+    Loopback0 10.255.4.1      up/up
+    Tunnel0   172.16.10.2     up/down        (до core5, лінка немає)
+    Tunnel1   172.16.20.2     up/down        (до core6, лінка немає)
+show ip ospf interface brief:
+    Lo0   area 0 10.255.4.1/32    cost 1   LOOP
+    Tu0   area 0 172.16.10.2/30   cost 10  DOWN
+    Tu1   area 0 172.16.20.2/30   cost 100 DOWN
+    Gi0/2.3/.4/.5/.99  area 4 ... cost 10  DOWN
+show run:
+    hostname core4
+    tunnel protection ipsec profile GRE-PROF (Tunnel0 і Tunnel1)
+    line vty 0-15 -> login local, transport input ssh
+    ip route 203.0.113.1/32 -> 192.0.2.14
+    ip route 198.51.100.1/32 -> 192.0.2.14
+write memory -> [OK]
+ЗВІРКА ЗАДАННЯ (netplan.txt): WAN 192.0.2.13/30 (gw .14) -- ВІДПОВІДАЄ;
+    Tu0 172.16.10.2/30 (вузол core4 у підмережі core5 .0/30) -- ВІДПОВІДАЄ;
+    Tu1 172.16.20.2/30 -- ВІДПОВІДАЄ; LAN 10.10.41/42/43.1, MGMT 172.16.4.10/28,
+    router-id 10.255.4.1, area 4 -- ВІДПОВІДАЄ.
+
+6. ПІДСУМОК ПО core1-core4 (усі 4 роутери офісів готові)
+--------------------------------------------------------------------------------
+             діагностика   вайп   ліцензія   конфіг      звіт
+    core1    [OK]          [OK]   [OK]*      [OK]        core1_log.txt
+    core2    [OK]          [OK]   [OK]*      [OK]**      core2_log.txt
+    core3    [OK]          [OK]   [OK]       131/131     core3_log.txt
+    core4    [OK]          [OK]   [OK]       131/131     core4_log.txt
+ *  ліцензія активована окремим циклом reload
+ ** перше накладання: 14 IPsec-рядків впало (ліцензія ще вимкнена),
+    виправлено повторним накладанням crypto-блоку після reload.
+    На core3/core4 порядок виправлено у шаблоні (crypto-блок ПЕРЕД
+    тунелями) + ліцензія активована ДО накладання конфігу ->
+    накладання з першого разу, 0 помилок.
+    Наступні роутери налаштовувати за схемою core3/core4.
+
+7. ЗНАЙДЕНІ ЗАУВАЖЕННЯ ТА РЕКОМЕНДАЦІЇ
+--------------------------------------------------------------------------------
+[1] enable secret не заданий -- "enable" дає "#" без пароля (як на
+    core1-core3, SW1, SW2). За потреби:  enable secret <пароль>
+
+[2] Ліцензія securityk9 -- EvalRightToUse, 60 ДІБ (усі 4 роутери).
+    Після 60 днів -- потрібен RTU-ключ Cisco. У лабораторії не критично.
+
+[3] NTP вказано (172.16.5.10 prefer, 172.16.6.10) -- запрацює після
+    появи тунелів. Час зараз правильний (RTC з батареєю OK).
+
+[4] Старий конфіг у флеші не архівувався (вимога завдання); текст є
+    у core4_boot.log.
+
+[5] Gi0/1 -- shutdown без IP; Gi0/2 -- trunk до SW4;
+    Gi0/0 -- WAN 192.0.2.13/30 (шлюз 192.0.2.14).
+
+[6] Доступ: тільки SSH (telnet/HTTP/HTTPS вимкнено), логін admin/award,
+    enable без пароля. Тест SSH після підключення кабелю:
+        ssh admin@172.16.4.10     (MGMT, VLAN 99)
+    або в Gi0/0 (WAN 192.0.2.13).
+================================================================================
