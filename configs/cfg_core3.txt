@@ -93,6 +93,20 @@ ip access-list extended ASU-OUT
  permit ip 10.10.63.0 0.0.0.255 any
  deny   ip any any
 !
+!--- IPsec (ISAKMP + transport для GRE)
+crypto isakmp policy 10
+ encr aes
+ hash sha256
+ authentication pre-share
+ group 14
+ lifetime 86400
+crypto isakmp key DIPLOMA-IPsec-KEY address 203.0.113.1
+crypto isakmp key DIPLOMA-IPsec-KEY address 198.51.100.1
+crypto ipsec transform-set TS esp-aes esp-sha256-hmac
+ mode transport
+crypto ipsec profile GRE-PROF
+ set transform-set TS
+!
 !--- GRE+IPsec до core5 (основний, cost 10)
 interface Tunnel0
  ip address 172.16.10.6 255.255.255.252
@@ -110,20 +124,6 @@ interface Tunnel1
  tunnel destination 198.51.100.1
  tunnel mode gre ip
  tunnel protection ipsec profile GRE-PROF
-!
-!--- IPsec (ISAKMP + transport для GRE)
-crypto isakmp policy 10
- encr aes
- hash sha256
- authentication pre-share
- group 14
- lifetime 86400
-crypto isakmp key DIPLOMA-IPsec-KEY address 203.0.113.1
-crypto isakmp key DIPLOMA-IPsec-KEY address 198.51.100.1
-crypto ipsec transform-set TS esp-aes esp-sha256-hmac
- mode transport
-crypto ipsec profile GRE-PROF
- set transform-set TS
 !
 !--- OSPF: area 0 = тунелі+loopback, area 3 = LAN офісу
 router ospf 1

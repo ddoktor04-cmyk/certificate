@@ -1,0 +1,218 @@
+================================================================================
+Звіт з діагностики та переналаштування роутера Cisco ISR G2 2921  (core2)
+Файл: core2_log.txt
+Дата виконання: 09.12.2026
+Консоль: кабель COM3 (USB-SERIAL CH340), 9600 8N1
+Повний транскрипт сесії: core2_boot.log
+================================================================================
+
+1. ДІАГНОСТИКА ПРИСТРОЮ (до втручання)
+--------------------------------------------------------------------------------
+Платформа ........... CISCO2921/K9 (ISR G2), ревізія 1.0
+Пам'ять ............. Cisco CISCO2921/K9, 483328K/40960K bytes of memory
+                      (512 MB DRAM, 64 bit, ECC; DIMM0 = 0 MB)
+IOS ................. Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M),
+                      Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+ROM ................. System Bootstrap 15.0(1r)M16, RELEASE SOFTWARE (fc1)
+Образ ............... flash0:c2900-universalk9-mz.SPA.152-4.M2.bin
+Серійний номер ...... FCZ171160G7
+Інтерфейси .......... 3x GigabitEthernet (Gi0/0, Gi0/1, Gi0/2)
+                      1x VPN hardware module (після активації securityk9)
+Конфіг-регистр ...... 0x2102 (штатний)
+Стан апарати ........ POST без помилок, LED OK, CF підтримується,
+                      батарея RTC OK -> апаратно пристрій СПРАВНИЙ.
+Ліцензії до втручання: ipbasek9 (Permanent), uck9 (Permanent)
+                      securityk9 -> Enabled: NO  (EULA не прийнято)
+
+2. ПЕРША ПРОБЛЕМА: ДОСТУП (one-time користувач Cisco CP)
+--------------------------------------------------------------------------------
+2.1 На пристрої був заводський/CP-конфіг:
+      hostname yourname
+      ip domain name yourdomain.com
+      ip dhcp pool ccp-pool (10.10.10.0/29, default-router 10.10.10.1)
+      interface GigabitEthernet0/0 -> 10.10.10.1 255.255.255.248 (! no shut)
+      ip http server / ip http secure-server + access-class 23
+      banner exec + banner login (текст Cisco CP)
+      line vty 0 4 / 5 15 -> access-class 23, privilege 15,
+                             transport input telnet ssh
+      username у конфігу НЕ було -- тільки one-time "cisco"/"cisco"
+2.2 Сесія стартувала з лозінгу; one-time юзер "cisco"/"cisco" вже був
+    вичерпаний (видаляється з running-config після першого використання),
+    "admin/award" у старому конфізі не існувало -> ВИХІДУ НЕ БУЛО.
+2.3 Спроба password recovery через ROMMON (break під час завантаження)
+    НЕ вдалася: адаптер CH340 не генерує справжній break-сигнал --
+    bootstrap проходить повз "rommon>" і завантажує образ (у логу видно
+    "Readonly ROMMON initialized" -> одразу "program load complete").
+    confreg 0x2142 через ROMMON застосувати не вдалося.
+2.4 ВИХІД ЗНАЙДЕНО: цикл живлення (power-cycle) відновлює one-time
+    юзера "cisco"/"cisco" (він є у startup-config, але видаляється лише
+    з running-config) -> після перезавантаження:
+        Username: cisco / Password: cisco -> yourname#   [OK]
+    Виконано: (1) цикл живлення, (2) негайний вхід, (3) show run для
+    фіксації старого конфігу у лог, (4) write erase + reload.
+
+3. СТАРИЙ КОНФІГ (збережено у транскрипті core2_boot.log)
+--------------------------------------------------------------------------------
+Повний вміст старого конфігу (5351 Б) знято командою "show run" і
+записано у core2_boot.log -- ВІДНОВЛЮВАТИ ЙОГО НЕ ПОТРІБНО (за завданням
+старі конфіги не відновлюємо, стираємо повністю).
+Ключові залишки старого конфігу (видалені):
+    hostname yourname, ip domain name yourdomain.com
+    ip dhcp pool ccp-pool (10.10.10.0/29)
+    Gi0/0 = 10.10.10.1 (! no shutdown)
+    ip http server / ip http secure-server, access-class 23
+    banner exec / banner login (Cisco CP)
+    line vty -> transport input telnet ssh  (telnet був увімкнено!)
+    crypto pki trustpoint TP-self-signed-3188927389 + сертифікат
+    telnet/HTTP на віддаленому доступі -- ЗНЯТО (тепер тільки SSH)
+
+4. ЩО ЗРОБЛЕНО (порядок робіт)
+--------------------------------------------------------------------------------
+4.1 Знімання старого конфігу у лог: show run        [OK, 5351 Б]
+4.2 write erase   -> "Erasing the nvram filesystem ... [OK]"
+                     "Erase of nvram: complete"
+4.3 reload        -> "Proceed with reload? [confirm]"
+                     -> "System configuration has been modified. Save? [no]"
+                     -> завантаження ~132 с, порожній конфіг (промпт "Router>")
+                     -> System Configuration Dialog -> no
+4.4 АКТИВАЦІЯ ЛІЦЕНЗІЇ securityk9 (див. розділ 5)
+4.5 Накладення робочого конфігу cfg_core2.txt (131 командний рядок):
+      -> hostname core2, ip domain name core2.local
+      -> username admin secret award
+      -> license accept end user agreement            [OK]
+      -> license boot module c2900 technology-package securityk9  [OK]
+      -> crypto key generate rsa general-keys modulus 1024  [OK]
+      -> ip ssh time-out 60 / authentication-retries 3 / version 2
+      -> no ip http server / no ip http secure-server
+      -> Loopback0 10.255.2.1/32
+      -> Gi0/0 = 192.0.2.5/26 (WAN, джерело GRE) + статики до 203.0.113.1
+        і 198.51.100.1 через 192.0.2.6
+      -> Gi0/1 shutdown; Gi0/2 trunk (router-on-a-stick)
+      -> Gi0/2.3  10.10.21.1/24  DATA
+        Gi0/2.4  10.10.22.1/24  VOICE
+        Gi0/2.5  10.10.23.1/24  ASU (+ ACL ASU-IN/ASU-OUT, ізоляція)
+        Gi0/2.99 172.16.2.10/28 MGMT
+      -> Tunnel0 172.16.10.10/30 -> 203.0.113.1 (core5, cost 10)
+        Tunnel1 172.16.20.10/30 -> 198.51.100.1 (core6, cost 100)
+      -> router ospf 1, router-id 10.255.2.1,
+        auto-cost reference-bandwidth 10000,
+        area 0 = Tu0/Tu1/Lo0, area 2 = LAN офісу,
+        passive-interface default + no passive-interface Tu0/Tu1
+      -> DHCP-пули DATA/VOICE/ASU (.100-.200, DNS = шлюз)
+      -> ntp server 172.16.5.10 prefer / 172.16.6.10
+      -> line con 0 -> login local; line vty 0-15 -> login local,
+        transport input ssh   (telnet/HTTP ВИМКНЕНО)
+      РЕЗУЛЬТАТ ПЕРШОГО НАКЛАДАННЯ: 131 рядок, з них 14 помилок --
+      усі 14 з блоку IPsec (ISAKMP/transform-set/profile) і
+      "tunnel protection ipsec profile GRE-PROF" (2x).
+      ПРИЧИНА: ліцензія securityk9 активувалася ЛИШЕ ПІСЛЯ reload
+      (команда license boot module діє на наступне завантаження),
+      поки вона вимкнена -- crypto-команди в IOS приховані/невідомі.
+4.6 write memory -> [OK]  (4916 Б), reload -> завантаження 132 с,
+      %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL:
+          Next reboot level = securityk9 and License = securityk9
+      %VPN_HW-6-INFO_LOC: Crypto engine: onboard 0 State: Initialized -> Enabled
+      -> логін admin/award -> core2#                     [OK]
+4.7 ПОВТОРНЕ накладання тільки crypto-блоку (131 -> 12 рядків):
+      crypto isakmp policy 10 (aes/sha256/pre-share/group 14/86400)
+      crypto isakmp key DIPLOMA-IPsec-KEY address 203.0.113.1
+      crypto isakmp key DIPLOMA-IPsec-KEY address 198.51.100.1
+      crypto ipsec transform-set TS esp-aes esp-sha256-hmac, mode transport
+      crypto ipsec profile GRE-PROF, set transform-set TS
+      -> 12 з 12, помилок 0                            [OK]
+      -> %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is ON
+4.8 tunnel protection ipsec profile GRE-PROF на Tunnel0 і Tunnel1
+      -> 5 з 5, помилок 0                              [OK]
+4.9 write memory -> [OK]; фінальна верифікація (розділ 6).
+
+5. ЛІЦЕНЗІЯ securityk9 (важливо для подальшої роботи)
+--------------------------------------------------------------------------------
+Команда "license accept end user agreement" приймає EULA
+(%LICENSE-6-EULA_ACCEPT_ALL), "license boot module c2900 technology-package
+securityk9" ставить рівень на НАСТУПНЕ завантаження -> після reload:
+    show license feature | include securityk9
+    securityk9    yes   yes   no   yes   yes
+ТИП ЛІЦЕНЗІЇ -- EvalRightToUse (оцінкова, 60 ДІБ).
+Після закінчення 60 днів для постійної роботи потрібен RTU-ключ Cisco
+(активація "license boot module ... technology-package securityk9" більше
+не спрацює без нього). У МАКЕТІ/ЛАБОРАТОРІЇ це не критично, але зафіксовано.
+СТАН: ліцензія активна, crypto engine enabled, ISAKMP ON.
+
+6. ФІНАЛЬНА ВЕРИФІКАЦІЯ (після write memory)
+--------------------------------------------------------------------------------
+show version:
+    Cisco CISCO2921/K9, 483328K/40960K bytes of memory
+    Processor board ID FCZ171160G7
+    IOS 15.2(4)M2, Configuration register is 0x2102
+    1 Virtual Private Network (VPN) Module   <-- з'явився після ліцензії
+show license feature:  securityk9 -> yes/yes/.../yes/yes
+show crypto isakmp policy:
+    Protection suite of priority 10
+      encryption: AES-128, hash: SHA-256, auth: Pre-Shared Key,
+      DH group #14 (2048 bit), lifetime 86400 s
+show crypto ipsec profile:
+    IPSEC profile GRE-PROF -> Transform sets={ TS: esp-aes esp-sha256-hmac }
+show ip interface brief:
+    Gi0/0     192.0.2.5       down/down      (WAN, кабелю немає)
+    Gi0/1     unassigned      administratively down/down
+    Gi0/2     unassigned      down/down      (trunk до SW2)
+    Gi0/2.3   10.10.21.1      down/down      DATA
+    Gi0/2.4   10.10.22.1      down/down      VOICE
+    Gi0/2.5   10.10.23.1      down/down      ASU
+    Gi0/2.99  172.16.2.10     down/down      MGMT
+    Loopback0 10.255.2.1      up/up
+    Tunnel0   172.16.10.10    up/down        (до core5, лінка немає)
+    Tunnel1   172.16.20.10    up/down        (до core6, лінка немає)
+show ip ospf interface brief:
+    Lo0   area 0 10.255.2.1/32     cost 1  LOOP
+    Tu0   area 0 172.16.10.10/30   cost 10  DOWN
+    Tu1   area 0 172.16.20.10/30   cost 100 DOWN
+    Gi0/2.3/.4/.5/.99  area 2 ...  cost 10 DOWN
+show ospf neighbor:  порожньо (сусідів немає -- фізичних лінків/тунелів ще немає)
+show run: hostname core2, username admin secret 4 h.0KMg.FPOlD3uVXJBnjmnLM1S8jKNWDIUzUQfGlDWc,
+    ip ssh time-out 60 / ip ssh version 2,
+    no ip http server / no ip http secure-server,
+    line vty 0 4 і 5 15 -> login local + transport input ssh
+    (telnet вимкнено)
+write memory -> [OK]  (Current configuration : 4916 bytes)
+
+7. ЗНАЙДЕНІ ЗАУВАЖЕННЯ ТА РЕКОМЕНДАЦІЇ
+--------------------------------------------------------------------------------
+[1] enable secret не заданий -- "enable" дає "#" без пароля (як на core1,
+    SW1, SW2). За потреби:  enable secret <пароль>
+    (зараз зручніше на етапі налаштування; на усіх пристроях однаково).
+
+[2] ПОРЯДОК КОМАНД У КОНФІЗІ ВИПРАВЛЕНО. У cfg_core1.txt блок IPsec
+    (crypto isakmp policy/keys, transform-set, profile) був ПІСЛЯ
+    секції GRE-тунелів, через що "tunnel protection ipsec profile GRE-PROF"
+    виконувався ДО створення профілю і падав з % Invalid input.
+    09.12.2026 блок переміщено ВИЩЕ за Tunnel0/Tunnel1, gen_core_cfg.py
+    перегенеровано cfg_core2/3/4.txt (перевірено: crypto < tunnel).
+    На core2 це виправлено повторним накладанням crypto-блоку після reload.
+
+[3] Порядок активації ліцензії на 2921 (послідовність обов'язкова):
+      license accept end user agreement
+      license boot module c2900 technology-package securityk9
+      write memory
+      reload                       <-- без цього crypto-команди не працюють
+      (тому на core3/core4 конфіг накладати так само: спочатку EULA+license,
+       write, reload, і ЛИШЕ ПОТІМ повний конфіг / crypto-блок).
+
+[4] NTP вказано (172.16.5.10 prefer, 172.16.6.10), але синхронізація
+    запрацює тільки після появи тунелів/мережі. Час на пристрої
+    після reload -- UTC 03:0x09.12.2026 (RTC справний).
+
+[5] Gi0/1 -- shutdown без IP (залишок старого конфігу видалено).
+    Gi0/2 працює як trunk (router-on-a-stick), Gi0/0 -- WAN.
+
+[6] СТАРИЙ КОНФІГ НЕ ЗБЕРЕЖЕНО У ФЛЕШІ (на відміну від core1, де він
+    заархівований як flash0:old-config-20261208.text). Повний текст
+    старого конфігу є у core2_boot.log (розділ 3 цього звіту) -- за потреби
+    можна відтворити вручну. Вимога завдання: старі конфіги стирати
+    повністю, тому додатковий архів у флеші НЕ робився.
+
+[7] Доступ: тільки SSH (telnet/HTTP/HTTPS вимкнено), логін admin/award,
+    enable без пароля. Тест SSH після підключення кабелю в Gi0/2
+    (через VLAN 99, MGMT 172.16.2.10) або в Gi0/0 (WAN 192.0.2.5):
+        ssh admin@172.16.2.10
+================================================================================
