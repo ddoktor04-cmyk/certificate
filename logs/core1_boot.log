@@ -1,0 +1,1727 @@
+----- cisco -----
+cisco
+Password: 
+----- cisco -----
+
+% Password expiration warning.
+-----------------------------------------------------------------------
+ 
+Cisco Configuration Professional (Cisco CP) is installed on this device 
+and it provides the default username "cisco" for  one-time use. If you have 
+already used the username "cisco" to login to the router and your IOS image 
+supports the "one-time" user option, then this username has already expired. 
+You will not be able to login to the router with this username after you exit 
+this session.
+ 
+It is strongly suggested that you create a new username with a privilege level 
+of 15 using the following command.
+ 
+username <myuser> privilege 15 secret 0 <mypassword>
+ 
+Replace <myuser> and <mypassword> with the username and password you want to 
+use.
+ 
+-----------------------------------------------------------------------
+
+yourname#
+----- show version -----
+show version
+Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M), Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Wed 07-Nov-12 14:08 by prod_rel_team
+
+ROM: System Bootstrap, Version 15.0(1r)M16, RELEASE SOFTWARE (fc1)
+
+yourname uptime is 16 minutes
+System returned to ROM by power-on
+System image file is "flash0:c2900-universalk9-mz.SPA.152-4.M2.bin"
+Last reload type: Normal Reload
+Last reload reason: Reload Command
+
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+          to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+Cisco CISCO2921/K9 (revision 1.0) with 483328K/40960K bytes of memory.
+Processor board ID FCZ171160GD
+3 Gigabit Ethernet interfaces
+1 terminal line
+DRAM configuration is 64 bits wide with parity enabled.
+255K bytes of non-volatile configuration memory.
+250880K bytes of ATA System CompactFlash 0 (Read/Write)
+
+
+License Info:
+
+License UDI:
+
+-------------------------------------------------
+Device#	  PID			SN
+          -------------------------------------------------
+*0  	  CISCO2921/K9          FCZ171160GD     
+
+
+
+Technology Package License Information for Module:'c2900' 
+
+-----------------------------------------------------------------
+Technology    Technology-package           Technology-package
+              Current       Type           Next reboot  
+------------------------------------------------------------------
+ipbase        ipbasek9      Permanent      ipbasek9
+security      None          None           None
+uc            uck9          Permanent      uck9
+data          None          None           None
+
+Configuration register is 0x2102
+
+yourname#
+----- show run -----
+show run
+Building configuration...
+
+
+Current configuration : 5351 bytes
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname yourname
+!
+boot-start-marker
+boot-end-marker
+!
+!
+logging buffered 51200 warnings
+!
+no aaa new-model
+!
+ip cef
+!
+!
+!
+ip dhcp excluded-address 10.10.10.1
+          !
+ip dhcp pool ccp-pool
+ import all
+ network 10.10.10.0 255.255.255.248
+ default-router 10.10.10.1 
+ lease 0 2
+!
+!
+!
+ip domain name yourdomain.com
+no ipv6 cef
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-4279208932
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-4279208932
+ revocation-check none
+ rsakeypair TP-self-signed-4279208932
+          !
+!
+crypto pki certificate chain TP-self-signed-4279208932
+ certificate self-signed 01
+  3082022B 30820194 A0030201 02020101 300D0609 2A864886 F70D0101 05050030 
+  31312F30 2D060355 04031326 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 34323739 32303839 3332301E 170D3133 30333132 32313334 
+  35365A17 0D323030 31303130 30303030 305A3031 312F302D 06035504 03132649 
+  4F532D53 656C662D 5369676E 65642D43 65727469 66696361 74652D34 32373932 
+  30383933 3230819F 300D0609 2A864886 F70D0101 01050003 818D0030 81890281 
+  8100C21F 97291931 00157E06 1AC36EBB B5D5F7DA C861BE0B C0E90E02 608BBDA3 
+  028EE73E CD9ED06A C7B1AA17 8B313ACE B63270F9 C1058B9C BD447180 32E3F42E 
+  3079BEAF 493C66D1 5C646158 6F05FC61 C9F95FAF 6EC0D5E8 5248DEE3 B3677663 
+  3798725E 6E3E745D FDCD9FD1 12C8FE30 564B7B48 3CDB3C3D 18F36B64 8F74AC84 
+  63E10203 010001A3 53305130 0F060355 1D130101 FF040530 030101FF 301F0603 
+  551D2304 18301680 146CB10F 124E2A8E 87A288B1 4A753B7C E1D70992 76301D06 
+  03551D0E 04160414 6CB10F12 4E2A8E87 A288B14A 753B7CE1 D7099276 300D0609 
+  2A864886 F70D0101 05050003 8181002D 6BC7A579 48A06642 899D9960 8844DD7F 
+  754120FC AF1B2A04 6020D948 DFF5BD96 0A2702B0 F7945D57 F18CB58C CA17571A 
+  9DCC3A86 F2336B3A BE492DDC E26C5CF6 EAA8282D 96472E82 211CCA23 79B1CCC1 
+  21AF4993 FF74EC60 07510B3D 05B9FE63 9B0B0093 07DC19BF 39BA5AFA BD628D08 
+  7F4645E9 4BE2D378 49AF8F99 87B646
+  	quit
+          voice-card 0
+!
+!
+!
+!
+!
+!
+!
+!
+license udi pid CISCO2921/K9 sn FCZ171160GD
+hw-module pvdm 0/0
+!
+!
+!
+!
+redundancy
+!
+!
+csdb tcp synwait-time 30
+csdb tcp idle-time 3600
+csdb tcp finwait-time 5
+csdb tcp reassembly max-memory 1024
+csdb tcp reassembly max-queue-length 16
+          csdb udp idle-time 30
+csdb icmp idle-time 10
+csdb session max-session 65535
+!
+!
+!
+!
+interface Embedded-Service-Engine0/0
+ no ip address
+ shutdown
+!
+interface GigabitEthernet0/0
+ description $ETH-LAN$$ETH-SW-LAUNCH$$INTF-INFO-GE 0/0$
+ ip address 10.10.10.1 255.255.255.248
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+          interface GigabitEthernet0/2
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+!
+ip http server
+ip http access-class 23
+ip http authentication local
+ip http secure-server
+ip http timeout-policy idle 60 life 86400 requests 10000
+!
+!
+access-list 23 permit 10.10.10.0 0.0.0.7
+!
+!
+!
+control-plane
+!
+ !
+ !
+           !
+!
+!
+!
+mgcp profile default
+!
+!
+!
+!
+!
+gatekeeper
+ shutdown
+!
+!
+banner exec ^C
+% Password expiration warning.
+-----------------------------------------------------------------------
+ 
+Cisco Configuration Professional (Cisco CP) is installed on this device 
+and it provides the default username "cisco" for  one-time use. If you have 
+already used the username "cisco" to login to the router and your IOS image 
+supports the "one-time" user option, then this username has already expired. 
+You will not be able to login to the router with this username after you exit 
+          this session.
+ 
+It is strongly suggested that you create a new username with a privilege level 
+of 15 using the following command.
+ 
+username <myuser> privilege 15 secret 0 <mypassword>
+ 
+Replace <myuser> and <mypassword> with the username and password you want to 
+use.
+ 
+-----------------------------------------------------------------------
+^C
+banner login ^C
+-----------------------------------------------------------------------
+Cisco Configuration Professional (Cisco CP) is installed on this device. 
+This feature requires the one-time use of the username "cisco" with the 
+password "cisco". These default credentials have a privilege level of 15.
+ 
+YOU MUST USE CISCO CP or the CISCO IOS CLI TO CHANGE THESE  PUBLICLY-KNOWN 
+CREDENTIALS
+
+Here are the Cisco IOS commands.
+
+          
+username <myuser>  privilege 15 secret 0 <mypassword>
+no username cisco
+
+Replace <myuser> and <mypassword> with the username and password you want 
+to use. 
+
+IF YOU DO NOT CHANGE THE PUBLICLY-KNOWN CREDENTIALS, YOU WILL NOT BE ABLE 
+TO LOG INTO THE DEVICE AGAIN AFTER YOU HAVE LOGGED OFF.
+ 
+For more information about Cisco CP please follow the instructions in the 
+QUICK START GUIDE for your router or go to http://www.cisco.com/go/ciscocp 
+-----------------------------------------------------------------------
+^C
+!
+line con 0
+ login local
+line aux 0
+line 2
+ no activation-character
+ no exec
+ transport preferred none
+ transport input all
+           transport output pad telnet rlogin lapb-ta mop udptn v120 ssh
+ stopbits 1
+line vty 0 4
+ access-class 23 in
+ privilege level 15
+ login local
+ transport input telnet ssh
+line vty 5 15
+ access-class 23 in
+ privilege level 15
+ login local
+ transport input telnet ssh
+!
+scheduler allocate 20000 1000
+!
+end
+
+yourname#
+----- show flash -----
+show flash
+-#- --length-- -----date/time------ path
+          1     97991400 Mar 12 2013 21:19:22 +00:00 c2900-universalk9-mz.SPA.152-4.M2.bin
+2         3064 Mar 12 2013 21:29:18 +00:00 cpconfig-29xx.cfg
+3            0 Mar 12 2013 21:29:42 +00:00 ccpexp
+4            0 Mar 12 2013 21:29:42 +00:00 ccpexp/external
+5            0 Mar 12 2013 21:29:42 +00:00 ccpexp/external/development-bundle
+6            0 Mar 12 2013 21:29:42 +00:00 ccpexp/external/development-bundle/themes
+7            0 Mar 12 2013 21:29:42 +00:00 ccpexp/external/development-bundle/themes/flick
+8            0 Mar 12 2013 21:29:42 +00:00 ccpexp/external/development-bundle/themes/flick/images
+9          180 Mar 12 2013 21:29:46 +00:00 ccpexp/external/development-bundle/themes/flick/images/ui-bg_flat_0_aaaaaa_40x100.png
+10         180 Mar 12 2013 21:29:46 +00:00 ccpexp/external/development-bundle/themes/flick/images/ui-bg_flat_0_eeeeee_40x100.png
+11         178 Mar 12 2013 21:29:46 +00:00 ccpexp/external/development-bundle/themes/flick/images/ui-bg_flat_55_ffffff_40x100.png
+12         178 Mar 12 2013 21:29:48 +00:00 ccpexp/external/development-bundle/themes/flick/images/ui-bg_flat_75_ffffff_40x100.png
+13         105 Mar 12 2013 21:29:48 +00:00 ccpexp/external/development-bundle/themes/flick/images/ui-bg_glass_65_ffffff_1x400.png
+14          90 Mar 12 2013 21:29:48 +00:00 ccpexp/external/development-bundle/themes/flick/images/ui-bg_highlight-soft_100_f6f6f6_1x100.png
+          15         118 Mar 12 2013 21:29:48 +00:00 ccpexp/external/development-bundle/themes/flick/images/ui-bg_highlight-soft_25_0073ea_1x100.png
+16         136 Mar 12 2013 21:29:50 +00:00 ccpexp/external/development-bundle/themes/flick/images/ui-bg_highlight-soft_50_dddddd_1x100.png
+17        4369 Mar 12 2013 21:29:50 +00:00 ccpexp/external/development-bundle/themes/flick/images/ui-icons_0073ea_256x240.png
+18        4369 Mar 12 2013 21:29:50 +00:00 ccpexp/external/development-bundle/themes/flick/images/ui-icons_454545_256x240.png
+19        4369 Mar 12 2013 21:29:50 +00:00 ccpexp/external/development-bundle/themes/flick/images/ui-icons_666666_256x240.png
+20        4369 Mar 12 2013 21:29:52 +00:00 ccpexp/external/development-bundle/themes/flick/images/ui-icons_ff0084_256x240.png
+21        4369 Mar 12 2013 21:29:52 +00:00 ccpexp/external/development-bundle/themes/flick/images/ui-icons_ffffff_256x240.png
+22       26635 Mar 12 2013 21:29:52 +00:00 ccpexp/external/development-bundle/themes/flick/jquery-ui-1.8.17.custom.css1
+23        1066 Mar 12 2013 21:29:52 +00:00 ccpexp/external/development-bundle/themes/flick/jquery.ui.accordion.css
+24         291 Mar 12 2013 21:29:52 +00:00 ccpexp/external/development-bundle/themes/flick/jquery.ui.all.css
+25         262 Mar 12 2013 21:29:54 +00:00 ccpexp/external/development-bundle/themes/flick/jquery.ui.base.css
+26        2471 Mar 12 2013 21:29:54 +00:00 ccpexp/external/development-bundle/themes/flick/jquery.ui.button.css
+          27        1317 Mar 12 2013 21:29:54 +00:00 ccpexp/external/development-bundle/themes/flick/jquery.ui.core.css
+28        1358 Mar 12 2013 21:29:54 +00:00 ccpexp/external/development-bundle/themes/flick/jquery.ui.dialog.css
+29         375 Mar 12 2013 21:29:54 +00:00 ccpexp/external/development-bundle/themes/flick/jquery.ui.progressbar.css
+30        1140 Mar 12 2013 21:29:56 +00:00 ccpexp/external/development-bundle/themes/flick/jquery.ui.slider.css
+31        1383 Mar 12 2013 21:29:56 +00:00 ccpexp/external/development-bundle/themes/flick/jquery.ui.tabs.css
+32       17524 Mar 12 2013 21:29:56 +00:00 ccpexp/external/development-bundle/themes/flick/jquery.ui.theme.css
+33           0 Mar 12 2013 21:29:42 +00:00 ccpexp/external/js
+34       93868 Mar 12 2013 21:29:58 +00:00 ccpexp/external/js/jquery-1.7.1.min.js
+35      288183 Mar 12 2013 21:29:56 +00:00 ccpexp/external/jQueryFramework.js
+36       17769 Mar 12 2013 21:29:58 +00:00 ccpexp/external/jquery.i18n.properties-1.0.9.js
+37       21601 Mar 12 2013 21:29:58 +00:00 ccpexp/external/jquery.validate.min.js
+38         896 Mar 12 2013 21:29:58 +00:00 ccpexp/external/readme.txt
+39           0 Mar 12 2013 21:29:42 +00:00 ccpexp/html
+40           0 Mar 12 2013 21:29:44 +00:00 ccpexp/html/bundles
+          41        9133 Mar 12 2013 21:30:00 +00:00 ccpexp/html/bundles/CCPExpNG_en.properties
+42        9726 Mar 12 2013 21:30:00 +00:00 ccpexp/html/bundles/CCPExpNG_fr.properties
+43        1867 Mar 12 2013 21:30:00 +00:00 ccpexp/html/bundles/ValidationMessages_en.properties
+44        1932 Mar 12 2013 21:30:00 +00:00 ccpexp/html/bundles/ValidationMessages_fr.properties
+45           0 Mar 12 2013 21:29:44 +00:00 ccpexp/html/images
+46        3406 Mar 12 2013 21:30:04 +00:00 ccpexp/html/images/Activate.png
+47        3419 Mar 12 2013 21:30:04 +00:00 ccpexp/html/images/Help_uishell_16.png
+48        3040 Mar 12 2013 21:30:04 +00:00 ccpexp/html/images/NoSIM.png
+49        3233 Mar 12 2013 21:30:06 +00:00 ccpexp/html/images/NoSignal.png
+50         371 Mar 12 2013 21:30:06 +00:00 ccpexp/html/images/NotActivate.png
+51        3219 Mar 12 2013 21:30:06 +00:00 ccpexp/html/images/SIM.png
+52        3421 Mar 12 2013 21:30:06 +00:00 ccpexp/html/images/Sent-Mail.png
+53         261 Mar 12 2013 21:30:08 +00:00 ccpexp/html/images/Signal1.png
+54         294 Mar 12 2013 21:30:08 +00:00 ccpexp/html/images/Signal2.png
+55         319 Mar 12 2013 21:30:08 +00:00 ccpexp/html/images/Signal3.png
+56         324 Mar 12 2013 21:30:08 +00:00 ccpexp/html/images/Signal4.png
+57         324 Mar 12 2013 21:30:08 +00:00 ccpexp/html/images/Signal5.png
+58       30179 Mar 12 2013 21:30:10 +00:00 ccpexp/html/images/allImagesby40.png
+          59       32176 Mar 12 2013 21:30:10 +00:00 ccpexp/html/images/allimagesby80.jpg
+60        4816 Mar 12 2013 21:30:10 +00:00 ccpexp/html/images/banner.jpg
+61       33012 Mar 12 2013 21:30:10 +00:00 ccpexp/html/images/bars.jpg
+62        2816 Mar 12 2013 21:30:10 +00:00 ccpexp/html/images/blankSpace.png
+63        1315 Mar 12 2013 21:30:12 +00:00 ccpexp/html/images/ccpeQR.png
+64       16786 Mar 12 2013 21:30:12 +00:00 ccpexp/html/images/ceserver.png
+65         775 Mar 12 2013 21:30:12 +00:00 ccpexp/html/images/close.png
+66        3406 Mar 12 2013 21:30:12 +00:00 ccpexp/html/images/disable.png
+67        3073 Mar 12 2013 21:30:12 +00:00 ccpexp/html/images/down.png
+68        3479 Mar 12 2013 21:30:14 +00:00 ccpexp/html/images/enable.png
+69        1816 Mar 12 2013 21:30:14 +00:00 ccpexp/html/images/information.png
+70        4213 Mar 12 2013 21:30:14 +00:00 ccpexp/html/images/logo.png
+71       10130 Mar 12 2013 21:30:14 +00:00 ccpexp/html/images/papergrid.jpg
+72       41651 Mar 12 2013 21:30:00 +00:00 ccpexp/html/ccpExpress.css1
+73        4392 Mar 12 2013 21:30:02 +00:00 ccpexp/html/ccpExpress.html
+74        2000 Mar 12 2013 21:30:02 +00:00 ccpexp/html/ceServer.html
+75        8624 Mar 12 2013 21:30:02 +00:00 ccpexp/html/configureDHCP.html
+76       10002 Mar 12 2013 21:30:02 +00:00 ccpexp/html/dhcpDns.html
+77        3881 Mar 12 2013 21:30:02 +00:00 ccpexp/html/frames.html
+78        1496 Mar 12 2013 21:30:04 +00:00 ccpexp/html/framesEndUser.html
+79       18939 Mar 12 2013 21:30:04 +00:00 ccpexp/html/iAndC.html
+80         678 Mar 12 2013 21:30:14 +00:00 ccpexp/html/jsNotEnabled.html
+81        3585 Mar 12 2013 21:30:16 +00:00 ccpexp/html/navigationTemplate.html
+          82        3158 Mar 12 2013 21:30:16 +00:00 ccpexp/html/overview.html
+83        1830 Mar 12 2013 21:30:16 +00:00 ccpexp/html/pingAndTrace.html
+84        8611 Mar 12 2013 21:30:16 +00:00 ccpexp/html/staticRouting.html
+85        4048 Mar 12 2013 21:30:16 +00:00 ccpexp/html/topNavigation.html
+86        1639 Mar 12 2013 21:30:18 +00:00 ccpexp/html/topNavigationEndUser.html
+87        3408 Mar 12 2013 21:30:18 +00:00 ccpexp/html/transportCLI.html
+88        5614 Mar 12 2013 21:30:18 +00:00 ccpexp/html/user.html
+89        1865 Mar 12 2013 21:30:18 +00:00 ccpexp/html/wireless.html
+90           0 Mar 12 2013 21:29:44 +00:00 ccpexp/js
+91           0 Mar 12 2013 21:29:44 +00:00 ccpexp/js/l10n
+92           0 Mar 12 2013 21:29:44 +00:00 ccpexp/js/unittest
+93       86219 Mar 12 2013 21:30:18 +00:00 ccpexp/js/HWDictionary.xml
+94      277507 Mar 12 2013 21:30:20 +00:00 ccpexp/js/ccpExpressFeatures.js
+95       12962 Mar 12 2013 21:30:20 +00:00 ccpexp/js/ccpExpressValidation.js
+96       20355 Mar 12 2013 21:30:20 +00:00 ccpexp/js/deviceCommunicator.js
+97       10151 Mar 12 2013 21:30:20 +00:00 ccpexp/js/frames.js
+98       17619 Mar 12 2013 21:30:22 +00:00 ccpexp/js/jquery.blockUI.js
+99       11413 Mar 12 2013 21:30:22 +00:00 ccpexp/js/performChecks.js
+100          0 Mar 12 2013 21:29:44 +00:00 ccpexp/odm
+101        506 Mar 12 2013 21:30:22 +00:00 ccpexp/odm/overviewshCpuUtil.odm
+102        630 Mar 12 2013 21:30:22 +00:00 ccpexp/odm/overviewshFileSystem.odm
+103        813 Mar 12 2013 21:30:24 +00:00 ccpexp/odm/overviewshProcMemory.odm
+104        744 Mar 12 2013 21:30:24 +00:00 ccpexp/odm/overviewshVer.odm
+          105        614 Mar 12 2013 21:30:24 +00:00 ccpexp/odm/wirelessshCdpNeighborDetail.odm
+106          0 Mar 12 2013 21:29:46 +00:00 ccpexp/templates
+107         82 Mar 12 2013 21:30:24 +00:00 ccpexp/templates/ATMDescription.txt
+108         72 Mar 12 2013 21:30:24 +00:00 ccpexp/templates/ChatScript_EVDO.txt
+109         71 Mar 12 2013 21:30:26 +00:00 ccpexp/templates/ChatScript_HSPA.txt
+110         77 Mar 12 2013 21:30:26 +00:00 ccpexp/templates/ChatScript_HSPA7.txt
+111         65 Mar 12 2013 21:30:26 +00:00 ccpexp/templates/ChatScript_LTE.txt
+112       1403 Mar 12 2013 21:30:26 +00:00 ccpexp/templates/CreateBackUpCellular_DialerPersistent_EVDO.txt
+113       1374 Mar 12 2013 21:30:26 +00:00 ccpexp/templates/CreateBackUpCellular_DialerPersistent_HSPA.txt
+114       1406 Mar 12 2013 21:30:28 +00:00 ccpexp/templates/CreateBackUpCellular_DialerPersistent_HSPA7.txt
+115       1265 Mar 12 2013 21:30:28 +00:00 ccpexp/templates/CreateBackUpCellular_NonDialerPersistent_EVDO.txt
+116       1236 Mar 12 2013 21:30:28 +00:00 ccpexp/templates/CreateBackUpCellular_NonDialerPersistent_HSPA.txt
+117       1237 Mar 12 2013 21:30:28 +00:00 ccpexp/templates/CreateBackUpCellular_NonDialerPersistent_HSPA7.txt
+118        665 Mar 12 2013 21:30:28 +00:00 ccpexp/templates/CreatePrimaryCellular_DialerPersistent_EVDO.txt
+119        637 Mar 12 2013 21:30:30 +00:00 ccpexp/templates/CreatePrimaryCellular_DialerPersistent_HSPA.txt
+          120        673 Mar 12 2013 21:30:30 +00:00 ccpexp/templates/CreatePrimaryCellular_DialerPersistent_HSPA7.txt
+121        536 Mar 12 2013 21:30:30 +00:00 ccpexp/templates/CreatePrimaryCellular_NonDialerPersistent_EVDO.txt
+122        503 Mar 12 2013 21:30:30 +00:00 ccpexp/templates/CreatePrimaryCellular_NonDialerPersistent_HSPA.txt
+123        504 Mar 12 2013 21:30:30 +00:00 ccpexp/templates/CreatePrimaryCellular_NonDialerPersistent_HSPA7.txt
+124         28 Mar 12 2013 21:30:32 +00:00 ccpexp/templates/DefaultInterface.txt
+125        107 Mar 12 2013 21:30:32 +00:00 ccpexp/templates/EncapsulationPPP.txt
+126         62 Mar 12 2013 21:30:32 +00:00 ccpexp/templates/MMDsl.txt
+127         19 Mar 12 2013 21:30:32 +00:00 ccpexp/templates/NofilePrivilege.txt
+128         42 Mar 12 2013 21:30:32 +00:00 ccpexp/templates/addDNS.txt
+129         65 Mar 12 2013 21:30:34 +00:00 ccpexp/templates/addNewDHCP.txt
+130         73 Mar 12 2013 21:30:34 +00:00 ccpexp/templates/addNewDHCP_DNS.txt
+131         91 Mar 12 2013 21:30:34 +00:00 ccpexp/templates/associateVlan.txt
+132          9 Mar 12 2013 21:30:34 +00:00 ccpexp/templates/cdpRun.txt
+133        143 Mar 12 2013 21:30:34 +00:00 ccpexp/templates/chap.txt
+134        377 Mar 12 2013 21:30:36 +00:00 ccpexp/templates/cnsFormCreate.txt
+135        476 Mar 12 2013 21:30:36 +00:00 ccpexp/templates/cnsFormCreateWithIp.txt
+136        273 Mar 12 2013 21:30:36 +00:00 ccpexp/templates/cnsFormCreateWithoutIp.txt
+          137        408 Mar 12 2013 21:30:36 +00:00 ccpexp/templates/cnsFormDelete.txt
+138        378 Mar 12 2013 21:30:36 +00:00 ccpexp/templates/cnsFormImage.txt
+139        517 Mar 12 2013 21:30:38 +00:00 ccpexp/templates/cnsFormImageDelete.txt
+140        407 Mar 12 2013 21:30:38 +00:00 ccpexp/templates/cnsFormIpDelete.txt
+141        342 Mar 12 2013 21:30:38 +00:00 ccpexp/templates/cnsFormWithoutIpDelete.txt
+142        109 Mar 12 2013 21:30:38 +00:00 ccpexp/templates/createATMInterface.txt
+143        142 Mar 12 2013 21:30:40 +00:00 ccpexp/templates/createATMInterfacePppoe.txt
+144        128 Mar 12 2013 21:30:40 +00:00 ccpexp/templates/createATMInterfaceWithDHCP.txt
+145        151 Mar 12 2013 21:30:40 +00:00 ccpexp/templates/createATMInterfaceWithDHCPHostname.txt
+146        131 Mar 12 2013 21:30:40 +00:00 ccpexp/templates/createATMInterfaceWithIpv6Autoconfig.txt
+147         99 Mar 12 2013 21:30:42 +00:00 ccpexp/templates/createATMInterfaceWithIpv6DhcpClient.txt
+148        195 Mar 12 2013 21:30:42 +00:00 ccpexp/templates/createATMInterfaceWithIpv6PrefixFPro.txt
+149        158 Mar 12 2013 21:30:42 +00:00 ccpexp/templates/createATMInterfaceWithIpv6StaticIP.txt
+          150        131 Mar 12 2013 21:30:42 +00:00 ccpexp/templates/createATMInterfaceWithStaticIP.txt
+151        322 Mar 12 2013 21:30:44 +00:00 ccpexp/templates/createDialer.txt
+152         76 Mar 12 2013 21:30:44 +00:00 ccpexp/templates/createInterface.txt
+153        131 Mar 12 2013 21:30:44 +00:00 ccpexp/templates/createLoopback.txt
+154        190 Mar 12 2013 21:30:44 +00:00 ccpexp/templates/createNat.txt
+155        124 Mar 12 2013 21:30:44 +00:00 ccpexp/templates/createVLAN.txt
+156        523 Mar 12 2013 21:30:46 +00:00 ccpexp/templates/deleteBackupInterfaceConfigs.txt
+157         24 Mar 12 2013 21:30:46 +00:00 ccpexp/templates/deleteDNS.txt
+158         49 Mar 12 2013 21:30:46 +00:00 ccpexp/templates/deleteDialerList.txt
+159         95 Mar 12 2013 21:30:46 +00:00 ccpexp/templates/deleteInterface.txt
+160        157 Mar 12 2013 21:30:48 +00:00 ccpexp/templates/deleteNat.txt
+161        156 Mar 12 2013 21:30:48 +00:00 ccpexp/templates/deletePrimaryIfRoutesAndAcl.txt
+162        158 Mar 12 2013 21:30:48 +00:00 ccpexp/templates/deletePrimaryRoutes.txt
+163         57 Mar 12 2013 21:30:48 +00:00 ccpexp/templates/deleteScriptFromLine.txt
+164         81 Mar 12 2013 21:30:50 +00:00 ccpexp/templates/deleteVlan.txt
+165         44 Mar 12 2013 21:30:50 +00:00 ccpexp/templates/dest-net-ipv6Interface.txt
+166         47 Mar 12 2013 21:30:50 +00:00 ccpexp/templates/dest-net-ipv6InterfaceDelete.txt
+          167         44 Mar 12 2013 21:30:50 +00:00 ccpexp/templates/dest-net-ipv6Ip.txt
+168         37 Mar 12 2013 21:30:50 +00:00 ccpexp/templates/dest-net-ipv6IpDelete.txt
+169         33 Mar 12 2013 21:30:52 +00:00 ccpexp/templates/dest-netInterfaceCreate.txt
+170         36 Mar 12 2013 21:30:52 +00:00 ccpexp/templates/dest-netInterfaceDelete.txt
+171         28 Mar 12 2013 21:30:52 +00:00 ccpexp/templates/dest-netIpCreate.txt
+172         29 Mar 12 2013 21:30:52 +00:00 ccpexp/templates/dest-netIpDelete.txt
+173         89 Mar 12 2013 21:30:54 +00:00 ccpexp/templates/deteteATMInterface.txt
+174        129 Mar 12 2013 21:30:54 +00:00 ccpexp/templates/deteteDialer.txt
+175        113 Mar 12 2013 21:30:54 +00:00 ccpexp/templates/dialerDHCP.txt
+176        124 Mar 12 2013 21:30:54 +00:00 ccpexp/templates/dialerDHCPHostname.txt
+177         98 Mar 12 2013 21:30:54 +00:00 ccpexp/templates/dialerIPNego.txt
+178        111 Mar 12 2013 21:30:56 +00:00 ccpexp/templates/dialerIpv6Autoconfig.txt
+179         79 Mar 12 2013 21:30:56 +00:00 ccpexp/templates/dialerIpv6DhcpClient.txt
+180        150 Mar 12 2013 21:30:56 +00:00 ccpexp/templates/dialerIpv6PrefixFromProvider.txt
+181        129 Mar 12 2013 21:30:58 +00:00 ccpexp/templates/dialerIpv6StaticIP.txt
+          182        104 Mar 12 2013 21:30:58 +00:00 ccpexp/templates/dialerStaticIP.txt
+183         69 Mar 12 2013 21:30:58 +00:00 ccpexp/templates/disableNativeVlanOnInterface.txt
+184         56 Mar 12 2013 21:30:58 +00:00 ccpexp/templates/disableTrunkOnInterface.txt
+185         73 Mar 12 2013 21:30:58 +00:00 ccpexp/templates/disassociateVlan.txt
+186         22 Mar 12 2013 21:31:00 +00:00 ccpexp/templates/enableIpv6UnicastRouting.txt
+187         80 Mar 12 2013 21:31:00 +00:00 ccpexp/templates/enableNativeVlanOnInterface.txt
+188         63 Mar 12 2013 21:31:00 +00:00 ccpexp/templates/enableTrunkOnInterface.txt
+189         18 Mar 12 2013 21:31:00 +00:00 ccpexp/templates/filePrivilege.txt
+190         68 Mar 12 2013 21:31:02 +00:00 ccpexp/templates/hostnameDomainname.txt
+191         38 Mar 12 2013 21:31:02 +00:00 ccpexp/templates/import.txt
+192         60 Mar 12 2013 21:31:02 +00:00 ccpexp/templates/interfaceDescription.txt
+193         59 Mar 12 2013 21:31:02 +00:00 ccpexp/templates/interfaceMediaType.txt
+194         47 Mar 12 2013 21:31:02 +00:00 ccpexp/templates/interfaceNoShut.txt
+195        109 Mar 12 2013 21:31:04 +00:00 ccpexp/templates/interfacePppoe.txt
+196         42 Mar 12 2013 21:31:04 +00:00 ccpexp/templates/interfaceShut.txt
+          197         81 Mar 12 2013 21:31:04 +00:00 ccpexp/templates/interfaceWithDHCP.txt
+198        104 Mar 12 2013 21:31:04 +00:00 ccpexp/templates/interfaceWithDHCPHostname.txt
+199         87 Mar 12 2013 21:31:06 +00:00 ccpexp/templates/interfaceWithIPNego.txt
+200        108 Mar 12 2013 21:31:06 +00:00 ccpexp/templates/interfaceWithIpv6Autoconfig.txt
+201        119 Mar 12 2013 21:31:06 +00:00 ccpexp/templates/interfaceWithIpv6DhcpClient.txt
+202        147 Mar 12 2013 21:31:06 +00:00 ccpexp/templates/interfaceWithIpv6PrefixFromProvider.txt
+203        126 Mar 12 2013 21:31:08 +00:00 ccpexp/templates/interfaceWithIpv6StaticIP.txt
+204         84 Mar 12 2013 21:31:08 +00:00 ccpexp/templates/interfaceWithStaticIP.txt
+205         29 Mar 12 2013 21:31:08 +00:00 ccpexp/templates/ipv4DHCPDelete.txt
+206         41 Mar 12 2013 21:31:08 +00:00 ccpexp/templates/ipv4DHCPDelete_DNS.txt
+207        127 Mar 12 2013 21:31:10 +00:00 ccpexp/templates/loopbackIpv6StaticIP.txt
+208         87 Mar 12 2013 21:31:10 +00:00 ccpexp/templates/loopbackStaticIP.txt
+209         45 Mar 12 2013 21:31:10 +00:00 ccpexp/templates/natInside.txt
+          210         12 Mar 12 2013 21:31:10 +00:00 ccpexp/templates/noCdpRun.txt
+211         48 Mar 12 2013 21:31:10 +00:00 ccpexp/templates/noDslGroup0.txt
+212         11 Mar 12 2013 21:31:12 +00:00 ccpexp/templates/noIpSla.txt
+213         48 Mar 12 2013 21:31:12 +00:00 ccpexp/templates/noNatInside.txt
+214         41 Mar 12 2013 21:31:12 +00:00 ccpexp/templates/noimport.txt
+215        135 Mar 12 2013 21:31:12 +00:00 ccpexp/templates/pap.txt
+216        216 Mar 12 2013 21:31:14 +00:00 ccpexp/templates/papchap.txt
+217        270 Mar 12 2013 21:31:14 +00:00 ccpexp/templates/parserCLIAaaCommands.txt
+218        300 Mar 12 2013 21:31:14 +00:00 ccpexp/templates/parserCLICellularCommands.txt
+219        196 Mar 12 2013 21:31:14 +00:00 ccpexp/templates/parserCLIDeleteAaaCommand.txt
+220         28 Mar 12 2013 21:31:14 +00:00 ccpexp/templates/parserCLIDeleteView.txt
+221         54 Mar 12 2013 21:31:16 +00:00 ccpexp/templates/parserCLIInterface.txt
+222        650 Mar 12 2013 21:31:16 +00:00 ccpexp/templates/parserCLIView.txt
+223        234 Mar 12 2013 21:31:16 +00:00 ccpexp/templates/parserCLIWlanCommand.txt
+224         26 Mar 12 2013 21:31:18 +00:00 ccpexp/templates/parserUserDeleteCmd.txt
+225         91 Mar 12 2013 21:31:18 +00:00 ccpexp/templates/removeAccessList23.txt
+          226         98 Mar 12 2013 21:31:18 +00:00 ccpexp/templates/setDefaultRoute.txt
+227         56 Mar 12 2013 21:31:18 +00:00 ccpexp/templates/setMTUSize.txt
+228         50 Mar 12 2013 21:31:18 +00:00 ccpexp/templates/shdslATM.txt
+229         48 Mar 12 2013 21:31:20 +00:00 ccpexp/templates/shdslAUTO.txt
+230         62 Mar 12 2013 21:31:20 +00:00 ccpexp/templates/shdslEFM.txt
+231         48 Mar 12 2013 21:31:20 +00:00 ccpexp/templates/shdslEFMATM.txt
+232         89 Mar 12 2013 21:31:20 +00:00 ccpexp/templates/shdslMMEFMATM.txt
+233         21 Mar 12 2013 21:31:22 +00:00 ccpexp/templates/userFormDelete.txt
+234         61 Mar 12 2013 21:31:22 +00:00 ccpexp/templates/userPasswordCreate.txt
+235         59 Mar 12 2013 21:31:22 +00:00 ccpexp/templates/userSecretCreate.txt
+236         19 Mar 12 2013 21:31:22 +00:00 ccpexp/templates/wanMode.txt
+237      68680 Mar 12 2013 21:29:46 +00:00 ccpexp/CCPExpress_2.7_Open_Source_Documentation.html
+238         72 Mar 12 2013 21:31:22 +00:00 ccpexp/version.txt
+239       2464 Mar 12 2013 21:31:24 +00:00 home.shtml
+
+156315648 bytes available (100171776 bytes used)
+
+yourname#
+----- show ip interface brief -----
+show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Embedded-Service-Engine0/0 unassigned      YES NVRAM  administratively down down    
+GigabitEthernet0/0         10.10.10.1      YES NVRAM  down                  down    
+GigabitEthernet0/1         unassigned      YES NVRAM  administratively down down    
+GigabitEthernet0/2         unassigned      YES NVRAM  administratively down down    
+yourname#
+----- show inventory -----
+show inventory
+NAME: "CISCO2921/K9", DESCR: "CISCO2921/K9 chassis, Hw Serial#: FCZ171160GD, Hw Revision: 1.0"
+PID: CISCO2921/K9      , VID: V08 , SN: FCZ171160GD
+
+NAME: "PVDM3 DSP DIMM with 32 Channels on Slot 0 SubSlot 4", DESCR: "PVDM3 DSP DIMM with 32 Channels"
+PID: PVDM3-32          , VID: V01 , SN: FOC17061L0J
+
+NAME: "C2921/C2951 AC Power Supply", DESCR: "C2921/C2951 AC Power Supply"
+PID: PWR-2921-51-AC    , VID: V03 , SN: QCS1702H2CN
+
+
+yourname#
+----- show clock -----
+show clock
+*19:41:39.539 UTC Tue Dec 8 2026
+yourname#
+----- show users -----
+show users
+    Line       User       Host(s)              Idle       Location
+*  0 con 0     cisco      idle                 00:00:00   
+
+  Interface    User               Mode         Idle     Peer Address
+
+yourname#
+----- configure terminal -----
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+yourname(config)#
+----- username admin secret award -----
+username admin secret award
+yourname(config)#
+----- end -----
+end
+yourname#
+*Dec  8 19:42:18.711: %SYS-5-CONFIG_I: Configured from console by cisco on console
+----- write memory -----
+write memory
+Building configuration...
+
+[OK]
+yourname#
+----- show run | include username -----
+show run | include username
+username admin secret 4 h.0KMg.FPOlD3uVXJBnjmnLM1S8jKNWDIUzUQfGlDWc
+and it provides the default username "cisco" for  one-time use. If you have 
+already used the username "cisco" to login to the router and your IOS image 
+supports the "one-time" user option, then this username has already expired. 
+You will not be able to login to the router with this username after you exit 
+It is strongly suggested that you create a new username with a privilege level 
+username <myuser> privilege 15 secret 0 <mypassword>
+Replace <myuser> and <mypassword> with the username and password you want to 
+This feature requires the one-time use of the username "cisco" with the 
+username <myuser>  privilege 15 secret 0 <mypassword>
+no username cisco
+Replace <myuser> and <mypassword> with the username and password you want 
+yourname#
+----- copy running-config flash:default-config.text -----
+copy running-config flash:default-config.text
+Destination filename [default-config.text]? 
+----- <ENTER> -----
+
+
+
+5487 bytes copied in 0.612 secs (8966 bytes/sec)
+
+yourname#
+----- dir flash0:default-config.text -----
+dir flash0:default-config.text
+Directory of flash0:/default-config.text
+
+  240  -rw-        5487   Dec 8 2026 19:46:56 +00:00  default-config.text
+
+256487424 bytes total (156307456 bytes free)
+yourname#
+----- write erase -----
+write erase
+Erasing the nvram filesystem will remove all configuration files! Continue? [confirm]
+----- reload -----
+
+[OK]
+Erase of nvram: complete
+yourname#reload
+Proceed with reload? [confirm]
+*Dec  8 19:47:20.819: %SYS-7-NV_BLOCK_INIT: Initialized the geometry of nvram
+----- no -----
+n
+yourname#o
+Translating "o"...domain server (255.255.255.255)
+----- wait WAIT:150 -----
+
+
+% Bad IP address or host name
+Translating "o"...domain server (255.255.255.255)
+ (255.255.255.255)
+Translating "o"...domain server (255.255.255.255)
+
+% Unknown command or computer name, or unable to find computer address
+yourname#
+yourname#
+----- no -----
+no
+% Incomplete command.
+
+yourname#
+----- <ENTER> -----
+
+yourname#
+----- <ENTER> -----
+
+yourname#
+----- reload -----
+reload
+Proceed with reload? [confirm]
+----- no -----
+n
+yourname#o
+Translating "o"...domain server (255.255.255.255)
+----- wait WAIT:160 -----
+
+
+% Bad IP address or host name
+Translating "o"...domain server (255.255.255.255)
+ (255.255.255.255)
+Translating "o"...domain server (255.255.255.255)
+
+% Unknown command or computer name, or unable to find computer address
+yourname#
+yourname#
+----- no -----
+no
+% Incomplete command.
+
+yourname#
+----- <ENTER> -----
+
+yourname#
+----- <ENTER> -----
+
+yourname#
+----- reload -----
+reload
+Proceed with reload? [confirm]
+----- wait WAIT:170 -----
+
+
+*Dec  8 19:54:21.311: %SYS-5-RELOAD: Reload requested by cisco on console. Reload Reason: Reload Command.
+System Bootstrap, Version 15.0(1r)M16, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 2012 by cisco Systems, Inc.
+
+Total memory size = 512 MB - On-board = 512 MB, DIMM0 = 0 MB
+CISCO2921/K9 platform with 524288 Kbytes of main memory
+Main memory is configured to 72/-1(On-board/DIMM0) bit mode with ECC enabled
+
+
+Readonly ROMMON initialized
+program load complete, entry point: 0x80803000, size: 0x1b340
+program load complete, entry point: 0x80803000, size: 0x1b340
+
+
+IOS Image Load Test 
+___________________ 
+Digitally Signed Release Software 
+program load complete, entry point: 0x81000000, size: 0x5d736b0
+Self decompressing the image : ######################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################### [OK]
+
+Smart Init is enabled
+smart init is sizing iomem
+                 TYPE      MEMORY_REQ
+               PVDM 0      0x00200000
+    Onboard devices &
+         buffer pools      0x0228F000 
+-----------------------------------------------
+               TOTAL:      0x0248F000
+
+Rounded IOMEM up to: 40Mb.
+Using 7 percent iomem. [40Mb/512Mb]
+
+              Restricted Rights Legend
+
+Use, duplication, or disclosure by the Government is
+subject to restrictions as set forth in subparagraph
+(c) of the Commercial Computer Software - Restricted
+Rights clause at FAR sec. 52.227-19 and subparagraph
+(c) (1) (ii) of the Rights in Technical Data and Computer
+Software clause at DFARS sec. 252.227-7013.
+
+           cisco Systems, Inc.
+           170 West Tasman Drive
+           San Jose, California 95134-1706
+
+
+
+Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M), Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Wed 07-Nov-12 14:08 by prod_rel_team
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+Cisco CISCO2921/K9 (revision 1.0) with 483328K/40960K bytes of memory.
+Processor board ID FCZ171160GD
+3 Gigabit Ethernet interfaces
+1 terminal line
+DRAM configuration is 64 bits wide with parity enabled.
+255K bytes of non-volatile configuration memory.
+250880K bytes of ATA System CompactFlash 0 (Read/Write)
+
+
+         --- System Configuration Dialog ---
+
+Would you like to enter the initial configuration dialog? [yes/no]: 
+----- no -----
+no
+----- wait WAIT:5 -----
+
+
+
+Press RETURN to get started!
+
+
+*Jan  2 00:00:03.783: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c2900 Next reboot level = ipbasek9 and License = ipbasek9
+*Jan  2 00:00:03.919: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c2900 Next reboot level = uck9 and License = uck9
+*Dec  8 19:56:06.635: %IFMGR-7-NO_IFINDEX_FILE: Unable to open nvram:/ifIndex-table No such file or directory
+*Dec  8 19:56:06.639: c3600_scp_set_dstaddr2_idb(184)add = 80 name is Embedded-Service-Engine0/0
+*Dec  8 19:56:13.571: 
+Router>
+----- <ENTER> -----
+
+Router>%PVDM-6-UNSUPPORTED: Codec G.723 is not supported on PVDM3.
+*Dec  8 19:56:16.283: Platform value is 194
+*Dec  8 19:56:18.911: %LINEPROTO-5-UPDOWN: Line protocol on Interface VoIP-Null0, changed state to up
+*Dec  8 19:56:18.911: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to down
+*Dec  8 19:56:18.911: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down
+*Dec  8 19:56:18.911: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to down
+*Dec  8 19:56:20.123: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to down
+*Dec  8 19:56:20.123: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down
+*Dec  8 19:56:20.123: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to down
+*Dec  8 19:57:15.875: %IP-5-WEBINST_KILL: Terminating DNS process
+*Dec  8 19:57:15.915: %LINK-5-CHANGED: Interface Embedded-Service-Engine0/0, changed state to administratively down
+*Dec  8 19:57:15.915: %LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to administratively down
+*Dec  8 19:57:15.915: %LINK-5-CHANGED: Interface GigabitEthernet0/1, changed state to administratively down
+*Dec  8 19:57:15.915: %LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+*Dec  8 19:57:17.075: %LINEPROTO-5-UPDOWN: Line protocol on Interface Embedded-Service-Engine0/0, changed state to down
+*Dec  8 19:57:19.667: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C
+----- wait WAIT:3 -----
+2900 Software (C2900-UNIVERSALK9-M), Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Wed 07-Nov-12 14:08 by prod_rel_team
+*Dec  8 19:57:19.727: %SNMP-5-COLDSTART: SNMP agent on host Router is undergoing a cold start
+*Dec  8 19:57:20.339: %SYS-6-BOOTTIME: Time taken to reboot after reload =  180 seconds
+----- pending -----
+
+*Dec  8 19:57:45.855: %DSPRM-5-UPDOWN: DSP 1 in slot 0, changed state to up
+----- enable -----
+enable
+Router#
+----- configure terminal -----
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#
+----- hostname core1 -----
+hostname core1
+core1(config)#
+----- ip domain name core1.local -----
+ip domain name core1.local
+core1(config)#
+----- crypto key generate rsa general-keys modulus 1024 -----
+crypto key generate rsa general-keys modulus 1024
+The name for the keys will be: core1.core1.local
+
+% The key modulus size is 1024 bits
+% Generating 1024 bit RSA keys, keys will be non-exportable...
+[OK] (elapsed time was 2 seconds)
+
+core1(config)#
+----- ip ssh version 2 -----
+ip ssh version 2
+core1(config)#
+*Dec  8 19:58:02.015: %SSH-5-ENABLED: SSH 1.99 has been enabled
+----- ip ssh time-out 60 -----
+ip ssh time-out 60
+core1(config)#
+----- ip ssh authentication-retries 3 -----
+ip ssh authentication-retries 3
+core1(config)#
+----- no ip http server -----
+no ip http server
+core1(config)#
+----- no ip http secure-server -----
+no ip http secure-server
+core1(config)#
+----- username admin secret award -----
+username admin secret award
+core1(config)#
+----- interface GigabitEthernet0/0 -----
+interface GigabitEthernet0/0
+core1(config-if)#
+----- ip address 172.16.1.10 255.255.255.0 -----
+ip address 172.16.1.10 255.255.255.0
+core1(config-if)#
+----- no shutdown -----
+no shutdown
+core1(config-if)#
+----- exit -----
+exit
+core1(config)#
+*Dec  8 19:58:30.927: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to down
+----- line con 0 -----
+line con 0
+core1(config-line)#
+----- login local -----
+login local
+core1(config-line)#
+----- exit -----
+exit
+core1(config)#
+----- line vty 0 15 -----
+line vty 0 15
+core1(config-line)#
+----- transport input ssh -----
+transport input ssh
+core1(config-line)#
+----- login local -----
+login local
+core1(config-line)#
+----- exit -----
+exit
+core1(config)#
+----- end -----
+end
+core1#
+*Dec  8 19:58:57.219: %SYS-5-CONFIG_I: Configured from console by console
+----- write memory -----
+write memory
+Building configuration...
+
+----- write memory -----
+write memory
+Building configuration...
+
+[OK]
+core1#
+----- show ip ssh -----
+show ip ssh
+SSH Enabled - version 2.0
+Authentication timeout: 60 secs; Authentication retries: 3
+Minimum expected Diffie Hellman key size : 1024 bits
+IOS Keys in SECSH format(ssh-rsa, base64 encoded):
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQD5UxYgP4fNpe4P4iT+govM+9gSmqqQzSSjS0s2pkuE
+rl0Tj15HCI81X3ej9yjmCcNYTPJ/nQOG5aJhiFKKppbS2bq8t1HfiTaqYfsEgSV4rmQTmXgsy+gpgA0N
+PfoHqvdykikUM5b6vMmd+VikkeMGwOGtngINTN7UgjXwgMaYMw==                            
+core1#
+----- show ip interface brief -----
+show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Embedded-Service-Engine0/0 unassigned      YES unset  administratively down down    
+GigabitEthernet0/0         172.16.1.10     YES manual down                  down    
+GigabitEthernet0/1         unassigned      YES unset  administratively down down    
+GigabitEthernet0/2         unassigned      YES unset  administratively down down    
+core1#
+----- show run -----
+show run
+Building configuration...
+
+
+Current configuration : 1638 bytes
+!
+! Last configuration change at 19:58:57 UTC Tue Dec 8 2026
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname core1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+ip cef
+!
+!
+!
+!
+          !
+!
+ip domain name core1.local
+no ipv6 cef
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+voice-card 0
+!
+!
+!
+!
+!
+!
+!
+!
+license udi pid CISCO2921/K9 sn FCZ171160GD
+hw-module pvdm 0/0
+          !
+!
+!
+username admin secret 4 h.0KMg.FPOlD3uVXJBnjmnLM1S8jKNWDIUzUQfGlDWc
+!
+redundancy
+!
+!
+ip ssh time-out 60
+ip ssh version 2
+csdb tcp synwait-time 30
+csdb tcp idle-time 3600
+csdb tcp finwait-time 5
+csdb tcp reassembly max-memory 1024
+csdb tcp reassembly max-queue-length 16
+csdb udp idle-time 30
+csdb icmp idle-time 10
+csdb session max-session 65535
+!
+!
+!
+!
+interface Embedded-Service-Engine0/0
+           no ip address
+ shutdown
+!
+interface GigabitEthernet0/0
+ ip address 172.16.1.10 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+!
+no ip http server
+          no ip http secure-server
+!
+!
+!
+!
+!
+control-plane
+!
+ !
+ !
+ !
+!
+!
+!
+mgcp profile default
+!
+!
+!
+!
+!
+gatekeeper
+ shutdown
+!
+          !
+!
+line con 0
+ login local
+line aux 0
+line 2
+ no activation-character
+ no exec
+ transport preferred none
+ transport input all
+ transport output pad telnet rlogin lapb-ta mop udptn v120 ssh
+ stopbits 1
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 15
+ login local
+ transport input ssh
+!
+scheduler allocate 20000 1000
+!
+end
+
+core1#
+----- dir flash0:default-config.text -----
+dir flash0:default-config.text
+Directory of flash0:/default-config.text
+
+    3  -rw-        5487   Dec 8 2026 19:46:56 +00:00  default-config.text
+
+256487424 bytes total (156307456 bytes free)
+core1#
+----- show clock -----
+show clock
+*19:59:29.323 UTC Tue Dec 8 2026
+core1#
+----- exit -----
+exit
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+core1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+
+
+
+
+
+
+
+----- show environment -----
+show environment
+SYSTEM POWER SUPPLY STATUS
+==========================
+ Internal Power Supply  Type: AC
+ Internal Power Supply  12V Output Status: Normal
+
+ External Redundant Power Supply is absent or powered off
+
+SYSTEM FAN STATUS
+=================
+ Fan 1 OK, Low speed setting
+ Fan 2 OK, Low speed setting
+ Fan 3 OK, Low speed setting
+ Fan 4 OK, Low speed setting
+
+SYSTEM TEMPERATURE STATUS
+=========================
+ Intake Left temperature: 17 Celsius, Normal
+ Intake Right temperature: 14 Celsius, Normal
+ Exhaust Left temperature: 21 Celsius, Normal
+ Exhaust Right temperature: 19 Celsius, Normal
+ CPU temperature: 44 Celsius, Normal
+ Power Supply Unit temperature: 34 Celsius, Normal
+
+          REAL TIME CLOCK BATTERY STATUS
+==============================
+ Battery OK (checked at power up)
+
+SYSTEM POWER
+===============
+ Motherboard Components Power consumption = 59.3 W
+ Total System Power consumption is: 59.3 W
+
+ Environmental information last updated 00:00:01 ago
+
+core1#
+----- show processes cpu -----
+show processes cpu
+CPU utilization for five seconds: 2%/0%; one minute: 3%; five minutes: 2%
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process 
+   1           0          44          0  0.00%  0.00%  0.00%   0 Chunk Manager    
+   2           4          39        102  0.00%  0.00%  0.00%   0 Load Meter       
+   3           8          71        112  0.07%  0.01%  0.00%   0 Exec             
+   4           0           1          0  0.00%  0.00%  0.00%   0 EDDRI_MAIN       
+   5           0           1          0  0.00%  0.00%  0.00%   0 RO Notify Timers 
+   6         108          27       4000  0.00%  0.04%  0.01%   0 Check heaps      
+   7           4           5        800  0.00%  0.00%  0.00%   0 Pool Manager     
+   8           0           1          0  0.00%  0.00%  0.00%   0 DiscardQ Backgro 
+   9           0           2          0  0.00%  0.00%  0.00%   0 Timers           
+  10           0          53          0  0.00%  0.00%  0.00%   0 WATCH_AFS        
+  11           0           1          0  0.00%  0.00%  0.00%   0 License Client N 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+  12           0           1          0  0.00%  0.00%  0.00%   0 Image License br 
+  13         168           5      33600  1.19%  0.13%  0.03%   0 Licensing Auto U 
+  14         168         187        898  0.55%  0.10%  0.03%   0 Environmental mo 
+  15           0          51          0  0.00%  0.00%  0.00%   0 IPC Event Notifi 
+  16           0           5          0  0.00%  0.00%  0.00%   0 IPC Dynamic Cach 
+  17           0           1          0  0.00%  0.00%  0.00%   0 IPC Session Serv 
+  18           0           1          0  0.00%  0.00%  0.00%   0 IPC Zone Manager 
+  19           0         245          0  0.00%  0.00%  0.00%   0 IPC Periodic Tim 
+  20           0         245          0  0.00%  0.00%  0.00%   0 IPC Deferred Por 
+  21           0           1          0  0.00%  0.00%  0.00%   0 IPC Process leve 
+  22           0           1          0  0.00%  0.00%  0.00%   0 IPC Seat Manager 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+  23           0          16          0  0.00%  0.00%  0.00%   0 IPC Check Queue  
+  24           0           1          0  0.00%  0.00%  0.00%   0 IPC Seat RX Cont 
+  25           0           1          0  0.00%  0.00%  0.00%   0 IPC Seat TX Cont 
+  26           0          27          0  0.00%  0.00%  0.00%   0 IPC Keep Alive M 
+  27           0          51          0  0.00%  0.00%  0.00%   0 IPC Loadometer   
+  28           0           1          0  0.00%  0.00%  0.00%   0 Crash writer     
+  29           0           1          0  0.00%  0.00%  0.00%   0 Exception contro 
+  30           0           2          0  0.00%  0.00%  0.00%   0 SSH Event handle 
+  31           0           1          0  0.00%  0.00%  0.00%   0 IFS Agent Manage 
+  32           0           1          0  0.00%  0.00%  0.00%   0 ARP Input        
+  33           0         267          0  0.00%  0.00%  0.00%   0 ARP Background   
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+  34           0           2          0  0.00%  0.00%  0.00%   0 ATM Idle Timer   
+  35           0           1          0  0.00%  0.00%  0.00%   0 ATM ASYNC PROC   
+  36           0           1          0  0.00%  0.00%  0.00%   0 CEF MIB API      
+  37           0           1          0  0.00%  0.00%  0.00%   0 AAA_SERVER_DEADT 
+  38           0           1          0  0.00%  0.00%  0.00%   0 Policy Manager   
+  39           0           2          0  0.00%  0.00%  0.00%   0 DDR Timers       
+  40           0           4          0  0.00%  0.00%  0.00%   0 Entity MIB API   
+  41        2448          30      81600  0.00%  0.20%  0.43%   0 PrstVbl          
+  42           0           2          0  0.00%  0.00%  0.00%   0 Serial Backgroun 
+  43           0           1          0  0.00%  0.00%  0.00%   0 RMI RM Notify Wa 
+  44        3216        1286       2500  0.00%  0.27%  0.61%   0 SMART            
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+  45           4           1       4000  0.00%  0.00%  0.00%   0 RF SCTPthread    
+  46           0           1          0  0.00%  0.00%  0.00%   0 CHKPT RG SCTPthr 
+  47           0           1          0  0.00%  0.00%  0.00%   0 ARP Snoop        
+  48           0         188          0  0.00%  0.00%  0.00%   0 GraphIt          
+  49           0           2          0  0.00%  0.00%  0.00%   0 Dialer event     
+  50           0           1          0  0.00%  0.00%  0.00%   0 SERIAL A'detect  
+  51           0           2          0  0.00%  0.00%  0.00%   0 XML Proxy Client 
+  52           0           1          0  0.00%  0.00%  0.00%   0 Critical Bkgnd   
+  53           4         104         38  0.00%  0.00%  0.00%   0 Net Background   
+  54           0           2          0  0.00%  0.00%  0.00%   0 IDB Work         
+  55           0          13          0  0.00%  0.00%  0.00%   0 Logger           
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+  56           0         183          0  0.00%  0.00%  0.00%   0 TTY Background   
+  58           4          12        333  0.00%  0.00%  0.00%   0 RF Slave Main Th 
+  59           4           2       2000  0.00%  0.00%  0.00%   0 IF-MGR control p 
+  60           0           7          0  0.00%  0.00%  0.00%   0 IF-MGR event pro 
+  61           0           1          0  0.00%  0.00%  0.00%   0 Inode Table Dest 
+  62           0           2          0  0.00%  0.00%  0.00%   0 cpf_msg_holdq_pr 
+  63           0           1          0  0.00%  0.00%  0.00%   0 cpf_msg_rcvq_pro 
+  64           0           1          0  0.00%  0.00%  0.00%   0 cpf_process_tpQ  
+  65           0           1          0  0.00%  0.00%  0.00%   0 CHKPT Test clien 
+  66           0           1          0  0.00%  0.00%  0.00%   0 CHKPT Test clien 
+  67           0           1          0  0.00%  0.00%  0.00%   0 CHKPT Test clien 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+  68           0           1          0  0.00%  0.00%  0.00%   0 CHKPT Test clien 
+  69           0           1          0  0.00%  0.00%  0.00%   0 CHKPT Test clien 
+  70           0           1          0  0.00%  0.00%  0.00%   0 CHKPT Test clien 
+  71           0           1          0  0.00%  0.00%  0.00%   0 CHKPT Test clien 
+  72           0           1          0  0.00%  0.00%  0.00%   0 CHKPT Test clien 
+  73           0           1          0  0.00%  0.00%  0.00%   0 CHKPT Test clien 
+  74           0           1          0  0.00%  0.00%  0.00%   0 CHKPT Test clien 
+  75           0           1          0  0.00%  0.00%  0.00%   0 CHKPT Test clien 
+  76           0           1          0  0.00%  0.00%  0.00%   0 Crypto PKI-HA    
+  77           0           3          0  0.00%  0.00%  0.00%   0 TDM Management   
+  78           0          12          0  0.00%  0.00%  0.00%   0 RF Master Main T 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+  79           0           7          0  0.00%  0.00%  0.00%   0 RF Master Status 
+  80           0           1          0  0.00%  0.00%  0.00%   0 Net Input        
+  81           0          39          0  0.00%  0.00%  0.00%   0 Compute load avg 
+  82          28           9       3111  0.00%  0.00%  0.00%   0 Per-minute Jobs  
+  83           0         250          0  0.00%  0.01%  0.00%   0 Per-Second Jobs  
+  84           0           1          0  0.00%  0.00%  0.00%   0 AggMgr Process   
+  85           0           1          0  0.00%  0.00%  0.00%   0 Token Daemon     
+  86           0           1          0  0.00%  0.00%  0.00%   0 Transport Port A 
+  87           0          51          0  0.00%  0.00%  0.00%   0 HC Counter Timer 
+  88           0           2          0  0.00%  0.00%  0.00%   0 SM Monitor       
+  89           0           2          0  0.00%  0.00%  0.00%   0 Bryce I2C CMD Qu 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+  90           0           2          0  0.00%  0.00%  0.00%   0 SM Installer     
+  91           0           1          0  0.00%  0.00%  0.00%   0 dev_device_inser 
+  92           0           1          0  0.00%  0.00%  0.00%   0 dev_device_remov 
+  93           0           1          0  0.00%  0.00%  0.00%   0 sal_dpc_process  
+  94           0           1          0  0.00%  0.00%  0.00%   0 ARL Table Manage 
+  95           0           2          0  0.00%  0.00%  0.00%   0 ESWPPM           
+  96           0           2          0  0.00%  0.00%  0.00%   0 Eswilp Storm Con 
+  97           0           2          0  0.00%  0.00%  0.00%   0 ESWILPPM         
+  98           0           2          0  0.00%  0.00%  0.00%   0 Eswilp Storm Con 
+  99           0           2          0  0.00%  0.00%  0.00%   0 DXMRVL           
+ 100           0           1          0  0.00%  0.00%  0.00%   0 esw_mrvl mat que 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 101           0           2          0  0.00%  0.00%  0.00%   0 ehwic_eswge Proc 
+ 102          20         751         26  0.15%  0.15%  0.08%   0 Netclock Backgro 
+ 103           0           1          0  0.00%  0.00%  0.00%   0 RF_INTERDEV_DELA 
+ 104           0           1          0  0.00%  0.00%  0.00%   0 RF_INTERDEV_SCTP 
+ 105           0           4          0  0.00%  0.00%  0.00%   0 EEM ED Identity  
+ 106           0           9          0  0.00%  0.00%  0.00%   0 EEM ED ND        
+ 107           0           1          0  0.00%  0.00%  0.00%   0 VIDEO DSPRM MAIN 
+ 108           0           2          0  0.00%  0.00%  0.00%   0 VNM DSPRM MAIN   
+ 109           0           7          0  0.00%  0.00%  0.00%   0 FLEX DNLD MAIN   
+ 110           0           2          0  0.00%  0.00%  0.00%   0 UCSE Monitor     
+ 111           0         189          0  0.00%  0.00%  0.00%   0 Ether-Switch RBC 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 113           0           1          0  0.00%  0.00%  0.00%   0 IGMP Snooping Pr 
+ 114           0           1          0  0.00%  0.00%  0.00%   0 IGMP Snooping Re 
+ 115           0           8          0  0.00%  0.00%  0.00%   0 Call Management  
+ 116           4           2       2000  0.00%  0.00%  0.00%   0 USB Startup      
+ 117           0           1          0  0.00%  0.00%  0.00%   0 CF_INTERDEV_SCTP 
+ 118           0         373          0  0.07%  0.02%  0.00%   0 BPSM stat Proces 
+ 119           0           1          0  0.00%  0.00%  0.00%   0 Async write proc 
+ 120           0           1          0  0.00%  0.00%  0.00%   0 Async write proc 
+ 121           0           1          0  0.00%  0.00%  0.00%   0 Async write proc 
+ 122           0           1          0  0.00%  0.00%  0.00%   0 Async write proc 
+ 123           0           5          0  0.00%  0.00%  0.00%   0 DFS flush period 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 124           0           1          0  0.00%  0.00%  0.00%   0 IP ARP Adjacency 
+ 125           0           1          0  0.00%  0.00%  0.00%   0 IP ARP Retry Age 
+ 126           0           5          0  0.00%  0.00%  0.00%   0 IP Input         
+ 127           0           1          0  0.00%  0.00%  0.00%   0 ICMP event handl 
+ 128           0         265          0  0.00%  0.00%  0.00%   0 FHRP Main thread 
+ 129           0           1          0  0.00%  0.00%  0.00%   0 VRRP Main thread 
+ 130           0        4061          0  0.00%  0.02%  0.00%   0 VRRS Main thread 
+ 131           0           2          0  0.00%  0.00%  0.00%   0 Ethernet CFM     
+ 132           0        1244          0  0.00%  0.00%  0.00%   0 Ethernet Timer C 
+ 133           8       25071          0  0.15%  0.12%  0.07%   0 Ethernet Msec Ti 
+ 134           0           2          0  0.00%  0.00%  0.00%   0 Auth Manager     
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 135           0           1          0  0.00%  0.00%  0.00%   0 AUTH POLICY Fram 
+ 136           0           2          0  0.00%  0.00%  0.00%   0 Dot1x Mgr Proces 
+ 137           0           1          0  0.00%  0.00%  0.00%   0 802.1x Webauth F 
+ 138           0           1          0  0.00%  0.00%  0.00%   0 EAP Framework    
+ 139           0           2          0  0.00%  0.00%  0.00%   0 CMD HANDLER      
+ 140           0           2          0  0.00%  0.00%  0.00%   0 DTP Protocol     
+ 141           0           1          0  0.00%  0.00%  0.00%   0 SFF8472          
+ 142           0         208          0  0.00%  0.00%  0.00%   0 PI MATM Aging Pr 
+ 143           0          22          0  0.00%  0.00%  0.00%   0 EtherChnl        
+ 144           0           2          0  0.00%  0.00%  0.00%   0 call_home_les_oi 
+ 145           0           1          0  0.00%  0.00%  0.00%   0 SMI Director DB  
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 146           0           1          0  0.00%  0.00%  0.00%   0 SMI CDP Update H 
+ 147           0           1          0  0.00%  0.00%  0.00%   0 SMI Backup Proce 
+ 148           0           2          0  0.00%  0.00%  0.00%   0 RG Faults Timer  
+ 149           0           2          0  0.00%  0.00%  0.00%   0 RG Protocol Time 
+ 150           0           2          0  0.00%  0.00%  0.00%   0 RG Transport Tim 
+ 151           0           1          0  0.00%  0.00%  0.00%   0 RG VP            
+ 152           0           2          0  0.00%  0.00%  0.00%   0 RG AR            
+ 153           0           3          0  0.00%  0.00%  0.00%   0 CTS CORE         
+ 154           0           5          0  0.00%  0.00%  0.00%   0 SXP CORE         
+ 155           0           3          0  0.00%  0.00%  0.00%   0 DHCP Snooping    
+ 156           0           2          0  0.00%  0.00%  0.00%   0 IP Host Track Pr 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 157           0           2          0  0.00%  0.00%  0.00%   0 AAA Server       
+ 158           0           1          0  0.00%  0.00%  0.00%   0 AAA ACCT Proc    
+ 159           0           1          0  0.00%  0.00%  0.00%   0 ACCT Periodic Pr 
+ 160           0           1          0  0.00%  0.00%  0.00%   0 AAA System Acct  
+ 161           0          32          0  0.00%  0.00%  0.00%   0 CDP Protocol     
+ 162           0           2          0  0.00%  0.00%  0.00%   0 AAA Dictionary R 
+ 163           0           2          0  0.00%  0.00%  0.00%   0 Ethernet LMI     
+ 164           0           2          0  0.00%  0.00%  0.00%   0 Ethernet OAM Pro 
+ 165           0           2          0  0.00%  0.00%  0.00%   0 CEF switching ba 
+ 166           0           1          0  0.00%  0.00%  0.00%   0 ADJ NSF process  
+ 167           0           2          0  0.00%  0.00%  0.00%   0 ATM OAM Input    
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 168           0           2          0  0.00%  0.00%  0.00%   0 ATM OAM TIMER    
+ 169           0           2          0  0.00%  0.00%  0.00%   0 IPAM/ODAP Events 
+ 170           0        8192          0  0.07%  0.02%  0.00%   0 IPAM Manager     
+ 171           0           2          0  0.00%  0.00%  0.00%   0 IPAM Events      
+ 172           0           3          0  0.00%  0.00%  0.00%   0 PIM register asy 
+ 173           0           3          0  0.00%  0.00%  0.00%   0 MOP Protocols    
+ 174           0           2          0  0.00%  0.00%  0.00%   0 PPP SIP          
+ 175           0           2          0  0.00%  0.00%  0.00%   0 PPP Bind         
+ 176           0           2          0  0.00%  0.00%  0.00%   0 PPP IP Route     
+ 177           0           1          0  0.00%  0.00%  0.00%   0 HQF TUNNEL       
+ 179           0           1          0  0.00%  0.00%  0.00%   0 SSS Manager      
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 180           0           1          0  0.00%  0.00%  0.00%   0 SSS Policy Manag 
+ 181           0           1          0  0.00%  0.00%  0.00%   0 SSS Feature Mana 
+ 182           0        1061          0  0.00%  0.00%  0.00%   0 SSS Feature Time 
+ 183           0           2          0  0.00%  0.00%  0.00%   0 Spanning Tree    
+ 184           0           2          0  0.00%  0.00%  0.00%   0 SSM connection m 
+ 185           0           1          0  0.00%  0.00%  0.00%   0 WAAS Process     
+ 186           0           1          0  0.00%  0.00%  0.00%   0 X.25 Encaps Mana 
+ 187           0           1          0  0.00%  0.00%  0.00%   0 IPv6 ping proces 
+ 188           0           5          0  0.00%  0.00%  0.00%   0 FRR Background P 
+ 189           4           7        571  0.00%  0.00%  0.00%   0 CEF background p 
+ 190           0           1          0  0.00%  0.00%  0.00%   0 fib_fib_bfd_sb e 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 191           0           1          0  0.00%  0.00%  0.00%   0 Tunnel FIB       
+ 192           0           2          0  0.00%  0.00%  0.00%   0 HQF Output Shape 
+ 193           0           2          0  0.00%  0.00%  0.00%   0 HQF Input Shaper 
+ 194           4         399         10  0.00%  0.00%  0.00%   0 CEF: IPv4 proces 
+ 195           0           2          0  0.00%  0.00%  0.00%   0 ADJ background   
+ 196           0           3          0  0.00%  0.00%  0.00%   0 Collection proce 
+ 197           0           2          0  0.00%  0.00%  0.00%   0 IPMUXv4          
+ 198           0           2          0  0.00%  0.00%  0.00%   0 IPMUXv6          
+ 199           0           1          0  0.00%  0.00%  0.00%   0 IPC UDP Input    
+ 200           0           1          0  0.00%  0.00%  0.00%   0 Socket Timers    
+ 201           0           1          0  0.00%  0.00%  0.00%   0 Critical Auth    
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 202           0           2          0  0.00%  0.00%  0.00%   0 Dot1x Supplicant 
+ 203           0           2          0  0.00%  0.00%  0.00%   0 Dot1x Supplicant 
+ 204           0           2          0  0.00%  0.00%  0.00%   0 Dot1x Supplicant 
+ 205           4           2       2000  0.00%  0.00%  0.00%   0 L2MM             
+ 206           0           1          0  0.00%  0.00%  0.00%   0 MRD              
+ 207           0           1          0  0.00%  0.00%  0.00%   0 IGMPSN           
+ 208           0           2          0  0.00%  0.00%  0.00%   0 L2X Switching Ev 
+ 209           0           1          0  0.00%  0.00%  0.00%   0 MAB Framework    
+ 210           0           2          0  0.00%  0.00%  0.00%   0 RG Media Timer   
+ 211           0           1          0  0.00%  0.00%  0.00%   0 RG If-Mgr Timer  
+ 212           0           2          0  0.00%  0.00%  0.00%   0 Routing Topology 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 213           0           2          0  0.00%  0.00%  0.00%   0 IP RIB Update    
+ 214           4           8        500  0.00%  0.00%  0.00%   0 IP Background    
+ 215           0           9          0  0.00%  0.00%  0.00%   0 IP Connected Rou 
+ 216           0           1          0  0.00%  0.00%  0.00%   0 IP Traceroute    
+ 217           0           3          0  0.00%  0.00%  0.00%   0 Service Routing  
+ 218           4           6        666  0.00%  0.00%  0.00%   0 SR CapMan Proces 
+ 219           0           1          0  0.00%  0.00%  0.00%   0 SNMP Timers      
+ 220           0           3          0  0.00%  0.00%  0.00%   0 SCTP Main Proces 
+ 221           0           1          0  0.00%  0.00%  0.00%   0 TCP Timer        
+ 222           0           1          0  0.00%  0.00%  0.00%   0 TCP Protocols    
+ 223           0           2          0  0.00%  0.00%  0.00%   0 HTTP CORE        
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 224           0           1          0  0.00%  0.00%  0.00%   0 IUA Main Process 
+ 225           0         220          0  0.00%  0.00%  0.00%   0 RUDPV1 Main Proc 
+ 226           0           1          0  0.00%  0.00%  0.00%   0 bsm_timers       
+ 227           0         279          0  0.00%  0.00%  0.00%   0 bsm_xmt_proc     
+ 228           0           7          0  0.00%  0.00%  0.00%   0 Flow Exporter Ti 
+ 229           0           2          0  0.00%  0.00%  0.00%   0 PPP Compress Inp 
+ 230           0           2          0  0.00%  0.00%  0.00%   0 PPP Compress Res 
+ 231           0           1          0  0.00%  0.00%  0.00%   0 COPS             
+ 232           0           2          0  0.00%  0.00%  0.00%   0 Dialer Forwarder 
+ 233           0           2          0  0.00%  0.00%  0.00%   0 ADJ resolve proc 
+ 234           0           9          0  0.00%  0.00%  0.00%   0 Call Home Timer  
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 235           0           3          0  0.00%  0.00%  0.00%   0 MFIB Master back 
+ 236           0           2          0  0.00%  0.00%  0.00%   0 Multicast Offloa 
+ 237           0           1          0  0.00%  0.00%  0.00%   0 RARP Input       
+ 238           0           2          0  0.00%  0.00%  0.00%   0 static           
+ 239           0           1          0  0.00%  0.00%  0.00%   0 IP IRDP          
+ 240           0           1          0  0.00%  0.00%  0.00%   0 LAPB Process     
+ 241           0           1          0  0.00%  0.00%  0.00%   0 PAD InCall       
+ 242           0           2          0  0.00%  0.00%  0.00%   0 X.25 Background  
+ 243           0          19          0  0.00%  0.00%  0.00%   0 QoS stats proces 
+ 244           0           1          0  0.00%  0.00%  0.00%   0 VPDN call manage 
+ 246           0           1          0  0.00%  0.00%  0.00%   0 IPv6 RIB Event H 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 247           0           2          0  0.00%  0.00%  0.00%   0 RLM groups Proce 
+ 248           4           2       2000  0.00%  0.00%  0.00%   0 PPP NBF          
+ 249           0           2          0  0.00%  0.00%  0.00%   0 Border Element p 
+ 250           0           2          0  0.00%  0.00%  0.00%   0 gk process       
+ 251           0          13          0  0.00%  0.00%  0.00%   0 CRM_CALL_UPDATE_ 
+ 253           0           2          0  0.00%  0.00%  0.00%   0 AAA Cached Serve 
+ 254           0           2          0  0.00%  0.00%  0.00%   0 ENABLE AAA       
+ 255           0           1          0  0.00%  0.00%  0.00%   0 EM Background Pr 
+ 256           0           1          0  0.00%  0.00%  0.00%   0 IDMGR CORE       
+ 257           0           1          0  0.00%  0.00%  0.00%   0 Key chain liveke 
+ 258           0           2          0  0.00%  0.00%  0.00%   0 LINE AAA         
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 259           0           2          0  0.00%  0.00%  0.00%   0 LOCAL AAA        
+ 260           0           2          0  0.00%  0.00%  0.00%   0 TPLUS            
+ 261         680           2     340000  0.00%  0.00%  0.00%   0 NIST rng proc    
+ 262           0           3          0  0.00%  0.00%  0.00%   0 LDAP process     
+ 263           0           2          0  0.00%  0.00%  0.00%   0 STUN_APP         
+ 264           0           1          0  0.00%  0.00%  0.00%   0 STUN_TEST        
+ 265           0           2          0  0.00%  0.00%  0.00%   0 VSP_MGR          
+ 266           0           2          0  0.00%  0.00%  0.00%   0 CSDB Timer proce 
+ 267           0           2          0  0.00%  0.00%  0.00%   0 crypto engine pr 
+ 268          36           4       9000  0.00%  0.00%  0.00%   0 Crypto CA        
+ 269           0           1          0  0.00%  0.00%  0.00%   0 Crypto PKI-CRL   
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 270           0           1          0  0.00%  0.00%  0.00%   0 encrypt proc     
+ 271        2164         186      11634  0.00%  0.16%  0.37%   0 crypto sw pk pro 
+ 272           0           2          0  0.00%  0.00%  0.00%   0 MMON PROCESS     
+ 273           0        6942          0  0.07%  0.01%  0.00%   0 MMON MENG        
+ 274           0         164          0  0.00%  0.00%  0.00%   0 FLEX DSPRM MAIN  
+ 275           0          86          0  0.00%  0.00%  0.00%   0 FLEX DSP KEEPALI 
+ 276           0           1          0  0.00%  0.00%  0.00%   0 CCVPM_HTSP       
+ 277           0           2          0  0.00%  0.00%  0.00%   0 VPM_MWI_BACKGROU 
+ 279           0           1          0  0.00%  0.00%  0.00%   0 VPM_CONN_CHK_BAC 
+ 280           0           1          0  0.00%  0.00%  0.00%   0 CCVPM_R2         
+ 281           0           1          0  0.00%  0.00%  0.00%   0 IP TRUST Registe 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 282           0           1          0  0.00%  0.00%  0.00%   0 EPHONE MWI Refre 
+ 283           0           1          0  0.00%  0.00%  0.00%   0 FB/KS Log HouseK 
+ 284           0           2          0  0.00%  0.00%  0.00%   0 EPHONE MWI BG Pr 
+ 285           0           1          0  0.00%  0.00%  0.00%   0 Skinny HW confer 
+ 286           0           2          0  0.00%  0.00%  0.00%   0 CTI Front End Pr 
+ 287           0           2          0  0.00%  0.00%  0.00%   0 CTI Call Control 
+ 288           0           2          0  0.00%  0.00%  0.00%   0 CTI Line Monitor 
+ 289           0           1          0  0.00%  0.00%  0.00%   0 CME CTI Device M 
+ 290           0           9          0  0.00%  0.00%  0.00%   0 VOICE REG BG Pro 
+ 291           0         229          0  0.00%  0.00%  0.00%   0 CME Extension Mo 
+ 292           0           1          0  0.00%  0.00%  0.00%   0 Presence Process 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 293           0           1          0  0.00%  0.00%  0.00%   0 DS0 PCM Capture  
+ 295           0           1          0  0.00%  0.00%  0.00%   0 http client proc 
+ 297           0           1          0  0.00%  0.00%  0.00%   0 QOS_MODULE_MAIN  
+ 298           0           1          0  0.00%  0.00%  0.00%   0 RPMS_PROC_MAIN   
+ 299           0           1          0  0.00%  0.00%  0.00%   0 VoIP AAA         
+ 300           0           2          0  0.00%  0.00%  0.00%   0 Dialog Manager   
+ 301           0           1          0  0.00%  0.00%  0.00%   0 Licensing MIB pr 
+ 302           0           2          0  0.00%  0.00%  0.00%   0 Control-plane ho 
+ 303           0           1          0  0.00%  0.00%  0.00%   0 PM Callback      
+ 304           0          20          0  0.00%  0.00%  0.00%   0 dhcp snooping sw 
+ 306           0           3          0  0.00%  0.00%  0.00%   0 AAA SEND STOP EV 
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 307           0           1          0  0.00%  0.00%  0.00%   0 Test AAA Client  
+ 308           0           4          0  0.00%  0.00%  0.00%   0 EEM ED Routing   
+ 309           4          14        285  0.00%  0.00%  0.00%   0 EEM ED Syslog    
+ 310           0           4          0  0.00%  0.00%  0.00%   0 EEM ED NHRP      
+ 311           0           4          0  0.00%  0.00%  0.00%   0 EEM ED Track     
+ 312           0           4          0  0.00%  0.00%  0.00%   0 EEM ED Resource  
+ 313           0          25          0  0.00%  0.00%  0.00%   0 RMON Recycle Pro 
+ 314           0           2          0  0.00%  0.00%  0.00%   0 RMON Deferred Se 
+ 315           0           1          0  0.00%  0.00%  0.00%   0 Syslog Traps     
+ 316           0           1          0  0.00%  0.00%  0.00%   0 WAN Optimization 
+ 318           4           2       2000  0.00%  0.00%  0.00%   0 VLAN Manager     
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 319           0           1          0  0.00%  0.00%  0.00%   0 LICENSE AGENT    
+ 320           0           3          0  0.00%  0.00%  0.00%   0 RBM CORE         
+ 321           0           3          0  0.00%  0.00%  0.00%   0 CTS credentials  
+ 322           8         916          8  0.00%  0.00%  0.00%   0 EEM Server       
+ 323           8          11        727  0.00%  0.00%  0.00%   0 Call Home proces 
+ 324           0           3          0  0.00%  0.00%  0.00%   0 EEM Policy Direc 
+ 326           0           4          0  0.00%  0.00%  0.00%   0 EEM ED CLI       
+ 327           0           4          0  0.00%  0.00%  0.00%   0 EEM ED Counter   
+ 328           0           4          0  0.00%  0.00%  0.00%   0 EEM ED Interface 
+ 329           0           4          0  0.00%  0.00%  0.00%   0 EEM ED IOSWD     
+ 330           0           4          0  0.00%  0.00%  0.00%   0 EEM ED None      
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 331           0           4          0  0.00%  0.00%  0.00%   0 EEM ED OIR       
+ 332           4           9        444  0.00%  0.00%  0.00%   0 EEM ED RF        
+ 333           4           4       1000  0.00%  0.00%  0.00%   0 EEM ED SNMP      
+ 334           0           4          0  0.00%  0.00%  0.00%   0 EEM ED SNMP Obje 
+ 335           0           4          0  0.00%  0.00%  0.00%   0 EEM ED SNMP Noti 
+ 336           0           9          0  0.00%  0.00%  0.00%   0 EEM ED Timer     
+ 337           0           4          0  0.00%  0.00%  0.00%   0 EEM ED Test      
+ 338           0           4          0  0.00%  0.00%  0.00%   0 EEM ED Config    
+ 339           0           4          0  0.00%  0.00%  0.00%   0 EEM ED Env       
+ 341           4           4       1000  0.00%  0.00%  0.00%   0 EEM ED Nf        
+ 342           0           8          0  0.00%  0.00%  0.00%   0 Syslog           
+           PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 343           0           4          0  0.00%  0.00%  0.00%   0 EEM ED RPC       
+ 344           0           4          0  0.00%  0.00%  0.00%   0 EEM ED Ipsla     
+ 345           0           1          0  0.00%  0.00%  0.00%   0 IP SLAs Ethernet 
+ 346           0         274          0  0.00%  0.00%  0.00%   0 trunk conditioni 
+ 347           0           1          0  0.00%  0.00%  0.00%   0 trunk conditioni 
+ 348           0          60          0  0.00%  0.00%  0.00%   0 VDC process      
+ 349           0           1          0  0.00%  0.00%  0.00%   0 tHUB             
+ 350           0           2          0  0.00%  0.00%  0.00%   0 MRIB Process     
+ 351           0          11          0  0.00%  0.00%  0.00%   0 EEM Helper Threa 
+ 352           0         295          0  0.00%  0.00%  0.00%   0 DHCP Client     
+core1#
+----- show logging -----
+show logging
+Syslog logging: enabled (0 messages dropped, 2 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+
+
+
+No Inactive Message Discriminator.
+
+
+    Console logging: level debugging, 26 messages logged, xml disabled,
+                     filtering disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 26 messages logged, xml disabled,
+                    filtering disabled
+    Exception Logging: size (4096 bytes)
+    Count and timestamp logging messages: disabled
+    Persistent logging: disabled
+
+No active filter modules.
+
+              Trap logging: level informational, 27 message lines logged
+        Logging Source-Interface:       VRF Name:
+
+Log Buffer (8192 bytes):
+
+*Jan  2 00:00:03.783: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c2900 Next reboot level = ipbasek9 and License = ipbasek9
+*Jan  2 00:00:03.919: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c2900 Next reboot level = uck9 and License = uck9
+*Dec  8 19:56:06.635: %IFMGR-7-NO_IFINDEX_FILE: Unable to open nvram:/ifIndex-table No such file or directory
+*Dec  8 19:56:06.639: c3600_scp_set_dstaddr2_idb(184)add = 80 name is Embedded-Service-Engine0/0
+*Dec  8 19:56:13.571: %PVDM-6-UNSUPPORTED: Codec G.723 is not supported on PVDM3.
+*Dec  8 19:56:16.283: Platform value is 194
+*Dec  8 19:56:18.911: %LINEPROTO-5-UPDOWN: Line protocol on Interface VoIP-Null0, changed state to up
+*Dec  8 19:56:18.911: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to down
+*Dec  8 19:56:18.911: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down
+*Dec  8 19:56:18.911: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to down
+          *Dec  8 19:56:20.123: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to down
+*Dec  8 19:56:20.123: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down
+*Dec  8 19:56:20.123: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to down
+*Dec  8 19:57:15.875: %IP-5-WEBINST_KILL: Terminating DNS process
+*Dec  8 19:57:15.915: %LINK-5-CHANGED: Interface Embedded-Service-Engine0/0, changed state to administratively down
+*Dec  8 19:57:15.915: %LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to administratively down
+*Dec  8 19:57:15.915: %LINK-5-CHANGED: Interface GigabitEthernet0/1, changed state to administratively down
+*Dec  8 19:57:15.915: %LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+*Dec  8 19:57:17.075: %LINEPROTO-5-UPDOWN: Line protocol on Interface Embedded-Service-Engine0/0, changed state to down
+*Dec  8 19:57:19.667: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M), Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Wed 07-Nov-12 14:08 by prod_rel_team
+          *Dec  8 19:57:19.727: %SNMP-5-COLDSTART: SNMP agent on host Router is undergoing a cold start
+*Dec  8 19:57:20.339: %SYS-6-BOOTTIME: Time taken to reboot after reload =  180 seconds
+*Dec  8 19:57:45.855: %DSPRM-5-UPDOWN: DSP 1 in slot 0, changed state to up
+*Dec  8 19:58:02.015: %SSH-5-ENABLED: SSH 1.99 has been enabled
+*Dec  8 19:58:30.927: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to down
+*Dec  8 19:58:57.219: %SYS-5-CONFIG_I: Configured from console by console
+core1#
+----- show cdp neighbors -----
+show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 
+                  D - Remote, C - CVTA, M - Two-port Mac Relay 
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+core1#
+----- show interfaces summary -----
+show interfaces summary
+
+ *: interface is up
+ IHQ: pkts in input hold queue     IQD: pkts dropped from input queue
+ OHQ: pkts in output hold queue    OQD: pkts dropped from output queue
+ RXBS: rx rate (bits/sec)          RXPS: rx rate (pkts/sec)
+ TXBS: tx rate (bits/sec)          TXPS: tx rate (pkts/sec)
+ TRTL: throttle count
+
+  Interface                   IHQ       IQD       OHQ       OQD      RXBS      RXPS      TXBS      TXPS      TRTL
+-----------------------------------------------------------------------------------------------------------------
+  Em0/0                         0         0         0         0         0         0         0         0         0
+  GigabitEthernet0/0            0         0         0         0         0         0         0         0         0
+  GigabitEthernet0/1            0         0         0         0         0         0         0         0         0
+  GigabitEthernet0/2            0         0         0         0         0         0         0         0         0
+core1#
+----- rename flash0:default-config.text flash0:old-config-20261208.text -----
+rename flash0:default-config.text flash0:old-config-20261208.text
+Destination filename [old-config-20261208.text]? 
+----- dir flash0: -----
+dir flash0:
+core1#
+----- show run | include hostname|username|ip address|transport input -----
+show run | include hostname|username|ip address|transport input
+hostname core1
+username admin secret 4 h.0KMg.FPOlD3uVXJBnjmnLM1S8jKNWDIUzUQfGlDWc
+ no ip address
+ ip address 172.16.1.10 255.255.255.0
+ no ip address
+ no ip address
+ transport input all
+ transport input ssh
+ transport input ssh
+core1#
+----- dir flash0: -----
+dir flash0:
+Directory of flash0:/
+
+    1  -rw-    97991400  Mar 12 2013 21:19:22 +00:00  c2900-universalk9-mz.SPA.152-4.M2.bin
+    2  -rw-        3064  Mar 12 2013 21:29:18 +00:00  cpconfig-29xx.cfg
+    4  drw-           0  Mar 12 2013 21:29:42 +00:00  ccpexp
+  240  -rw-        2464  Mar 12 2013 21:31:24 +00:00  home.shtml
+    3  -rw-        5487   Dec 8 2026 19:46:56 +00:00  dir
+
+256487424 bytes total (156307456 bytes free)
+core1#
+----- rename flash0:dir flash0:old-config-20261208.text -----
+rename flash0:dir flash0:old-config-20261208.text
+Destination filename [old-config-20261208.text]? 
+----- <ENTER> -----
+
+core1#
+----- dir flash0: -----
+dir flash0:
+Directory of flash0:/
+
+    1  -rw-    97991400  Mar 12 2013 21:19:22 +00:00  c2900-universalk9-mz.SPA.152-4.M2.bin
+    2  -rw-        3064  Mar 12 2013 21:29:18 +00:00  cpconfig-29xx.cfg
+    3  -rw-        5487   Dec 8 2026 19:46:56 +00:00  old-config-20261208.text
+    4  drw-           0  Mar 12 2013 21:29:42 +00:00  ccpexp
+  240  -rw-        2464  Mar 12 2013 21:31:24 +00:00  home.shtml
+
+256487424 bytes total (156307456 bytes free)
+core1#
+----- show startup-config | include hostname|username|ip address|transport input -----
+show startup-config | include hostname|username|ip address|transport in$p-config | include hostname|username|ip address|transport inp         ut
+hostname core1
+username admin secret 4 h.0KMg.FPOlD3uVXJBnjmnLM1S8jKNWDIUzUQfGlDWc
+ no ip address
+ ip address 172.16.1.10 255.255.255.0
+ no ip address
+ no ip address
+ transport input all
+ transport input ssh
+ transport input ssh
+core1#
+----- dir flash0: -----
+dir flash0:
+Directory of flash0:/
+
+    1  -rw-    97991400  Mar 12 2013 21:19:22 +00:00  c2900-universalk9-mz.SPA.152-4.M2.bin
+    2  -rw-        3064  Mar 12 2013 21:29:18 +00:00  cpconfig-29xx.cfg
+    3  -rw-        5487   Dec 8 2026 19:46:56 +00:00  old-config-20261208.text
+    4  drw-           0  Mar 12 2013 21:29:42 +00:00  ccpexp
+  240  -rw-        2464  Mar 12 2013 21:31:24 +00:00  home.shtml
+
+256487424 bytes total (156307456 bytes free)
+core1#

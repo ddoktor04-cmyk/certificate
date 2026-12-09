@@ -1,0 +1,330 @@
+================================================================================
+ЗВІТ З ДІАГНОСТИКИ Cisco Catalyst 3750  (sw2)
+Файл: sw2_log.txt
+Дата складання: 08.12.2026
+Спосіб доступу: консоль COM3 (USB-SERIAL CH340), 9600 8N1
+Повний транскрипт сесії: sw2_boot.log
+================================================================================
+
+1. ІДЕНТИФІКАЦІЯ ПРИСТРОЮ
+--------------------------------------------------------------------------------
+Модель .............. WS-C3750-48PS-S  (48x10/100 PoE + 4x1GE), ревізія L0, VID V06
+Підтримувана модель . cisco WS-C3750-48P (PowerPC405), 131072K bytes of memory
+IOS ................. Cisco IOS Software, C3750 Software (C3750-IPBASEK9-M),
+                      Version 12.2(50)SE3, RELEASE SOFTWARE (fc1)
+Boot loader .......... C3750-HBOOT-M Version 12.2(44)SE5
+Образ ............... flash:/c3750-ipbasek9-mz.122-50.SE3.bin  (10 294 949 Б)
+Старий хостнейм ...... VoIP_POE_switch3  (зараз -- SW2)
+Системний серійник .. FDO1216Y3G0
+Motherboard .......... FDO12160JZQ / 73-9675-12 / rev A0
+Power supply ......... 341-0029-05, S/N LIT121305V3   <-- у SW1 було 341-0029-03
+SFP-модуль ........... FDO12150VFJ / 73-7757-03 (слоти Gi1/0/1-4 порожні)
+Base ethernet MAC .... 00:21:55:D0:48:80
+CLEI .................. COMUX10ARA
+Password recovery .... The password-recovery mechanism is ENABLED
+Config register ...... 0xF   <-- див. п.6, ненормальне значення
+Uptime ............... ~2 хв (System returned to ROM by power-on)
+
+2. ЩО БУЛО ЗРОБЛЕНО (порядок робіт)
+--------------------------------------------------------------------------------
+2.1 Підключення до консолі COM3 (обхід відкриття порту: 115200 -> одразу 9600).
+2.2 Консоль була БЕЗ пароля (промпт VoIP_POE_switch3>), але enable був
+    захищений: "enable -> Password: -> % Bad passwords".
+    Пароль від enable: award  (enable password 7 045A1C071D25) -- зайшли.
+2.3 Переглянуто СТАРИЙ конфіг (див. п.3) -- за твоєю вказівкою НЕ відновлюємо,
+    а стираємо повністю.
+2.4 Стирання конфігу:
+      write erase                       -> [OK] Erase of nvram: complete
+      delete flash:config.text          -> (файл зник разом з write erase)
+      delete flash:config.text.renamed  -> OK
+      delete flash:private-config.text  -> (файл зник з write erase)
+      delete flash:private-config.text.renamed -> OK
+      delete flash:vlan.dat             -> OK
+      delete flash:vlan.dat.renamed     -> OK
+      dir flash:  -> лишилось ТІЛЬКИ:
+            c3750-ipbasek9-mz.122-50.SE3.bin  (10 294 949)
+            multiple-fs                       (2 072)
+2.5 reload -> завантаження без конфігу, setup-діалог відхилено (no) -> Switch>.
+2.6 Нова конфігація прописана і ЗБЕРЕЖЕНА (write memory -> [OK]):
+      hostname SW2
+      ip domain-name sw2.local
+      username admin secret award        (у show run: 5 $1$UTdl$6tk6H2319IAIKLb9rumAC0)
+      ip ssh time-out 60
+      ip ssh authentication-retries 3
+      ip ssh version 2
+      crypto key generate rsa general-keys modulus 1024
+          -> The name for the keys will be: SW2.sw2.local
+          -> %SSH-5-ENABLED: SSH 1.99 has been enabled
+      no ip http server
+      no ip http secure-server
+      vlan 99 / name MGMT
+      interface Vlan99 -> ip address 172.16.1.21 255.255.255.0
+      interface Fa1/0/47, Fa1/0/48 -> switchport mode access,
+                                       switchport access vlan 99
+      line con 0   -> login local
+      line vty 0 15 -> login local, transport input ssh
+2.7 Тест логіну на консолі: вихід -> "User Access Verification / Username:"
+    -> admin / award -> SW2> -> enable -> SW2#   [OK]
+
+3. ЩО БУЛО У СТАРОМУ КОНФІГУ (до стирання, 7942 Б)
+--------------------------------------------------------------------------------
+  hostname VoIP_POE_switch3
+  enable password 7 045A1C071D25          (= award)
+  crypto pki trustpoint TP-self-signed-1439713408 + самопідписаний сертифікат
+  Fa1/0/1 - Fa1/0/44  : access vlan 210, mode access, nonegotiate
+  Fa1/0/45            : access vlan 105
+  Fa1/0/46            : mode access (vlan 1)
+  Fa1/0/47, Fa1/0/48  : trunk dot1q, allowed vlan 1,105-109,210
+  Gi1/0/1, Gi1/0/2    : trunk dot1q, allowed vlan 1,105-109,210
+  Gi1/0/3, Gi1/0/4    : без налаштувань
+  interface Vlan1     : ip address 172.16.10.72 255.255.255.0, shutdown
+  ip default-gateway  172.16.10.1
+  no ip http server / ip http secure-server
+  line con 0          : без пароля
+  line vty 0 4        : password 7 045A1C071D25, login
+  line vty 5 15       : login (без пароля)
+  ntp server 10.226.210.32
+  VLAN'и: 1 default, 105, 210
+  ВСЕ ЦЕ СТЕРЕНО (write erase + видалення файлів), нічого не відновлено.
+
+4. ДІАГНОСТИКА АПАРАТУРИ (до стирання)
+--------------------------------------------------------------------------------
+4.1 POST (show post):
+      CPU MIC register Tests ............ Passed
+      PortASIC Memory Tests ............. Passed
+      CPU MIC interface Loopback ........ Passed
+      PortASIC RingLoopback ............. Passed
+      Inline Power Controller Tests ..... *** Status Failed ***
+            POST: Found inline power controller write failure, inst 6
+            POST: Inline Power feature is disabled on this switch
+      PortASIC CAM Subsystem Tests ...... Passed
+      PortASIC Stack Port Loopback ...... Passed
+      PortASIC Port Loopback ............ Passed
+      -> 7 з 8 Passed, АВАРІЯ ЛИШЕ PoE (див. п.5)
+
+4.2 Живлення / живлення портів:
+      show env power : SW 1  Built-in   Status = Good   (Sys Pwr/PoE Pwr: n/a)
+      show env all   : RPS = Not Present
+      show power inline:
+             Module Available / Used / Remaining = n/a / n/a / n/a
+             Fa1/0/1-48: Admin=auto, Oper=off, Power=0.0 W, Device=n/a,
+                         Class=n/a, Max=15.4 W
+             -> Блок живлення (для самого свічка) Good,
+             -> АЛЕ PoE-підсистема НЕ ініціалізована (див. п.5)
+
+4.3 Температура / вентилятори:
+      show env all / show env temperature : TEMPERATURE is OK
+      show env fan                         : FAN is OK
+
+4.4 Навантаження:
+      show processes cpu: 5 сек 6% / 1 хв 5% / 5 хв 5%  -> норма
+      (найбільші: Exec 0.31%, crypto sw pk 0.01% -- усе в межах норми)
+
+4.5 Порти (show interfaces status):
+      Fa1/0/1  - Fa1/0/46 : notconnect, vlan 1 (після wipe; до wipe --
+                             1-44 у vlan 210, 45 у vlan 105)
+      Fa1/0/47, Fa1/0/48  : notconnect, vlan 99 MGMT
+      Gi1/0/1 - Gi1/0/4   : notconnect, vlan 1, Type = Not Present (SFP немає)
+      -> Жоден порт не в enabled/err-disabled. Кабелів не підключено.
+
+4.6 Помилки на портах (show interfaces counters errors) -- ВСІ НУЛІ:
+      Align-Err, FCS-Err, Xmit-Err, Rcv-Err, UnderSize, OutDiscards,
+      Single-Col, Multi-Col, Late-Col, Excess-Col, Carri-Sen, Runts, Giants
+      -> для Fa1/0/1-48 та Gi1/0/1-4: 0 по всіх колонках.
+
+4.7 Стек/сусіди/STP/VLAN:
+      show cdp neighbors        : порожньо (сусідів немає)
+      Stack Port 1/2            : DOWN (стек не зібраний)
+      spanning-tree summary     : pvst mode, Root bridge for: none,
+                                  Portfast/PortFast BPDU Guard/Loopguard disabled,
+                                  EtherChannel misconfig guard enabled,
+                                  STP Active ports = 0
+      show vlan (до wipe)       : 1 default, 105 (Fa1/0/45),
+                                  210 (Fa1/0/1-44), 1002-1005
+      show vlan (після wipe)    : 1 default (усі порти), 99 MGMT (47-48),
+                                  1002-1005 act/unsup
+
+4.8 Лог (show logging):
+      Buffer 4096 Б, 13 повідомлень, 0 dropped / 0 rate-limited / 0 overruns.
+      ГОЛОВНЕ ПОВІДОМЛЕННЯ:
+        %ILPOWER-3-CONTROLLER_POST_ERR: Inline Power Feature is disabled on this
+        switch because Power On Self Test (POST) failed on this switch.
+        Please consult TECH support for further assistance
+      Решта -- штатні: %STACKMGR-4-SWITCH_ADDED / -5-SWITCH_READY /
+      -5-MASTER_READY, %SPANTREE-5-EXTENDED_SYSID, %SYS-5-RESTART,
+      %LINEPROTO-5-UPDOWN (Vlan1 down), %SSH-5-ENABLED, %PKI-6-AUTOSAVE.
+      Жодних помилок на портах, CRC, overflow немає.
+      Trap logging: 19 lines. Syslog enabled, файлове логування вимкнене.
+
+4.9 Час:
+      show clock = *00:03:51.886 UTC Mon Mar 1 1993
+      -> NTP/час не налаштовані (після повного wipe очікувано;
+         у старому конфіг був ntp server 10.226.210.32)
+
+4.10 Пам'ять/флеш:
+      RAM 128 MB, flash 16 MB: після wipe використано 10 298 880 Б,
+      вільно 5 700 096 Б.
+      У flash: c3750-ipbasek9-mz.122-50.SE3.bin, multiple-fs.
+
+5. ГОЛОВНА ПРОБЛЕМА: PoE НЕ ПРАЦЮЄ (апаратна)
+--------------------------------------------------------------------------------
+СИМПТОМ: живлення на порти не подається, хоча команси приймаються.
+
+  show post:
+    POST: Inline Power Controller Tests : Begin
+    POST: Found inline power controller write failure, inst 6
+    POST: Inline Power Controller Tests : End, Status Failed
+    POST: Inline Power feature is disabled on this switch
+
+  log:
+    %ILPOWER-3-CONTROLLER_POST_ERR: Inline Power Feature is disabled on this
+    switch because Power On Self Test (POST) failed on this switch.
+
+  show power inline:
+    Module Available/Used/Remaining = n/a / n/a / n/a   (на SW1 -- 370.0 W)
+    Fa1/0/1-48: Admin=auto, Oper=off, 0.0 W, Device=n/a, Class=n/a
+
+  спроба увімкнути програмно:
+    configure terminal -> interface Fa1/0/1 -> power inline auto -> end
+    -> команда прийнялася без помилки, АЛЕ show power inline Fa1/0/1
+       лишається: Oper = off, Power = 0.0 W
+
+  ПЕРЕВІРКЯ ПІСЛЯ ПОВНОГО ПЕРЕЗАВАНТАЖЕННЯ (після wipe + reload):
+    POST Inline Power Controller Tests : ЗНОВУ Status Failed
+    -> АВАРІЯ ПОСТОЯННА, не випадкова.
+
+ВИСНОК: апаратний блок PoE на цьому свічку несправний (контролер не відповідає
+на запис -- "write failure, inst 6"). Все інше апаратно справне.
+Що може допомогти (в порядку простоти):
+  [1] Посадити блок живлення заново (341-0029-05) і зробити повне
+      вимикання/вмикання живлення -- POST тестує контролер при кожному
+      вмиканні, є шанс що пройде.
+  [2] Перевірити сам БЖ: чи це справний 370W PoE-БЖ для 48PS-моделі
+      (у SW1 блок 341-0029-03, у SW2 -- 341-0029-05). Якщо БЖ не той
+      або згорівий PoE-модуль -- симптом той самий.
+  [3] Якщо POST і після цього падає -- несправний сам PoE-контролер на
+      платі: ремонту/RMA, або використовувати свічок як звичайний
+      (без PoE). SW1 при цьому PoE робить (15.4 W, IEEE PD Class 4).
+
+6. ПОТОЧНИЙ СТАН КОНФІГУ (show run, 2581 Б, збережений)
+--------------------------------------------------------------------------------
+version 12.2
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+hostname SW2
+username admin secret 5 $1$UTdl$6tk6H2319IAIKLb9rumAC0      ! = award
+no aaa new-model
+switch 1 provision ws-c3750-48p
+system mtu routing 1500
+ip subnet-zero
+ip domain-name sw2.local
+spanning-tree mode pvst
+spanning-tree etherchannel guard misconfig
+spanning-tree extend system-id
+vlan internal allocation policy ascending
+ip ssh time-out 60
+ip ssh version 2
+interface FastEthernet1/0/1 ... 1/0/46      (без налаштувань, vlan 1)
+interface FastEthernet1/0/47
+ switchport access vlan 99
+ switchport mode access
+interface FastEthernet1/0/48
+ switchport access vlan 99
+ switchport mode access
+interface GigabitEthernet1/0/1 ... 1/0/4    (без налаштувань, vlan 1)
+interface Vlan1
+ no ip address
+ shutdown
+interface Vlan99
+ ip address 172.16.1.21 255.255.255.0
+ip classless
+no ip http server
+no ip http secure-server
+line con 0
+ login local
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 15
+ login local
+ transport input ssh
+
+ПЕРЕВІРКА:
+  show ip ssh        -> SSH Enabled - version 2.0
+                        Authentication timeout: 60 secs; retries: 3
+  show vlan          -> 99 MGMT active: Fa1/0/47, Fa1/0/48
+                        (решта портiв 1-46 + Gi1/0/1-4 у VLAN 1 default)
+  show ip int brief  -> Vlan99 172.16.1.21  Status=up  Protocol=DOWN
+                        Fa1/0/47 down, Fa1/0/48 down  (кабелю немає)
+  show run           -> конфіг 2581 Б, відповідає задуманому
+  write memory       -> [OK]
+  Логін на консолі   -> admin/award -> SW2> -> enable -> SW2#   [OK]
+
+  [!!!] Vlan99 protocol = DOWN, бо жоден порт VLAN 99 не має лінка.
+        SSH-тест "end-to-end" НЕ ПРОЙДЕНО -- фізично не підключено:
+        для тесту: кабель у Fa1/0/47 або Fa1/0/48, ПК з IP у
+        172.16.1.0/24 (напр. 172.16.1.100/24), далі
+            ssh admin@172.16.1.21
+        (пароль award, enable secret не заданий -> одразу #)
+
+  Обмеження доступу: до SVI 172.16.1.21 добратися можна лише з VLAN 99,
+  тобто тільки з портів Fa1/0/47 та Fa1/0/48. Порти 1-46 у VLAN 1 без IP.
+
+7. ЗНАЙДЕНІ ЗАУВАЖЕННЯ ТА РЕКОМЕНДАЦІЇ
+--------------------------------------------------------------------------------
+[1] PoE НЕ ПРАЦЮЄ -- апаратна аварія POST Inline Power Controller
+    (див. п.5). Головна проблема цього свічка.
+
+[2] Configuration register = 0xF (ненормально; має бути 0x102).
+        configure terminal
+        config-register 0x102
+    (набуде чинності після reload)
+
+[3] BOOT path вказує на неіснуючий підкаталог:
+      BOOT=flash:/c3750-ipbasek9-mz.122-50.SE3/c3750-ipbasek9-mz.122-50.SE3.bin
+    ROMMON не знаходить його і завантажує образ із кореня flash (спрацювало).
+        no boot system
+        boot system flash:/c3750-ipbasek9-mz.122-50.SE3.bin
+        write memory
+
+[4] enable secret не заданий -- після логіну "enable" дає "#" без пароля
+    (як і домовлялись на етапі налаштування). Рекомендовано пізніше:
+        enable secret <пароль>
+
+[5] line vty 0 15: login local + transport input ssh -> telnet вимкнено,
+    вхід тільки по SSH з локальною БД (admin/award). Так і задумано.
+
+[6] Час: 1993 рік, NTP не налаштований (старий ntp server 10.226.210.32
+    стерто). Після налаштування мережі:
+        clock timezone ... / ntp server ...
+
+[7] Стан портів: жоден кабель не підключений (усі notconnect), SFP немає.
+
+[8] Старий IP 172.16.10.72 / gateway 172.16.10.1 / VLAN 105,210 / транки
+    на 47-48, Gi1-2 -- ВСЕ СТЕРЕНО. Якщо ця схема була робочою і потрібною,
+    її треба прописати заново окремо.
+
+8. ПОРІВНЯННЯ SW1 vs SW2
+--------------------------------------------------------------------------------
+                        SW1                     SW2
+Модель                  WS-C3750-48PS-S         WS-C3750-48PS-S
+IOS                     12.2(55)SE5             12.2(50)SE3
+Серійник                CAT0909R118             FDO1216Y3G0
+БЖ                      341-0029-03             341-0029-05
+Хостнейм                SW1                     SW2
+Адреса SVI              172.16.1.11/24          172.16.1.21/24
+Mgmt VLAN / порти       99 MGMT / Fa1/0/47-48   99 MGMT / Fa1/0/47-48
+SSH                     v2, enabled             v2, enabled
+Доступ                  admin / award           admin / award
+POST                    8/8 Passed              7/8, Inline Power FAILED
+PoE                     ПРАЦЮЄ (15.4W, Cl.4)    НЕ ПРАЦЮЄ (апаратна аварія)
+Температура/вентилятор  OK                      OK
+Помилки портів          0                       0
+Config register         0xF                     0xF
+Час                     1993 (немає NTP)        1993 (немає NTP)
+
+================================================================================
+Кінець звіту. Деталі сесії: sw2_boot.log
+================================================================================

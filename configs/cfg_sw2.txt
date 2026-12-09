@@ -1,0 +1,68 @@
+================================================================================
+cfg_sw2.txt -- Cisco Catalyst 3750-48PS-S "SW2" (офіс 2)
+Mgmt: 172.16.2.11/28 (SVI Vlan99), шлюз 172.16.2.10 (core2)
+УВАГА: PoE на SW2 АПАРАТНО НЕСПРАВНЕ (POST: inline power controller write
+failure) -- команда power inline auto залишена для повноти, живлення телефонів
+не буде. Якщо БЖ/контroller замінять -- працюватиме.
+================================================================================
+hostname SW2
+!
+no ip http server
+no ip http secure-server
+username admin secret award
+ip domain name sw2.local
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+!
+vlan 3
+ name Data
+vlan 4
+ name Voice
+vlan 5
+ name ASU
+vlan 99
+ name MGMT
+!
+interface range FastEthernet1/0/1 - 16
+ switchport mode access
+ switchport access vlan 3
+ spanning-tree portfast
+!
+interface range FastEthernet1/0/17 - 32
+ switchport mode access
+ switchport access vlan 4
+ spanning-tree portfast
+ power inline auto
+!
+interface range FastEthernet1/0/33 - 46
+ switchport mode access
+ switchport access vlan 5
+ spanning-tree portfast
+!
+interface FastEthernet1/0/47
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+!
+interface FastEthernet1/0/48
+ switchport mode trunk
+ switchport trunk allowed vlan 3,4,5,99
+ switchport trunk native vlan 1
+ no shutdown
+!
+interface Vlan99
+ ip address 172.16.2.11 255.255.255.240
+ no shutdown
+!
+ip default-gateway 172.16.2.10
+ntp server 172.16.2.10
+!
+line con 0
+ login local
+line vty 0 15
+ login local
+ transport input ssh
+!
+end

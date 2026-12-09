@@ -1,0 +1,303 @@
+================================================================================
+ЗВІТ З ДІАГНОСТИКИ Cisco ISR G2 2921  (core1)
+Файл: core1_log.txt
+Дата складання: 08.12.2026
+Спосіб доступу: консоль COM3 (USB-SERIAL CH340), 9600 8N1
+Повний транскрипт сесії: core1_boot.log
+================================================================================
+
+1. ІДЕНТИФІКАЦІЯ ПРИСТРОЮ
+--------------------------------------------------------------------------------
+Модель .............. CISCO2921/K9 (ISR G2), ревізія 1.0, VID V08
+Процесор ............ Cisco CISCO2921/K9, 483328K/40960K bytes of memory
+                      (512 MB DRAM, 64 bit, ECC)
+IOS ................. Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M),
+                      Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+ROM ................. System Bootstrap 15.0(1r)M16
+Образ ............... flash0:c2900-universalk9-mz.SPA.152-4.M2.bin  (97 991 400 Б)
+Старий хостнейм ...... yourname  (зараз -- core1)
+Серійник ............ FCZ171160GD
+Модульність ......... 3x GigabitEthernet (Gi0/0, Gi0/1, Gi0/2)
+PVDM ................. PVDM3-32, S/N FOC17061L0J (32 DSP channels, slot 0/4)
+БЖ ................... PWR-2921-51-AC, VID V03, S/N QCS1702H2CN
+Ліцензії ............. ipbasek9 (Permanent), uck9 (Permanent)
+                      security/data -- None
+NVRAM ................ 255K bytes (flash-simulated)
+CF .................... 250880K bytes ATA System CompactFlash 0
+Config register ...... 0x2102   <-- НОРМАЛЬНИЙ (на відміну від SW1/SW2)
+
+2. ЯК ЗАХОДИЛИ (доступ)
+--------------------------------------------------------------------------------
+2.1 Консоль показувала банер Cisco Configuration Professional (Cisco CP) з
+    дефолтним one-time користувачем "cisco"/"cisco" (privilege 15).
+2.2 Зайшли: Username: cisco / Password: cisco -> yourname#  [OK]
+    ПОПЕРЕДЖЕННЯ IOS: "cisco" -- one-time user, після виходу з сесії повторно
+    зайти НЕ МОЖНА. Тому СПОЧАТКУ створено постійного користувача:
+        username admin secret award
+    і збережено (write memory -> [OK], хеш: secret 4 h.0KMg.FPOlD3u...)
+2.3 Далі -- за твоєю вказівкою: старий конфіг ЗБЕРЕЖЕНО як дефолтний у флеш,
+    а робочий конфіг зроблено ЧИСТИМ (див. п.4).
+
+3. СТАРИЙ КОНФІГ (збережено, НЕ втрачено)
+--------------------------------------------------------------------------------
+Збереження виконано КОМАНДОЮ (до стирання):
+    copy running-config flash:default-config.text
+    -> 5487 bytes copied, файл: flash0:/default-config.text
+    -> dir flash0:default-config.text: -rw- 5487, Dec 8 2026 19:46:56
+    НАДАЛІ (09.12.2026) файл ПЕРЕЙМЕНОВАНО на flash0:old-config-20261208.text
+    (див. п.4.6), щоб випадково не застосувати замість робочого конфігу.
+
+Що було у старому конфігу (5351 Б, hostname yourname):
+  hostname yourname
+  logging buffered 51200 warnings
+  ip domain name yourdomain.com
+  ip dhcp excluded-address 10.10.10.1
+  ip dhcp pool ccp-pool
+    import all
+    network 10.10.10.0 255.255.255.248
+    default-router 10.10.10.1
+    lease 0 2
+  crypto pki trustpoint TP-self-signed-4279208932 + самопідписаний сертифікат
+  voice-card 0, hw-module pvdm 0/0
+  interface GigabitEthernet0/0
+    ip address 10.10.10.1 255.255.255.248      (! без shutdown)
+  interface GigabitEthernet0/1, Gi0/2 -- shutdown, без IP
+  interface Embedded-Service-Engine0/0 -- shutdown
+  ip http server / ip http secure-server (+ access-class 23, authentication local)
+  access-list 23 permit 10.10.10.0 0.0.0.7
+  banner exec + banner login (текст Cisco CP)
+  line con 0  -> login local
+  line vty 0 4 / 5 15 -> access-class 23 in, privilege level 15,
+                         login local, transport input telnet ssh
+  (username у конфігу НЕ було -- тільки one-time "cisco")
+
+ЯК ПОВЕРНУТИ СТАРИЙ КОНФІГ (за потреби):
+    core1# copy flash0:old-config-20261208.text running-config    (тимчасово, у RAM)
+    або назавжди:
+    core1# copy flash0:old-config-20261208.text nvram:startup-config
+    core1# reload
+    (при цьому hostname/IP/SSH з нового конфігу заміняться на старі!)
+
+4. ЩО ЗРОБЛЕНО (порядок робіт)
+--------------------------------------------------------------------------------
+4.1 copy running-config flash:default-config.text  -> резерв у флеші  [OK]
+4.2 write erase  -> [OK] Erase of nvram: complete
+4.3 reload       -> %SYS-5-RELOAD: Reload requested by cisco on console
+                    -> завантаження 180 сек, порожній конфіг (промпт "Router>")
+                    -> System Configuration Dialog -> no
+4.4 Нова ЧИСТА конфігурація (write memory -> [OK], 1638 Б):
+      hostname core1
+      ip domain name core1.local
+      username admin secret award
+          (у show run: secret 4 h.0KMg.FPOlD3uVXJBnjmnLM1S8jKNWDIUzUQfGlDWc)
+      crypto key generate rsa general-keys modulus 1024
+          -> The name for the keys will be: core1.core1.local
+          -> [OK] (elapsed time was 2 seconds)
+      ip ssh time-out 60
+      ip ssh authentication-retries 3
+      ip ssh version 2              -> %SSH-5-ENABLED: SSH 1.99 has been enabled
+      no ip http server
+      no ip http secure-server
+      interface GigabitEthernet0/0
+          ip address 172.16.1.10 255.255.255.0
+          no shutdown
+      line con 0        -> login local
+      line vty 0 15     -> login local, transport input ssh   (telnet ВИМКНЕНО)
+4.5 Тест логіну: вихід -> "User Access Verification / Username:"
+    -> admin / award -> core1> -> enable -> core1#   [OK]
+4.6 (09.12.2026) РЕЗЕРВНИЙ ФАЙЛ ПЕРЕЙМЕНОВАНО (щоб не застосувати випадково):
+      rename flash0:default-config.text flash0:old-config-20261208.text
+      (спочатку промпт "Destination filename" з'їв наступну команду і файл
+       тимчасово отримав ім'я "dir" -> виправлено другою командою rename)
+      -> dir flash0:  тепер:
+            c2900-universalk9-mz.SPA.152-4.M2.bin   97 991 400
+            cpconfig-29xx.cfg                          3 064
+            old-config-20261208.text                   5 487   <-- СТАРИЙ конфіг
+            ccpexp/ (директорія), home.shtml           2 464
+      РОБОЧИЙ КОНФІГ (startup-config) -- новий чистий, завантажується з нього.
+
+5. ДІАГНОСТИКА АПАРАТУРИ
+--------------------------------------------------------------------------------
+5.1 Живлення (show environment):
+      Internal Power Supply Type: AC
+      Internal Power Supply 12V Output Status: Normal
+      External Redundant Power Supply: absent or powered off  (RPS немає)
+      Motherboard power consumption = 59.3 W
+      Total System Power consumption = 59.3 W
+      REAL TIME CLOCK BATTERY: Battery OK (checked at power up)
+      -> БЖ справний, напруги в нормі.
+
+5.2 Вентилятори:
+      Fan 1 OK, Low speed setting
+      Fan 2 OK, Low speed setting
+      Fan 3 OK, Low speed setting
+      Fan 4 OK, Low speed setting
+      -> УСІ 4 ВЕНТИЛЯТОРИ OK (низька швидкість -- норма для холодного стану)
+
+5.3 Температура (усе Normal):
+      Intake Left ....... 17 C      Exhaust Left ....... 21 C
+      Intake Right ...... 14 C      Exhaust Right ...... 19 C
+      CPU ............... 44 C      Power Supply Unit .. 34 C
+
+5.4 Навантаження:
+      show processes cpu: 5 сек 2% / 1 хв 3% / 5 хв 2%  -> норма
+      Найбільші: Licensing Auto Upgrade 1.19%, Environmental mon 0.55%,
+      SMART 0.00%/0.27%, PrstVbl 0.43% -- усе в межах норми.
+
+5.5 Інтерфейси (show ip interface brief):
+      Embedded-Service-Engine0/0  unassigned   administratively down/down
+      GigabitEthernet0/0          172.16.1.10  down/down   <-- кабелю немає
+      GigabitEthernet0/1          unassigned   administratively down/down
+      GigabitEthernet0/2          unassigned   administratively down/down
+      show interfaces summary: усі черги/черги 0, RXBS/TXBS = 0 (лінків немає)
+
+5.6 Сусіди/протоколи:
+      show cdp neighbors : порожньо (сусідів немає)
+      (CDP на пристрої увімкнено за замовчуванням)
+
+5.7 Лог (show logging):
+      Buffer 8192 Б, 26 повідомлень, 0 dropped / 0 flushes / 0 overruns,
+      2 rate-limited. Жодних помилок/аварій. Лише штатні:
+        %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL (ipbasek9, uck9)
+        %IFMGR-7-NO_IFINDEX_FILE (після wipe -- норма, таблиця перествориться)
+        %PVDM-6-UNSUPPORTED: Codec G.723 is not supported on PVDM3 (інформ.)
+        %LINK-3-UPDOWN / %LINEPROTO-5-UPDOWN (інтерфейси down -- кабелів немає)
+        %IP-5-WEBINST_KILL: Terminating DNS process (після вимкнення http -- норма)
+        %SYS-5-RESTART, %SNMP-5-COLDSTART, %SYS-6-BOOTTIME (180 seconds)
+        %DSPRM-5-UPDOWN: DSP 1 in slot 0 up
+        %SSH-5-ENABLED: SSH 1.99 has been enabled
+        %SYS-5-CONFIG_I: Configured from console by console
+
+5.8 Час:
+      show clock = *19:59:29.323 UTC Tue Dec 8 2026  -> ЧАС ПРАВИЛЬНИЙ
+      (на відміну від SW1/SW2 -- тут RTC з батареєю працює, NTP не налаштовано)
+
+5.9 Флеш:
+      c2900-universalk9-mz.SPA.152-4.M2.bin   97 991 400
+      old-config-20261208.text              5 487   <-- резерв старого конфігу
+      cpconfig-29xx.cfg, ccpexp/** (бандл Cisco CP Express), home.shtml
+      Використано 100 171 776, вільно 156 315 648 (після wipe; CF 250 МБ)
+
+6. ПОТОЧНИЙ СТАН КОНФІГУ (show run, 1638 Б, збережений)
+--------------------------------------------------------------------------------
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+hostname core1
+no aaa new-model
+ip cef
+ip domain name core1.local
+no ipv6 cef
+multilink bundle-name authenticated
+voice-card 0
+license udi pid CISCO2921/K9 sn FCZ171160GD
+hw-module pvdm 0/0
+username admin secret 4 h.0KMg.FPOlD3uVXJBnjmnLM1S8jKNWDIUzUQfGlDWc
+ip ssh time-out 60
+ip ssh version 2
+csdb tcp synwait-time 30 / idle-time 3600 / finwait-time 5 ...
+interface Embedded-Service-Engine0/0
+ no ip address
+ shutdown
+interface GigabitEthernet0/0
+ ip address 172.16.1.10 255.255.255.0
+ duplex auto
+ speed auto
+interface GigabitEthernet0/1
+ no ip address
+ shutdown
+interface GigabitEthernet0/2
+ no ip address
+ shutdown
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+line con 0
+ login local
+line aux 0
+line 2
+ no activation-character
+ no exec
+ transport preferred none
+ transport input all
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 15
+ login local
+ transport input ssh
+scheduler allocate 20000 1000
+
+ПЕРЕВІРКА:
+  show ip ssh            -> SSH Enabled - version 2.0
+                            timeout 60 secs, retries 3, DH min 1024 bits
+                            ключ: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQD5UxY...
+  show ip int brief      -> Gi0/0 172.16.1.10, status down (кабелю немає)
+  write memory           -> [OK]
+  dir flash0:old-config-20261208.text -> 5487 Б на місці (старий конфіг)
+  Логін на консолі       -> admin/award -> core1> -> enable -> core1#   [OK]
+
+  [!!!] Gi0/0 status = down -- кабель не підключений. Для тесту SSH:
+        підключити кабель у Gi0/0, ПК з IP у 172.16.1.0/24
+        (напр. 172.16.1.100/24), далі:
+            ssh admin@172.16.1.10
+        (пароль award; enable secret не заданий -> одразу #)
+
+  Доступ: тільки по SSH (telnet вимкнено), тільки з мережі на Gi0/0
+  (172.16.1.0/24), HTTP/HTTPS вимкнено.
+
+7. ЗНАЙДЕНІ ЗАУВАЖЕННЯ ТА РЕКОМЕНДАЦІЇ
+--------------------------------------------------------------------------------
+[1] enable secret не заданий -- після логіну "enable" дає "#" без пароля
+    (як і на SW1/SW2 -- зараз зручніше на етапі налаштування).
+        enable secret <пароль>
+
+[2] NTP не налаштовано (час правильний завдяки RTC з батареєю, яка OK).
+    Після налаштування мережі:
+        ntp server <IP>
+
+[3] Gi0/1 і Gi0/2 -- shutdown без IP (залишок старого конфігу видалено).
+    Якщо потрібні -- розкрити окремо.
+
+[4] ВИКОНАНО (09.12.2026): резервний файл зі СТАРИМ конфігом (IP 10.10.10.1,
+    DHCP-пул, telnet, access-class 23) перейменовано, щоб випадково не
+    застосувати замість робочого:
+        rename flash0:default-config.text flash0:old-config-20261208.text
+    Тепер у флеші: old-config-20261208.text (5487 Б).
+    Відновити (ЯКЩО ТРЕБА, він замінить поточний чистий конфіг):
+        copy flash0:old-config-20261208.text nvram:startup-config
+        reload
+
+[5] У флеші лишився бандл Cisco CP (cpconfig-29xx.cfg, ccpexp/**, home.shtml)
+    -- ~1.6 МБ. Зайвий, але нешкідливий; можна видалити, якщо CP не планується.
+
+[6] Ліцензії: ipbasek9 + uck9 (voice) Permanent. Більше нічого не потрібно
+    для базового маршрутизатора.
+
+8. ПОРІВНЯННЯ УСІХ ТРЬОХ ПРИСТРОЇВ
+--------------------------------------------------------------------------------
+                 SW1                     SW2                     core1
+Модель           WS-C3750-48PS-S          WS-C3750-48PS-S          CISCO2921/K9
+Тип              свічок 48x FE PoE        свічок 48x FE PoE        роутер ISR G2
+IOS              12.2(55)SE5              12.2(50)SE3              15.2(4)M2
+Серійник         CAT0909R118              FDO1216Y3G0              FCZ171160GD
+Хостнейм         SW1                      SW2                      core1
+Адреса           172.16.1.11/24           172.16.1.21/24           172.16.1.10/24
+Mgmt/VLAN        99 MGMT, Fa1/0/47-48     99 MGMT, Fa1/0/47-48     Gi0/0 (L3-порт)
+Доступ           admin / award            admin / award            admin / award
+SSH              v2, enabled              v2, enabled              v2, enabled
+Telnet           вимкнено                 вимкнено                 вимкнено
+HTTP/HTTPS       вимкнено                 вимкнено                 вимкнено
+enable secret    немає                    немає                    немає
+Config register  0xF (ненорм.)            0xF (ненорм.)            0x2102 (норм.)
+Час              1993 (немає NTP)         1993 (немає NTP)         2026 (RTC OK)
+Апаратно         все OK, PoE працює       PoE ЗЛАМАНЕ (POST fail)  все OK (БЖ/4 вент./T OK)
+Старий конфіг    стерто повністю          стерто повністю          ЗБЕРЕЖЕНО у
+                                                                     flash0:old-config-20261208.text
+Звіт             sw1_log.txt              sw2_log.txt              core1_log.txt
+Транскрипт       com3_boot.log            sw2_boot.log             core1_boot.log
+
+================================================================================
+Кінець звіту. Деталі сесії: core1_boot.log
+================================================================================

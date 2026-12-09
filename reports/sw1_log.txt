@@ -1,0 +1,349 @@
+================================================================================
+ЗВІТ З ДІАГНОСТИКИ Cisco Catalyst 3750  (sw1)
+Файл: sw1_log.txt
+Дата складання: 08.12.2026
+Спосіб доступу: консоль COM3 (USB-SERIAL CH340), 9600 8N1
+Повний транскрипт сесії: com3_boot.log
+================================================================================
+
+1. ІДЕНТИФІКАЦІЯ ПРИСТРОЮ
+--------------------------------------------------------------------------------
+Модель .............. WS-C3750-48PS-S  (48x10/100 PoE + 4x1GE), ревізія E0
+Підтримувана модель . cisco WS-C3750-48P (PowerPC405), 131072K bytes of memory
+IOS ................. Cisco IOS Software, C3750 Software (C3750-IPBASEK9-M),
+                      Version 12.2(55)SE5, RELEASE SOFTWARE (fc1)
+Boot loader .......... C3750-HBOOT-M Version 12.2(44)SE5
+Образ ............... flash:/c3750-ipbasek9-mz.122-55.SE5.bin  (12 098 310 Б)
+Хостнейм ............ Switch (дефолтний)
+Системний серійник .. CAT0909R118
+Motherboard .......... CAT0910043A / 73-9675-10 / rev A0
+Power supply ......... DTH09074ZJJ / 341-0029-03
+SFP-модуль ........... CAT0909FCU / 73-7757-02 (слоти Gi1/0/1-4 порожні)
+Base ethernet MAC .... 00:13:7F:AC:D5:80
+CLEI .................. CNMV3L0CRB, Version ID V03
+Password recovery .... The password-recovery mechanism is ENABLED
+Config register ...... 0xF   <-- див. п.5, ненормальне значення
+Uptime ............... 11 хв (System returned to ROM by power-on)
+
+2. ЩО БУЛО ЗРОБЛЕНО (порядок робіт)
+--------------------------------------------------------------------------------
+2.1 Підключення до консолі. PuTTY тримав COM3 -> закрито, порт відкрито
+    (робочий обхід: відкривати на 115200 і одразу перемикати на 9600,
+    прямий відкритий на 9600 падає з ERROR_GEN_FAILURE).
+2.2 Консоль була захищена: "User Access Verification / Username:" -> логін/пароль
+    невідомі.
+2.3 Password recovery через MODE-кнопку (Catalyst 3750):
+      power off -> утримувати MODE -> power on -> LED біля MODE блимає
+      -> release -> промпт "switch:" (ROMMON).
+2.4 switch: flash_init        -> flashfs: 8 files, 1 dir, 15 998 976 Б,
+                                 використано 12 125 696, вільно 3 873 280
+      switch: load_helper     -> Unknown cmd (на цій платформі немає)
+      switch: dir flash:      -> були: c3750-ipbasek9-mz.122-55.SE5.bin,
+                                 config.text (6805 Б), config.text.renamed (6583),
+                                 vlan.dat, vlan.dat.renamed,
+                                 private-config.text, private-config.text.renamed,
+                                 multiple-fs
+2.5 switch: rename flash:config.text flash:config.text.save
+      switch: boot            -> завантаження БЕЗ конфігу, промпт "Switch>",
+                                 setup-діалог відхилено (no) -> Switch#
+2.6 ЗА ТВОЄЮ ВКАЗІВКОЮ КОНФІГ НЕ ВІДНОВЛЕНО, А СТЕРЕНО ПОВНІСТЮ:
+      write erase                                        -> NVRAM порожній
+      delete flash:config.text.save                      -> OK
+      delete flash:config.text.renamed                   -> OK
+      delete flash:vlan.dat                              -> OK
+      delete flash:vlan.dat.renamed                      -> OK
+      delete flash:private-config.text                   -> (файлу не було)
+      delete flash:private-config.text.renamed           -> OK
+2.7 Новий доступ (write memory виконано):
+      username admin secret 5 $1$G1wx$FJwQ13QZ1ShwKvn95ACaE0   (= award)
+      line con 0
+       login local
+
+3. ПОТОЧНИЙ СТАН КОНФІГУ (show run, 2220 Б)
+--------------------------------------------------------------------------------
+version 12.2
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+hostname Switch
+username admin secret 5 $1$G1wx$FJwQ13QZ1ShwKvn95ACaE0
+no aaa new-model
+switch 1 provision ws-c3750-48p
+system mtu routing 1500
+spanning-tree mode pvst
+spanning-tree extend system-id
+vlan internal allocation policy ascending
+interface FastEthernet1/0/1 ... 1/0/48      (без налаштувань, vlan 1)
+interface GigabitEthernet1/0/1 ... 1/0/4     (без налаштувань, vlan 1)
+interface Vlan1
+ no ip address
+ip classless
+ip http server
+ip http secure-server
+line con 0
+ login local
+line vty 0 4
+ login
+line vty 5 15
+ login
+
+ЩО ВІДСУТНЄ (навмисно, все прописується по новому):
+  - enable secret / enable password      -> після логіну "enable" дає "#" без пароля
+  - hostname, IP-адреси, VLAN'и (крім залишку див. п.5), SVI, маршрутизація
+  - SNMP, NTP, банери, порт-секюріті, DHCP, LAG
+
+4. ДІАГНОСТИКА АПАРАТУРИ
+--------------------------------------------------------------------------------
+4.1 POST (show post) — ВСІ ТЕСТИ Passed:
+      CPU MIC register Tests ............ Passed
+      PortASIC Memory Tests ............. Passed
+      CPU MIC interface Loopback ........ Passed
+      PortASIC RingLoopback ............. Passed
+      Inline Power Controller Tests ..... Passed
+      PortASIC CAM Subsystem Tests ...... Passed
+      PortASIC Stack Port Loopback ...... Passed
+      PortASIC Port Loopback ............ Passed
+
+4.2 Живлення / живлення портів:
+      show env power : SW 1  Built-in   Status = Good
+      show power inline:
+             Available 370.0 W | Used 0.0 W | Remaining 370.0 W
+             Fa1/0/1-48: Admin=auto, Oper=off, Power=0.0 W, Device=n/a,
+                         Class=n/a, Max=15.4 W
+             -> Блок живлення справний, PoE-контролер справний.
+             -> Всі порти "off" = жодного PoE-споживача не підключено (нормально).
+      (Окремого RPS/XPS немає / не підключений.)
+
+4.3 Температура / вентилятори:
+      show env temperature : TEMPERATURE is OK
+      show env fan          : FAN is OK
+
+4.4 Навантаження:
+      show processes cpu: 5 сек 6% / 1 хв 8% / 5 хв 7%  -> норма
+      Найбільші споживачі: Marvell wk-a Pow 1.45%, Check heaps 0.78%,
+      Inline Power, HULC LED Process — усе в межах норми.
+
+4.5 Порти (show interfaces status):
+      Fa1/0/1  - Fa1/0/48 : notconnect, vlan 1, auto/auto, 10/100BaseTX
+      Gi1/0/1  - Gi1/0/4  : notconnect, vlan 1, auto/auto, Type = Not Present
+                             (SFP-модулі не встановлені)
+      -> Жоден порт не в enabled/err-disabled/loopback. Кабелів не підключено.
+
+4.6 Помилки на портах (show interfaces counters errors) — ВСІ НУЛІ:
+      Align-Err, FCS-Err, Xmit-Err, Rcv-Err, UnderSize, OutDiscards,
+      Single-Col, Multi-Col, Late-Col, Excess-Col, Carri-Sen, Runts, Giants
+      -> для Fa1/0/1-48 та Gi1/0/1-4: 0 по всіх колонках.
+
+4.7 Стек/сусіди/STP:
+      show cdp neighbors        : порожньо (сусідів немає)
+      Stack Port 1/2            : DOWN (стек не зібраний, свічок самостійний)
+      spanning-tree summary     : pvst mode, Root bridge for: none,
+                                  Portfast/PortFast BPDU Guard/Loopguard disabled,
+                                  EtherChannel misconfig guard enabled,
+                                  STP Active ports = 0
+      show vlan                 : 1 default (усі 52 порти), 1002-1005 act/unsup
+                                  + 210 PZ_Local  <-- див. п.5
+
+4.8 Лог (show logging):
+      Buffer 4096 Б, 16 повідомлень, 0 dropped / 0 rate-limited / 0 overruns.
+      Жодних помилок/аварій. Лише штатні:
+        %STACKMGR-4-SWITCH_ADDED / -5-SWITCH_READY / -5-MASTER_READY
+        %LINEPROTO-5-UPDOWN: Vlan1 -> down
+        %SPANTREE-5-EXTENDED_SYSID
+        %SYS-5-RESTART: System restarted -- ... 12.2(55)SE5
+        %SYS-7-NV_BLOCK_INIT (після write erase)
+        %SYS-5-CONFIG_I: Configured from console by console
+      Trap logging: 13 lines. Syslog enabled, файлове логування вимкнене.
+
+4.9 Час:
+      show clock = *00:14:34.638 UTC Mon Mar 1 1993
+      -> NTP/час не налаштовані (після повного wipe очікувано).
+
+4.10 Пам'ять/флеш:
+      RAM 128 MB, flash 16 MB: використано 12 132 688 Б, вільно 3 893 760 Б.
+      У flash зараз: c3750-ipbasek9-mz.122-55.SE5.bin, config.text (2220),
+      private-config.text (24), multiple-fs (2072).
+
+5. ЗНАЙДЕНІ ЗАУВАЖЕННЯ ТА РЕКОМЕНДАЦІЇ
+--------------------------------------------------------------------------------
+[1] Configuration register = 0xF (ненормально; має бути 0x102).
+    Вплив: низькі 4 біти відповідають за швидкість консолі/інші опції —
+    зараз консоль працює на 9600, але значення слід виправити:
+        configure terminal
+        config-register 0x102
+    (зміна набуде чинності після reload)
+
+[2] BOOT path вказує на неіснуючий підкаталог:
+      BOOT=flash:/c3750-ipbasek9-mz.122-55.SE5/c3750-ipbasek9-mz.122-55.SE5.bin
+    ROMMON не знаходить його і завантажує образ із кореня flash (спрацювало).
+    Треба виправити:
+        no boot system
+        boot system flash:/c3750-ipbasek9-mz.122-55.SE5.bin
+        write memory
+
+[3] VLAN 210 "PZ_Local" досі в RAM: завантажився з vlan.dat під час boot,
+    а flash:vlan.dat ми видалили. У flash vlan.dat вже НЕМАЄ, тобто
+    після наступного reload VLAN 210 зникне сам.
+    Якщо треба прибрати вже зараз:
+        configure terminal
+        no vlan 210
+        write memory
+
+[4] enable secret не заданий — вхід в privileged exec відкритий після логіну.
+    Рекомендовано:
+        enable secret <пароль>
+
+[5] line vty 0 4 / line vty 5 15 мають "login" без пароля і без локальної БД
+    -> віддалений вхід зараз фактично закритий ("No password set").
+    Якщо потрібен вхід по мережі: line vty 0 15 -> login local
+    (+ задати IP на SVI, вимкнути http/https якщо не потрібні).
+
+[6] ip http server / ip http secure-server увімкнені за замовчуванням.
+    IP-адрес немає, тому недоступні; на всяк випадку:
+        no ip http server
+        no ip http secure-server
+
+[7] Час: 1993 рік. Після налаштування мережі — NTP:
+        clock timezone ... / ntp server ...
+
+[8] Стан портів: жоден кабель не підключений (усі notconnect), SFP немає.
+    Якщо свічок має щось обслуговувати — треба фізично підключити лінки.
+
+6. ПІДСУМКОВА ОЦІНКА
+--------------------------------------------------------------------------------
+Апаратно свічок СПРАВНИЙ:
+  - POST — всі тести Passed;
+  - блок живлення Good, 370 W доступно, 0 W споживання;
+  - температура OK, вентилятор OK;
+  - PoE-контролер працює, усі 48 портів готові (auto, max 15.4 W);
+  - усі лічильники помилок на портах = 0;
+  - лог без помилок, CPU 6-8%, стек-порти просто не задіяні.
+Програмно: IOS 12.2(55)SE5 завантажується стабільно, конфіг повністю стертий,
+доступ admin/award налаштований і збережений.
+Залишилося прописати по новому: hostname, IP/VLAN/SVI, enable secret, NTP,
+SNMP, безпеку VTY/HTTP та виправити config-register і BOOT (п.5 [1][2]).
+
+================================================================================
+7. ТЕСТ PoE: IP-ТЕЛЕФОН У ПОРТУ Fa1/0/1  (додаток)
+================================================================================
+Підключено IP-телефон у Fa1/0/1.
+
+  show power inline Fa1/0/1
+    Interface Admin  Oper   Power(W)  Device     Class  Max
+    Fa1/0/1   auto   on        15.4   Ieee PD       4    15.4
+    AdminPowerMax 15.4 W | AdminConsumption 15.4 W
+
+  show interfaces Fa1/0/1
+    FastEthernet1/0/1 is up, line protocol is up (connected)
+    Full-duplex, 100Mb/s, media type 10/100BaseTX
+    11 packets input, 1381 bytes  (11 broadcasts / multicasts)
+    49 packets output, 8671 bytes
+    0 input errors, 0 CRC, 0 frame, 0 overrun
+    0 output errors, 0 collisions, 1 interface resets (норма при підйомі лінка)
+
+  show interfaces status -> Fa1/0/1: connected, vlan 1, a-full, a-100
+  show cdp neighbors detail -> порожньо (CDP від телефону не надходив)
+  %LINEPROTO-5-UPDOWN: Interface FastEthernet1/0/1 changed state to up
+
+ВИСНОК:
+  [OK]  PoE працює: oper=on, IEEE PD Class 4, виділено 15.4 W (повний бюджет).
+  [OK]  Лінк піднявся: 100 Мбіт full-duplex, помилок 0 (кабель/розетка нормальні).
+  [OK]  Помилок на порту немає: 0 CRC / 0 input / 0 output errors.
+  [!!!] Мережа для телефону НЕ налаштована: 11 broadcast-in = DHCP Discover,
+        відповіді немає, бо у свічку немає VLAN/SVI/IP/DHCP-сервера.
+        Зараз телефон отримає лише PoE, але не отримає IP-адреси.
+
+  Щоб телефон запрацював, потрібно (приклад для голосового VLAN):
+      vlan 10
+       name VOICE
+      interface vlan 10
+       ip address 10.x.x.1 255.255.255.0
+      ip dhcp excluded-address 10.x.x.1 10.x.x.10
+      ip dhcp pool VOICE
+       network 10.x.x.0 255.255.255.0
+       default-router 10.x.x.1
+      interface Fa1/0/1
+       switchport mode access
+       switchport access vlan 10
+       switchport voice vlan 10
+       power inline auto
+      (або телефон у data-VLAN 1, якщо сервер/DHCP там)
+
+================================================================================
+8. SSH-ДОСТУП ДО SW1  (додаток 2)
+================================================================================
+Прописано і ЗБЕРЕЖЕНО (write memory -> [OK], running-config 2497 Б):
+
+  hostname SW1
+  ip domain-name sw1.local
+  username admin secret 5 $1$G1wx$FJwQ13QZ1ShwKvn95ACaE0     ! = award
+  ip ssh time-out 60
+  ip ssh authentication-retries 3
+  ip ssh version 2
+  crypto key generate rsa general-keys modulus 1024
+      -> The name for the keys will be: SW1.sw1.local
+      -> %SSH-5-ENABLED: SSH 1.99 has been enabled
+  no ip http server
+  no ip http secure-server
+  vlan 99
+   name MGMT
+  interface Vlan99
+   ip address 172.16.1.11 255.255.255.0
+  interface FastEthernet1/0/47
+   switchport mode access
+   switchport access vlan 99
+  interface FastEthernet1/0/48
+   switchport mode access
+   switchport access vlan 99
+  line con 0
+   login local
+  line vty 0 4
+   login local
+   transport input ssh
+  line vty 5 15
+   login local
+   transport input ssh
+
+ПЕРЕВІРКА:
+  show ip ssh        -> SSH Enabled - version 2.0
+                        Authentication timeout: 60 secs; retries: 3
+  show vlan          -> 99 MGMT active: Fa1/0/47, Fa1/0/48
+                        (решта портів 1-46 + Gi1/0/1-4 у VLAN 1 default)
+  show ip int brief  -> Vlan99 172.16.1.11  Status=up  Protocol=DOWN
+                        Fa1/0/47 down, Fa1/0/48 down  (кабелю немає)
+  Логін на консолі перевірено: admin/award -> SW1> -> enable -> SW1#  [OK]
+
+  [!!!] Vlan99 protocol = DOWN, бо жоден порт VLAN 99 не має лінка.
+        SSH-тест "end-to-end" НЕ ПРОЙДЕНО — фізично не підключено:
+        адаптер "Ethernet" (Realtek GbE) на ПК має статус Disconnected,
+        пінг 172.16.1.11 з ПК -> 100% втрат.
+        Для повного тесту: вставити кабель у Fa1/0/47 або Fa1/0/48,
+        додати ПК IP у 172.16.1.0/24 (напр. 172.16.1.100/24) і виконати
+            ssh admin@172.16.1.11
+        Тоді: пароль award, далі "enable" (enable secret не заданий -> одразу #).
+
+  Обмеження доступу: до SVI 172.16.1.11 добратися можна лише з VLAN 99,
+  тобто тільки з портів Fa1/0/47 та Fa1/0/48. Порти 1-46 у VLAN 1 без IP.
+
+================================================================================
+СТАТУС SW1: ГОТОВО (08.12.2026)
+================================================================================
+  [OK] Повний wipe старого конфігу (write erase + видалення config/vlan/private)
+  [OK] Доступ: admin / award (console: line con 0 -> login local)
+  [OK] hostname SW1, домен sw1.local, RSA 1024, SSH v2, VTY -> transport input ssh
+  [OK] Management VLAN 99 (MGMT), SVI 172.16.1.11/24, порти Fa1/0/47-48
+  [OK] HTTP/HTTPS вимкнено
+  [OK] write memory -> [OK] (конфіг збережений)
+  [--] End-to-end SSH-тест ВІДКЛАДЕНО: кабель у порти 47/48 не підключений,
+       адаптер Ethernet на ПК Disconnected, Vlan99 protocol = down.
+       Провести пізніше: кабель у Fa1/0/47/48 -> ПК 172.16.1.100/24 ->
+       ssh admin@172.16.1.11 (пароль award, далі enable -> одразу #)
+  [..] Апаратна діагностика — розділи 4, 5, 6, 7 (POST OK, живлення Good,
+       температура/вентилятор OK, усі помилки портів = 0)
+  [..] Відкриті питання див. розділ 5 (config-register 0xF, BOOT, VLAN 210,
+       enable secret, NTP, час 1993)
+
+================================================================================
+Кінець звіту. Деталі сесії: com3_boot.log
+================================================================================

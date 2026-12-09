@@ -1,0 +1,2238 @@
+----- pending -----
+
+POST: PortASIC CAM Subsystem Tests : End, Status Passed
+
+----- wait WAIT:90 -----
+
+POST: No Cable found on stack port 1
+POST: No Cable found on stack port 2
+
+POST: PortASIC Stack Port Loopback Tests : Begin
+POST: PortASIC Stack Port Loopback Tests : End, Status Passed
+
+POST: PortASIC Port Loopback Tests : Begin
+POST: PortASIC Port Loopback Tests : End, Status Passed
+
+Election Complete
+Switch 1 booting as Master
+Waiting for Port download...Complete
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+cisco WS-C3750-48P (PowerPC405) processor (revision L0) with 131072K bytes of memory.
+Processor board ID FDO1216Y3G0
+Last reset from power-on
+1 Virtual Ethernet interface
+48 FastEthernet interfaces
+4 Gigabit Ethernet interfaces
+The password-recovery mechanism is enabled.
+
+512K bytes of flash-simulated non-volatile configuration memory.
+Base ethernet MAC Address       : 00:21:55:D0:48:80
+Motherboard assembly number     : 73-9675-12
+Power supply part number        : 341-0029-05
+Motherboard serial number       : FDO12160JZQ
+Power supply serial number      : LIT121305V3
+Model revision number           : L0
+Motherboard revision number     : A0
+Model number                    : WS-C3750-48PS-S
+System serial number            : FDO1216Y3G0
+SFP Module assembly part number : 73-7757-03
+SFP Module revision Number      : A0
+SFP Module serial number        : FDO12150VFJ
+Top Assembly Part Number        : 800-25858-04
+Top Assembly Revision Number    : A0
+Version ID                      : V06
+CLEI Code Number                : COMUX10ARA
+Hardware Board Revision Number  : 0x01
+
+
+Switch Ports Model              SW Version            SW Image                 
+------ ----- -----              ----------            ----------               
+*    1 52    WS-C3750-48P       12.2(50)SE3           C3750-IPBASEK9-M         
+
+
+
+
+Press RETURN to get started!
+
+
+*Mar  1 00:00:29.888: %STACKMGR-4-SWITCH_ADDED: Switch 1 has been ADDED to the stack
+*Mar  1 00:00:29.964: %ILPOWER-3-CONTROLLER_POST_ERR: Inline Power Feature is disabled on this switch because
+     Power On Self Test (POST) failed on this switch.
+     Please consult TECH support for further assistance
+*Mar  1 00:00:31.507: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+*Mar  1 00:00:32.833: %SPANTREE-5-EXTENDED_SYSID: Extended SysId enabled for type vlan
+*Mar  1 00:00:37: %SYS-5-CONFIG_I: Configured from memory by console
+*Mar  1 00:00:37: %STACKMGR-5-SWITCH_READY: Switch 1 is READY
+*Mar  1 00:00:37: %STACKMGR-4-STACK_LINK_CHANGE: Stack Port 1 Switch 1 has changed to state DOWN
+*Mar  1 00:00:37: %STACKMGR-4-STACK_LINK_CHANGE: Stack Port 2 Switch 1 has changed to state DOWN
+*Mar  1 00:00:38: %STACKMGR-5-MASTER_READY: Master Switch 1 is READY
+*Mar  1 00:00:38: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C3750 Software (C3750-IPBASEK9-M), Version 12.2(50)SE3, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2009 by Cisco Systems, Inc.
+Compiled Wed 22-Jul-09 06:19 by prod_rel_team
+*Mar  1 00:00:39: %LINK-5-CHANGED: Interface Vlan1, changed state to administratively down% Generating 1024 bit RSA keys, keys will be non-exportable...[OK]
+
+*Mar  1 00:01:03: %SSH-5-ENABLED: SSH 1.99 has been enabled
+*Mar  1 00:01:04: %PKI-6-AUTOSAVE: Running configuration saved to NVRAM
+----- show version -----
+show version
+Cisco IOS Software, C3750 Software (C3750-IPBASEK9-M), Version 12.2(50)SE3, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2009 by Cisco Systems, Inc.
+Compiled Wed 22-Jul-09 06:19 by prod_rel_team
+Image text-base: 0x01000000, data-base: 0x02900000
+
+ROM: Bootstrap program is C3750 boot loader
+BOOTLDR: C3750 Boot Loader (C3750-HBOOT-M) Version 12.2(44)SE5, RELEASE SOFTWARE (fc1)
+
+VoIP_POE_switch3 uptime is 2 minutes
+System returned to ROM by power-on
+System image file is "flash:/c3750-ipbasek9-mz.122-50.SE3.bin"
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+          to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+cisco WS-C3750-48P (PowerPC405) processor (revision L0) with 131072K bytes of memory.
+Processor board ID FDO1216Y3G0
+Last reset from power-on
+1 Virtual Ethernet interface
+48 FastEthernet interfaces
+4 Gigabit Ethernet interfaces
+The password-recovery mechanism is enabled.
+
+512K bytes of flash-simulated non-volatile configuration memory.
+Base ethernet MAC Address       : 00:21:55:D0:48:80
+Motherboard assembly number     : 73-9675-12
+Power supply part number        : 341-0029-05
+Motherboard serial number       : FDO12160JZQ
+Power supply serial number      : LIT121305V3
+          Model revision number           : L0
+Motherboard revision number     : A0
+Model number                    : WS-C3750-48PS-S
+System serial number            : FDO1216Y3G0
+SFP Module assembly part number : 73-7757-03
+SFP Module revision Number      : A0
+SFP Module serial number        : FDO12150VFJ
+Top Assembly Part Number        : 800-25858-04
+Top Assembly Revision Number    : A0
+Version ID                      : V06
+CLEI Code Number                : COMUX10ARA
+Hardware Board Revision Number  : 0x01
+
+
+Switch Ports Model              SW Version            SW Image                 
+------ ----- -----              ----------            ----------               
+*    1 52    WS-C3750-48P       12.2(50)SE3           C3750-IPBASEK9-M         
+
+
+Configuration register is 0xF
+
+VoIP_POE_switch3>
+----- show run -----
+show run
+                       ^
+% Invalid input detected at '^' marker.
+
+VoIP_POE_switch3>
+----- show users -----
+show users
+    Line       User       Host(s)              Idle       Location
+*  0 con 0                idle                 00:00:00   
+
+  Interface      User        Mode                     Idle     Peer Address
+
+VoIP_POE_switch3>
+----- show boot -----
+show boot
+                       ^
+% Invalid input detected at '^' marker.
+
+VoIP_POE_switch3>
+----- show clock -----
+show clock
+*00:02:57.452 UTC Mon Mar 1 1993
+VoIP_POE_switch3>
+----- enable -----
+enable
+Password: 
+----- show run -----
+
+Password: 
+----- show boot -----
+
+Password: 
+----- dir flash: -----
+
+% Bad passwords
+
+VoIP_POE_switch3>
+----- show power inline -----
+show power inline
+
+Module   Available     Used     Remaining
+          (Watts)     (Watts)    (Watts) 
+------   ---------   --------   ---------
+1             n/a        n/a         n/a
+Interface Admin  Oper       Power   Device              Class Max
+                            (Watts)                            
+--------- ------ ---------- ------- ------------------- ----- ----
+Fa1/0/1   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/2   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/3   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/4   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/5   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/6   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/7   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/8   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/9   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/10  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/11  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/12  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/13  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/14  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/15  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/16  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/17  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/18  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/19  auto   off        0.0     n/a                 n/a   15.4 
+          Interface Admin  Oper       Power   Device              Class Max
+                            (Watts)                            
+--------- ------ ---------- ------- ------------------- ----- ----
+Fa1/0/20  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/21  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/22  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/23  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/24  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/25  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/26  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/27  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/28  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/29  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/30  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/31  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/32  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/33  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/34  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/35  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/36  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/37  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/38  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/39  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/40  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/41  auto   off        0.0     n/a                 n/a   15.4 
+          Interface Admin  Oper       Power   Device              Class Max
+                            (Watts)                            
+--------- ------ ---------- ------- ------------------- ----- ----
+Fa1/0/42  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/43  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/44  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/45  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/46  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/47  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/48  auto   off        0.0     n/a                 n/a   15.4 
+VoIP_POE_switch3>
+----- show env temperature -----
+show env temperature
+TEMPERATURE is OK
+
+VoIP_POE_switch3>
+----- show env power -----
+show env power
+SW  PID                 Serial#     Status           Sys Pwr  PoE Pwr  Watts
+--  ------------------  ----------  ---------------  -------  -------  -----
+ 1  Built-in                                         Good
+
+VoIP_POE_switch3>
+----- show env fan -----
+show env fan
+FAN is OK
+
+VoIP_POE_switch3>
+----- enable -----
+enable
+Password: 
+----- award -----
+
+VoIP_POE_switch3#
+----- show run -----
+show run
+Building configuration...
+
+Current configuration : 7942 bytes
+!
+version 12.2
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime localtime
+service password-encryption
+!
+hostname VoIP_POE_switch3
+!
+boot-start-marker
+boot-end-marker
+!
+enable password 7 045A1C071D25
+!
+no aaa new-model
+switch 1 provision ws-c3750-48p
+system mtu routing 1500
+ip subnet-zero
+!
+!
+!
+          !
+crypto pki trustpoint TP-self-signed-1439713408
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-1439713408
+ revocation-check none
+ rsakeypair TP-self-signed-1439713408
+!
+!
+crypto pki certificate chain TP-self-signed-1439713408
+ certificate self-signed 01
+  30820249 308201B2 A0030201 02020101 300D0609 2A864886 F70D0101 04050030 
+  31312F30 2D060355 04031326 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 31343339 37313334 3038301E 170D3933 30333031 30303031 
+  30345A17 0D323030 31303130 30303030 305A3031 312F302D 06035504 03132649 
+  4F532D53 656C662D 5369676E 65642D43 65727469 66696361 74652D31 34333937 
+  31333430 3830819F 300D0609 2A864886 F70D0101 01050003 818D0030 81890281 
+  8100AD9C 017E848E 9783B664 7783E924 6724BB40 2F046231 B1FFE212 4D74288C 
+  849E8C42 C0C645D9 B1F568D5 711C40A2 2A1A4D57 9D3EA9B7 92C7FC53 FE2B659B 
+  889CBC86 7242908D 8BF5A81B 99A34FFA 24C1D092 3034E430 855DB14D 433F9106 
+  FAC06EA5 09D4D02F 37CE36DF 9DC838B1 7BD1BF1E C25E5E14 FCAD9CE0 B8295EF5 
+  76E70203 010001A3 71306F30 0F060355 1D130101 FF040530 030101FF 301C0603 
+  551D1104 15301382 11566F49 505F504F 455F7377 69746368 332E301F 0603551D 
+  23041830 1680140C 1AFCCA08 11D054FD E2D7A46F 5D39C96E 254BC230 1D060355 
+            1D0E0416 04140C1A FCCA0811 D054FDE2 D7A46F5D 39C96E25 4BC2300D 06092A86 
+  4886F70D 01010405 00038181 007C78B8 BBCEB768 221C77E2 2DC1B770 12FA5FCB 
+  6FBC3D3D F6A5012F 3F550D58 B85D133E FBA94961 C9B167C3 F25B7A39 2CF81038 
+  E1551C20 84F0B42D 6F8C9B56 10026AF8 F60894DE 1D62740A 5007CBAC 9D4543DF 
+  0B696E67 878CAD9D 38360D64 EC20FB91 750CF9D2 F6CED258 3D6F21A8 5A3BABC5 
+  AD07CC65 1FB424E2 80D8E9D7 6F
+  quit
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree etherchannel guard misconfig
+spanning-tree extend system-id
+!
+vlan internal allocation policy ascending
+!
+!
+!
+interface FastEthernet1/0/1
+ switchport access vlan 210
+ switchport mode access
+           switchport nonegotiate
+!
+interface FastEthernet1/0/2
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/3
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/4
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/5
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/6
+           switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/7
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/8
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/9
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/10
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+          !
+interface FastEthernet1/0/11
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/12
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/13
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/14
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/15
+ switchport access vlan 210
+           switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/16
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/17
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/18
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/19
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+          interface FastEthernet1/0/20
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/21
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/22
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/23
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/24
+ switchport access vlan 210
+ switchport mode access
+           switchport nonegotiate
+!
+interface FastEthernet1/0/25
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/26
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/27
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/28
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/29
+           switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/30
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/31
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/32
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/33
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+          !
+interface FastEthernet1/0/34
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/35
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/36
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/37
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/38
+ switchport access vlan 210
+           switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/39
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/40
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/41
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/42
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+          interface FastEthernet1/0/43
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/44
+ switchport access vlan 210
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet1/0/45
+ switchport access vlan 105
+ switchport mode access
+!
+interface FastEthernet1/0/46
+ switchport mode access
+!
+interface FastEthernet1/0/47
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1,105-109,210
+ switchport mode trunk
+!
+interface FastEthernet1/0/48
+           switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1,105-109,210
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/1
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1,105-109,210
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/2
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1,105-109,210
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/3
+!
+interface GigabitEthernet1/0/4
+!
+interface Vlan1
+ ip address 172.16.10.72 255.255.255.0
+ shutdown
+!
+ip default-gateway 172.16.10.1
+          ip classless
+no ip http server
+ip http secure-server
+!
+!
+control-plane
+!
+!
+line con 0
+line vty 0 4
+ password 7 045A1C071D25
+ login
+line vty 5 15
+ login
+!
+ntp clock-period 36028811
+ntp max-associations 1
+ntp server 10.226.210.32
+end
+
+VoIP_POE_switch3#
+----- show boot -----
+show boot
+BOOT path-list      : flash:/c3750-ipbasek9-mz.122-50.SE3/c3750-ipbasek9-mz.122-50.SE3.bin
+Config file         : flash:/config.text
+Private Config file : flash:/private-config.text
+Enable Break        : no
+Manual Boot         : no
+HELPER path-list    : 
+Auto upgrade        : yes
+Auto upgrade path   : 
+Timeout for Config
+          Download:    0 seconds
+Config Download 
+       via DHCP:       disabled (next boot: disabled)
+VoIP_POE_switch3#
+----- dir flash: -----
+dir flash:
+Directory of flash:/
+
+    2  -rwx    10294949   Mar 1 1993 00:11:42 +00:00  c3750-ipbasek9-mz.122-50.SE3.bin
+    3  -rwx        5405   Mar 1 1993 00:00:54 +00:00  config.text.renamed
+    4  -rwx        1934   Mar 1 1993 00:00:54 +00:00  private-config.text.renamed
+    5  -rwx         676   Mar 1 1993 00:07:02 +00:00  vlan.dat
+    6  -rwx         616   Mar 1 1993 00:01:53 +00:00  vlan.dat.renamed
+    7  -rwx        1934   Mar 1 1993 00:01:05 +00:00  private-config.text
+    8  -rwx        2072   Mar 1 1993 00:01:05 +00:00  multiple-fs
+    9  -rwx        6581   Mar 1 1993 00:01:05 +00:00  config.text
+
+15998976 bytes total (5681152 bytes free)
+VoIP_POE_switch3#
+----- show post -----
+show post
+Stored system POST messages:
+
+Switch 1
+---------
+
+POST: CPU MIC register Tests : Begin
+POST: CPU MIC register Tests : End, Status Passed
+
+POST: PortASIC Memory Tests : Begin
+POST: PortASIC Memory Tests : End, Status Passed
+
+POST: CPU MIC interface Loopback Tests : Begin
+POST: CPU MIC interface Loopback Tests : End, Status Passed
+
+POST: PortASIC RingLoopback Tests : Begin
+POST: PortASIC RingLoopback Tests : End, Status Passed
+
+POST: Inline Power Controller Tests : Begin
+POST: Found inline power controller write failure, inst 6
+POST: Inline Power Controller Tests : End, Status Failed
+
+POST: Inline Power feature is disabled on this switch
+
+          POST: PortASIC CAM Subsystem Tests : Begin
+POST: PortASIC CAM Subsystem Tests : End, Status Passed
+
+POST: PortASIC Stack Port Loopback Tests : Begin
+POST: PortASIC Stack Port Loopback Tests : End, Status Passed
+
+POST: PortASIC Port Loopback Tests : Begin
+POST: PortASIC Port Loopback Tests : End, Status Passed
+
+VoIP_POE_switch3#
+----- show inventory -----
+show inventory
+NAME: "1", DESCR: "WS-C3750-48P"
+PID: WS-C3750-48PS-S   , VID: V06, SN: FDO1216Y3G0
+
+
+VoIP_POE_switch3#
+----- show interfaces status -----
+show interfaces status
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa1/0/1                      notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/2                      notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/3                      notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/4                      notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/5                      notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/6                      notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/7                      notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/8                      notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/9                      notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/10                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/11                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/12                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/13                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/14                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/15                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/16                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/17                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/18                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/19                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/20                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/21                     notconnect   210          auto   auto 10/100BaseTX
+          
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa1/0/22                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/23                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/24                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/25                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/26                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/27                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/28                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/29                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/30                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/31                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/32                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/33                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/34                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/35                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/36                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/37                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/38                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/39                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/40                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/41                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/42                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/43                     notconnect   210          auto   auto 10/100BaseTX
+Fa1/0/44                     notconnect   210          auto   auto 10/100BaseTX
+          
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa1/0/45                     notconnect   105          auto   auto 10/100BaseTX
+Fa1/0/46                     notconnect   1            auto   auto 10/100BaseTX
+Fa1/0/47                     notconnect   1            auto   auto 10/100BaseTX
+Fa1/0/48                     notconnect   1            auto   auto 10/100BaseTX
+Gi1/0/1                      notconnect   1            auto   auto Not Present
+Gi1/0/2                      notconnect   1            auto   auto Not Present
+Gi1/0/3                      notconnect   1            auto   auto Not Present
+Gi1/0/4                      notconnect   1            auto   auto Not Present
+VoIP_POE_switch3#
+----- show interfaces counters errors -----
+show interfaces counters errors
+
+Port        Align-Err     FCS-Err    Xmit-Err     Rcv-Err  UnderSize  OutDiscards 
+Fa1/0/1             0           0           0           0          0            0 
+Fa1/0/2             0           0           0           0          0            0 
+Fa1/0/3             0           0           0           0          0            0 
+Fa1/0/4             0           0           0           0          0            0 
+Fa1/0/5             0           0           0           0          0            0 
+Fa1/0/6             0           0           0           0          0            0 
+Fa1/0/7             0           0           0           0          0            0 
+Fa1/0/8             0           0           0           0          0            0 
+Fa1/0/9             0           0           0           0          0            0 
+Fa1/0/10            0           0           0           0          0            0 
+          
+Port        Align-Err     FCS-Err    Xmit-Err     Rcv-Err  UnderSize  OutDiscards 
+Fa1/0/11            0           0           0           0          0            0 
+Fa1/0/12            0           0           0           0          0            0 
+Fa1/0/13            0           0           0           0          0            0 
+Fa1/0/14            0           0           0           0          0            0 
+Fa1/0/15            0           0           0           0          0            0 
+Fa1/0/16            0           0           0           0          0            0 
+Fa1/0/17            0           0           0           0          0            0 
+Fa1/0/18            0           0           0           0          0            0 
+Fa1/0/19            0           0           0           0          0            0 
+Fa1/0/20            0           0           0           0          0            0 
+Fa1/0/21            0           0           0           0          0            0 
+          
+Port        Align-Err     FCS-Err    Xmit-Err     Rcv-Err  UnderSize  OutDiscards 
+Fa1/0/22            0           0           0           0          0            0 
+Fa1/0/23            0           0           0           0          0            0 
+Fa1/0/24            0           0           0           0          0            0 
+Fa1/0/25            0           0           0           0          0            0 
+Fa1/0/26            0           0           0           0          0            0 
+Fa1/0/27            0           0           0           0          0            0 
+Fa1/0/28            0           0           0           0          0            0 
+Fa1/0/29            0           0           0           0          0            0 
+Fa1/0/30            0           0           0           0          0            0 
+Fa1/0/31            0           0           0           0          0            0 
+Fa1/0/32            0           0           0           0          0            0 
+          
+Port        Align-Err     FCS-Err    Xmit-Err     Rcv-Err  UnderSize  OutDiscards 
+Fa1/0/33            0           0           0           0          0            0 
+Fa1/0/34            0           0           0           0          0            0 
+Fa1/0/35            0           0           0           0          0            0 
+Fa1/0/36            0           0           0           0          0            0 
+Fa1/0/37            0           0           0           0          0            0 
+Fa1/0/38            0           0           0           0          0            0 
+Fa1/0/39            0           0           0           0          0            0 
+Fa1/0/40            0           0           0           0          0            0 
+Fa1/0/41            0           0           0           0          0            0 
+Fa1/0/42            0           0           0           0          0            0 
+Fa1/0/43            0           0           0           0          0            0 
+          
+Port        Align-Err     FCS-Err    Xmit-Err     Rcv-Err  UnderSize  OutDiscards 
+Fa1/0/44            0           0           0           0          0            0 
+Fa1/0/45            0           0           0           0          0            0 
+Fa1/0/46            0           0           0           0          0            0 
+Fa1/0/47            0           0           0           0          0            0 
+Fa1/0/48            0           0           0           0          0            0 
+Gi1/0/1             0           0           0           0          0            0 
+Gi1/0/2             0           0           0           0          0            0 
+Gi1/0/3             0           0           0           0          0            0 
+Gi1/0/4             0           0           0           0          0            0 
+
+Port      Single-Col  Multi-Col   Late-Col  Excess-Col  Carri-Sen      Runts     Giants 
+Fa1/0/1            0          0          0           0          0          0          0 
+          
+Port      Single-Col  Multi-Col   Late-Col  Excess-Col  Carri-Sen      Runts     Giants 
+Fa1/0/2            0          0          0           0          0          0          0 
+Fa1/0/3            0          0          0           0          0          0          0 
+Fa1/0/4            0          0          0           0          0          0          0 
+Fa1/0/5            0          0          0           0          0          0          0 
+Fa1/0/6            0          0          0           0          0          0          0 
+Fa1/0/7            0          0          0           0          0          0          0 
+Fa1/0/8            0          0          0           0          0          0          0 
+Fa1/0/9            0          0          0           0          0          0          0 
+Fa1/0/10           0          0          0           0          0          0          0 
+Fa1/0/11           0          0          0           0          0          0          0 
+Fa1/0/12           0          0          0           0          0          0          0 
+          
+Port      Single-Col  Multi-Col   Late-Col  Excess-Col  Carri-Sen      Runts     Giants 
+Fa1/0/13           0          0          0           0          0          0          0 
+Fa1/0/14           0          0          0           0          0          0          0 
+Fa1/0/15           0          0          0           0          0          0          0 
+Fa1/0/16           0          0          0           0          0          0          0 
+Fa1/0/17           0          0          0           0          0          0          0 
+Fa1/0/18           0          0          0           0          0          0          0 
+Fa1/0/19           0          0          0           0          0          0          0 
+Fa1/0/20           0          0          0           0          0          0          0 
+Fa1/0/21           0          0          0           0          0          0          0 
+Fa1/0/22           0          0          0           0          0          0          0 
+Fa1/0/23           0          0          0           0          0          0          0 
+          
+Port      Single-Col  Multi-Col   Late-Col  Excess-Col  Carri-Sen      Runts     Giants 
+Fa1/0/24           0          0          0           0          0          0          0 
+Fa1/0/25           0          0          0           0          0          0          0 
+Fa1/0/26           0          0          0           0          0          0          0 
+Fa1/0/27           0          0          0           0          0          0          0 
+Fa1/0/28           0          0          0           0          0          0          0 
+Fa1/0/29           0          0          0           0          0          0          0 
+Fa1/0/30           0          0          0           0          0          0          0 
+Fa1/0/31           0          0          0           0          0          0          0 
+Fa1/0/32           0          0          0           0          0          0          0 
+Fa1/0/33           0          0          0           0          0          0          0 
+Fa1/0/34           0          0          0           0          0          0          0 
+          
+Port      Single-Col  Multi-Col   Late-Col  Excess-Col  Carri-Sen      Runts     Giants 
+Fa1/0/35           0          0          0           0          0          0          0 
+Fa1/0/36           0          0          0           0          0          0          0 
+Fa1/0/37           0          0          0           0          0          0          0 
+Fa1/0/38           0          0          0           0          0          0          0 
+Fa1/0/39           0          0          0           0          0          0          0 
+Fa1/0/40           0          0          0           0          0          0          0 
+Fa1/0/41           0          0          0           0          0          0          0 
+Fa1/0/42           0          0          0           0          0          0          0 
+Fa1/0/43           0          0          0           0          0          0          0 
+Fa1/0/44           0          0          0           0          0          0          0 
+Fa1/0/45           0          0          0           0          0          0          0 
+          
+Port      Single-Col  Multi-Col   Late-Col  Excess-Col  Carri-Sen      Runts     Giants 
+Fa1/0/46           0          0          0           0          0          0          0 
+Fa1/0/47           0          0          0           0          0          0          0 
+Fa1/0/48           0          0          0           0          0          0          0 
+Gi1/0/1            0          0          0           0          0          0          0 
+Gi1/0/2            0          0          0           0          0          0          0 
+Gi1/0/3            0          0          0           0          0          0          0 
+Gi1/0/4            0          0          0           0          0          0          0 
+VoIP_POE_switch3#
+----- show clock -----
+show clock
+*00:06:40.849 UTC Mon Mar 1 1993
+VoIP_POE_switch3#
+----- show logging -----
+show logging
+Syslog logging: enabled (0 messages dropped, 0 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+
+
+
+No Inactive Message Discriminator.
+
+
+    Console logging: level debugging, 13 messages logged, xml disabled,
+                     filtering disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 13 messages logged, xml disabled,
+                     filtering disabled
+    Exception Logging: size (4096 bytes)
+    Count and timestamp logging messages: disabled
+    File logging: disabled
+    Persistent logging: disabled
+
+No active filter modules.
+
+    Trap logging: level informational, 19 message lines logged
+          
+Log Buffer (4096 bytes):
+
+*Mar  1 00:00:29.888: %STACKMGR-4-SWITCH_ADDED: Switch 1 has been ADDED to the stack
+*Mar  1 00:00:29.964: %ILPOWER-3-CONTROLLER_POST_ERR: Inline Power Feature is disabled on this switch because
+     Power On Self Test (POST) failed on this switch.
+     Please consult TECH support for further assistance
+*Mar  1 00:00:31.507: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+*Mar  1 00:00:32.833: %SPANTREE-5-EXTENDED_SYSID: Extended SysId enabled for type vlan
+*Mar  1 00:00:37: %SYS-5-CONFIG_I: Configured from memory by console
+*Mar  1 00:00:37: %STACKMGR-5-SWITCH_READY: Switch 1 is READY
+*Mar  1 00:00:37: %STACKMGR-4-STACK_LINK_CHANGE: Stack Port 1 Switch 1 has changed to state DOWN
+*Mar  1 00:00:37: %STACKMGR-4-STACK_LINK_CHANGE: Stack Port 2 Switch 1 has changed to state DOWN
+*Mar  1 00:00:38: %STACKMGR-5-MASTER_READY: Master Switch 1 is READY
+*Mar  1 00:00:38: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C3750 Software (C3750-IPBASEK9-M), Version 12.2(50)SE3, RELEASE SOFTWARE (fc1)
+          Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2009 by Cisco Systems, Inc.
+Compiled Wed 22-Jul-09 06:19 by prod_rel_team
+*Mar  1 00:00:39: %LINK-5-CHANGED: Interface Vlan1, changed state to administratively down
+*Mar  1 00:01:03: %SSH-5-ENABLED: SSH 1.99 has been enabled
+*Mar  1 00:01:04: %PKI-6-AUTOSAVE: Running configuration saved to NVRAM
+VoIP_POE_switch3#
+----- show cdp neighbors -----
+show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 
+                  D - Remote, C - CVTA, M - Two-port Mac Relay 
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+VoIP_POE_switch3#
+----- show spanning-tree summary -----
+show spanning-tree summary
+Switch is in pvst mode
+Root bridge for: none
+Extended system ID           is enabled
+Portfast Default             is disabled
+PortFast BPDU Guard Default  is disabled
+Portfast BPDU Filter Default is disabled
+Loopguard Default            is disabled
+EtherChannel misconfig guard is enabled
+UplinkFast                   is disabled
+BackboneFast                 is disabled
+Configured Pathcost method used is short
+
+Name                   Blocking Listening Learning Forwarding STP Active
+---------------------- -------- --------- -------- ---------- ----------
+Total                        0         0        0          0          0
+VoIP_POE_switch3#
+----- show vlan -----
+show vlan
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa1/0/46, Fa1/0/47, Fa1/0/48
+                                                Gi1/0/1, Gi1/0/2, Gi1/0/3
+                                                Gi1/0/4
+105  VLAN0105                         active    Fa1/0/45
+210  VLAN0210                         active    Fa1/0/1, Fa1/0/2, Fa1/0/3
+                                                Fa1/0/4, Fa1/0/5, Fa1/0/6
+                                                Fa1/0/7, Fa1/0/8, Fa1/0/9
+                                                Fa1/0/10, Fa1/0/11, Fa1/0/12
+                                                Fa1/0/13, Fa1/0/14, Fa1/0/15
+                                                Fa1/0/16, Fa1/0/17, Fa1/0/18
+                                                Fa1/0/19, Fa1/0/20, Fa1/0/21
+                                                Fa1/0/22, Fa1/0/23, Fa1/0/24
+                                                Fa1/0/25, Fa1/0/26, Fa1/0/27
+                                                Fa1/0/28, Fa1/0/29, Fa1/0/30
+                                                Fa1/0/31, Fa1/0/32, Fa1/0/33
+                                                Fa1/0/34, Fa1/0/35, Fa1/0/36
+                                                Fa1/0/37, Fa1/0/38, Fa1/0/39
+                                                Fa1/0/40, Fa1/0/41, Fa1/0/42
+                                                Fa1/0/43, Fa1/0/44
+1002 fddi-default                     act/unsup 
+          
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1003 token-ring-default               act/unsup 
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup 
+
+VLAN Type  SAID       MTU   Parent RingNo BridgeNo Stp  BrdgMode Trans1 Trans2
+---- ----- ---------- ----- ------ ------ -------- ---- -------- ------ ------
+1    enet  100001     1500  -      -      -        -    -        0      0   
+105  enet  100105     1500  -      -      -        -    -        0      0   
+210  enet  100210     1500  -      -      -        -    -        0      0   
+1002 fddi  101002     1500  -      -      -        -    -        0      0   
+1003 tr    101003     1500  -      -      -        -    -        0      0   
+1004 fdnet 101004     1500  -      -      -        ieee -        0      0   
+1005 trnet 101005     1500  -      -      -        ibm  -        0      0   
+
+Remote SPAN VLANs
+------------------------------------------------------------------------------
+
+
+Primary Secondary Type              Ports
+------- --------- ----------------- ------------------------------------------
+
+VoIP_POE_switch3#
+----- show users -----
+show users
+    Line       User       Host(s)              Idle       Location
+*  0 con 0                idle                 00:00:00   
+
+  Interface      User        Mode                     Idle     Peer Address
+
+VoIP_POE_switch3#
+----- show processes cpu -----
+show processes cpu
+CPU utilization for five seconds: 6%/0%; one minute: 5%; five minutes: 5%
+ PID Runtime(ms)   Invoked      uSecs   5Sec   1Min   5Min TTY Process 
+   1           0         5          0  0.00%  0.00%  0.00%   0 Chunk Manager    
+   2           0        81          0  0.00%  0.00%  0.00%   0 Load Meter       
+   3           0        27          0  0.00%  0.00%  0.00%   0 MDFS LC Download 
+   4         446        50       8920  0.00%  0.08%  0.06%   0 Check heaps      
+   5           0         1          0  0.00%  0.00%  0.00%   0 Pool Manager     
+   6           0         2          0  0.00%  0.00%  0.00%   0 Timers           
+   7           0         1          0  0.00%  0.00%  0.00%   0 HRPC asic-stats  
+   8           0         1          0  0.00%  0.00%  0.00%   0 Crash writer     
+   9           8        12        666  0.00%  0.00%  0.00%   0 ARP Input        
+  10           0         1          0  0.00%  0.00%  0.00%   0 CEF MIB API      
+  11           0         1          0  0.00%  0.00%  0.00%   0 AAA_SERVER_DEADT 
+  12           0         2          0  0.00%  0.00%  0.00%   0 AAA high-capacit 
+  13           0         1          0  0.00%  0.00%  0.00%   0 Policy Manager   
+  14          17         3       5666  0.00%  0.00%  0.00%   0 Entity MIB API   
+  15           0         1          0  0.00%  0.00%  0.00%   0 IFS Agent Manage 
+  16           0         8          0  0.00%  0.00%  0.00%   0 IPC Dynamic Cach 
+  17           0         1          0  0.00%  0.00%  0.00%   0 IPC Zone Manager 
+  18           0       419          0  0.00%  0.00%  0.00%   0 IPC Periodic Tim 
+  19           0         1          0  0.00%  0.00%  0.00%   0 IPC Managed Time 
+  20           9       419         21  0.00%  0.00%  0.00%   0 IPC Deferred Por 
+  21           0        29          0  0.00%  0.00%  0.00%   0 IPC Seat Manager 
+           PID Runtime(ms)   Invoked      uSecs   5Sec   1Min   5Min TTY Process
+  22           0         1          0  0.00%  0.00%  0.00%   0 IPC Session Serv 
+  23           0       420          0  0.00%  0.00%  0.00%   0 Dynamic ARP Insp 
+  24           0         1          0  0.00%  0.00%  0.00%   0 ARP Snoop        
+  25           0         1          0  0.00%  0.00%  0.00%   0 License IPC stat 
+  26           0         1          0  0.00%  0.00%  0.00%   0 License IPC serv 
+  27           0       401          0  0.00%  0.00%  0.00%   0 GraphIt          
+  28           0         2          0  0.00%  0.00%  0.00%   0 XML Proxy Client 
+  29           0         1          0  0.00%  0.00%  0.00%   0 Critical Bkgnd   
+  30           9       299         30  0.00%  0.00%  0.00%   0 Net Background   
+  31           0         1          0  0.00%  0.00%  0.00%   0 IDB Work         
+  32           0        11          0  0.00%  0.00%  0.00%   0 Logger           
+  33           0       397          0  0.00%  0.00%  0.00%   0 TTY Background   
+  34          43       421        102  0.00%  0.00%  0.00%   0 Per-Second Jobs  
+  35         133         8      16625  0.00%  0.02%  0.00%   0 Per-minute Jobs  
+  36           0         4          0  0.00%  0.00%  0.00%   0 IF-MGR control p 
+  37           0         2          0  0.00%  0.00%  0.00%   0 IF-MGR event pro 
+  38           0         1          0  0.00%  0.00%  0.00%   0 AggMgr Process   
+  39           0         1          0  0.00%  0.00%  0.00%   0 Net Input        
+  40         137        83       1650  0.00%  0.02%  0.00%   0 Compute load avg 
+  41           0         2          0  0.00%  0.00%  0.00%   0 Transport Port A 
+  42           0       124          0  0.00%  0.00%  0.00%   0 HC Counter Timer 
+  43           0         1          0  0.00%  0.00%  0.00%   0 SFF8472          
+           PID Runtime(ms)   Invoked      uSecs   5Sec   1Min   5Min TTY Process
+  44           0         1          0  0.00%  0.00%  0.00%   0 HULC ASP Process 
+  45           8      7981          1  0.00%  0.00%  0.00%   0 DownWhenLooped   
+  46           0         1          0  0.00%  0.00%  0.00%   0 HRPC hdwl reques 
+  47           0         1          0  0.00%  0.00%  0.00%   0 HRPC lpip reques 
+  48           0         2          0  0.00%  0.00%  0.00%   0 HLPIP Sync Proce 
+  49           0         1          0  0.00%  0.00%  0.00%   0 HRPC Multi-FS Sy 
+  50           0         2          0  0.00%  0.00%  0.00%   0 HULC multifs pro 
+  51           0         1          0  0.00%  0.00%  0.00%   0 Hulc Warm Upgrad 
+  52           0         2          0  0.00%  0.00%  0.00%   0 MIRAGE RBCP Moni 
+  53           0         1          0  0.00%  0.00%  0.00%   0 HRPC hsm request 
+  54           0         7          0  0.00%  0.00%  0.00%   0 Stack Mgr        
+  55         210         6      35000  0.00%  0.00%  0.00%   0 Stack Mgr Notifi 
+  56         314     21463         14  0.00%  0.00%  0.02%   0 Fifo Error Detec 
+  57           0         3          0  0.00%  0.00%  0.00%   0 Adjust Regions   
+  58           0       436          0  0.00%  0.00%  0.00%   0 hrpc -> response 
+  59           0        98          0  0.00%  0.00%  0.00%   0 hrpc -> request  
+  60          16        99        161  0.00%  0.00%  0.00%   0 hrpc <- response 
+  61           0         1          0  0.00%  0.00%  0.00%   0 HRPC hcomp reque 
+  62           0        11          0  0.00%  0.00%  0.00%   0 HULC Device Mana 
+  63           0         3          0  0.00%  0.00%  0.00%   0 HRPC hdm non blo 
+  64           0         2          0  0.00%  0.00%  0.00%   0 HRPC hdm blockin 
+  65           0        83          0  0.00%  0.00%  0.00%   0 HIPC bkgrd proce 
+           PID Runtime(ms)   Invoked      uSecs   5Sec   1Min   5Min TTY Process
+  66           0         1          0  0.00%  0.00%  0.00%   0 RTTYS Process    
+  67           0         4          0  0.00%  0.00%  0.00%   0 Hulc Port-Securi 
+  68           0         1          0  0.00%  0.00%  0.00%   0 HRPC hpsecure re 
+  69           0         1          0  0.00%  0.00%  0.00%   0 HRPC hlfm reques 
+  70          33     12022          2  0.00%  0.00%  0.00%   0 HLFM address lea 
+  71           9       407         22  0.00%  0.00%  0.00%   0 HLFM aging proce 
+  72          41     11983          3  0.00%  0.00%  0.00%   0 HLFM address ret 
+  73           0         1          0  0.00%  0.00%  0.00%   0 HRPC hrcmd reque 
+  74           0         1          0  0.00%  0.00%  0.00%   0 HRPC emac reques 
+  75           0         1          0  0.00%  0.00%  0.00%   0 HRPC hulc misc r 
+  76           0         1          0  0.00%  0.00%  0.00%   0 HRPC system mtu  
+  77           0       139          0  0.00%  0.00%  0.00%   0 HVLAN main bkgrd 
+  78           0         2          0  0.00%  0.00%  0.00%   0 HVLAN Mapped Vla 
+  79           0         2          0  0.00%  0.00%  0.00%   0 Vlan shutdown Pr 
+  80           0         1          0  0.00%  0.00%  0.00%   0 HRPC vlan reques 
+  81           0         1          0  0.00%  0.00%  0.00%   0 HULC VLAN REF Ba 
+  82           0         1          0  0.00%  0.00%  0.00%   0 HRPC hfbm reques 
+  83           0         3          0  0.00%  0.00%  0.00%   0 HCMP sync proces 
+  84           0         1          0  0.00%  0.00%  0.00%   0 HRPC ilp request 
+  85           0         1          0  0.00%  0.00%  0.00%   0 HULC PM Vector P 
+  86           0         1          0  0.00%  0.00%  0.00%   0 HPM Msg Retry Pr 
+  87           0         4          0  0.00%  0.00%  0.00%   0 DHCPD Timer      
+           PID Runtime(ms)   Invoked      uSecs   5Sec   1Min   5Min TTY Process
+  88         301      5333         56  0.00%  0.02%  0.00%   0 hpm main process 
+  89           0         6          0  0.00%  0.00%  0.00%   0 HPM Stack Sync P 
+  90           0         1          0  0.00%  0.00%  0.00%   0 HRPC pm request  
+  91           0         3          0  0.00%  0.00%  0.00%   0 HPM if_num mappi 
+  92          75       409        183  0.00%  0.00%  0.00%   0 hpm counter proc 
+  93           0         1          0  0.00%  0.00%  0.00%   0 HRPC pm-counters 
+  94           0         1          0  0.00%  0.00%  0.00%   0 hpm vp events ca 
+  95           0         1          0  0.00%  0.00%  0.00%   0 HRPC hcmp reques 
+  96           0         2          0  0.00%  0.00%  0.00%   0 HCEF ADJ Refresh 
+  97           0         1          0  0.00%  0.00%  0.00%   0 HRPC hl3mm reque 
+  98           0         1          0  0.00%  0.00%  0.00%   0 hl3md_rpfq_thrl_ 
+  99           0       291          0  0.00%  0.00%  0.00%   0 hl3mm            
+ 100           0       209          0  0.00%  0.00%  0.00%   0 hl3mm_rp         
+ 101           0         1          0  0.00%  0.00%  0.00%   0 HACL Queue Proce 
+ 102           0         1          0  0.00%  0.00%  0.00%   0 HRPC acl request 
+ 103           0         8          0  0.00%  0.00%  0.00%   0 HACL Acl Manager 
+ 104           0         1          0  0.00%  0.00%  0.00%   0 HRPC backup inte 
+ 105        1640       510       3215  0.31%  0.29%  0.29%   0 Exec             
+ 106           0         1          0  0.00%  0.00%  0.00%   0 HRPC cdp request 
+ 107           0         1          0  0.00%  0.00%  0.00%   0 HRPC lldp reques 
+ 108           0         1          0  0.00%  0.00%  0.00%   0 HULC CISP Proces 
+ 109           0         1          0  0.00%  0.00%  0.00%   0 HRPC dot1x reque 
+           PID Runtime(ms)   Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 110           0         1          0  0.00%  0.00%  0.00%   0 Dot1X Msg Retry  
+ 111           0         3          0  0.00%  0.00%  0.00%   0 HULC DOT1X Proce 
+ 112           0         1          0  0.00%  0.00%  0.00%   0 HRPC foxhound re 
+ 113           0         2          0  0.00%  0.00%  0.00%   0 Hulc Foxhound Pr 
+ 114           0         1          0  0.00%  0.00%  0.00%   0 HRPC rep request 
+ 115           0         3          0  0.00%  0.00%  0.00%   0 REP Helper Proc  
+ 116           0         1          0  0.00%  0.00%  0.00%   0 HRPC sdm request 
+ 117          25      2052         12  0.00%  0.00%  0.00%   0 Hulc Storm Contr 
+ 118           0         2          0  0.00%  0.00%  0.00%   0 HSTP Sync Proces 
+ 119           0         1          0  0.00%  0.00%  0.00%   0 HRPC stp_cli req 
+ 120           0         1          0  0.00%  0.00%  0.00%   0 HRPC stp_state_s 
+ 121           9         2       4500  0.00%  0.00%  0.00%   0 S/W Bridge Proce 
+ 122           0         1          0  0.00%  0.00%  0.00%   0 HRPC hudld reque 
+ 123           0         1          0  0.00%  0.00%  0.00%   0 HRPC vqpc reques 
+ 124           0         1          0  0.00%  0.00%  0.00%   0 HRPC iec_load_ba 
+ 125           0         1          0  0.00%  0.00%  0.00%   0 HRPC l2pt qnq rp 
+ 126           0         1          0  0.00%  0.00%  0.00%   0 HRPC aim request 
+ 127           0         1          0  0.00%  0.00%  0.00%   0 HRPC hled reques 
+ 128         463      9777         47  0.00%  0.02%  0.03%   0 Hulc LED Process 
+ 129          50       303        165  0.00%  0.00%  0.00%   0 HL3U bkgrd proce 
+ 130           0         1          0  0.00%  0.00%  0.00%   0 HRPC hl3u reques 
+ 131           0        97          0  0.00%  0.00%  0.00%   0 HL3U PBR bkgrd p 
+           PID Runtime(ms)   Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 132           0         4          0  0.00%  0.00%  0.00%   0 HL3U PBR n-h res 
+ 133           0         1          0  0.00%  0.00%  0.00%   0 HRPC dtp request 
+ 134           8         1       8000  0.00%  0.00%  0.00%   0 HRPC show_forwar 
+ 135           0         1          0  0.00%  0.00%  0.00%   0 HRPC snmp reques 
+ 136         145       101       1435  0.00%  0.03%  0.00%   0 HQM Stack Proces 
+ 137         233       182       1280  0.00%  0.04%  0.03%   0 HRPC qos request 
+ 138           0         1          0  0.00%  0.00%  0.00%   0 HRPC span reques 
+ 139           0         1          0  0.00%  0.00%  0.00%   0 HRPC obfl reques 
+ 140           0         3          0  0.00%  0.00%  0.00%   0 HRPC system post 
+ 141           0         1          0  0.00%  0.00%  0.00%   0 Hulc Reload Mana 
+ 142           0         1          0  0.00%  0.00%  0.00%   0 HRPC hrcli-event 
+ 143           0        13          0  0.00%  0.00%  0.00%   0 DHCPD Database   
+ 144           0         2          0  0.00%  0.00%  0.00%   0 image mgr        
+ 145           0       140          0  0.00%  0.00%  0.00%   0 Power RPS Proces 
+ 146           9         4       2250  0.00%  0.00%  0.00%   0 HL2MCM           
+ 147           0         4          0  0.00%  0.00%  0.00%   0 HL2MCM           
+ 148           8       415         19  0.00%  0.00%  0.00%   0 PI MATM Aging Pr 
+ 149           0         2          0  0.00%  0.00%  0.00%   0 REP Topology cha 
+ 150           0         2          0  0.00%  0.00%  0.00%   0 Switch Backup In 
+ 151           0         8          0  0.00%  0.00%  0.00%   0 MMN bkgrd proces 
+ 152           0         2          0  0.00%  0.00%  0.00%   0 Auth Manager     
+ 153           0         2          0  0.00%  0.00%  0.00%   0 Dot1x Mgr Proces 
+           PID Runtime(ms)   Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 154           0         1          0  0.00%  0.00%  0.00%   0 MAB Framework    
+ 155           0         1          0  0.00%  0.00%  0.00%   0 AUTH POLICY Fram 
+ 156           0         1          0  0.00%  0.00%  0.00%   0 802.1x switch    
+ 157           0         8          0  0.00%  0.00%  0.00%   0 802.1x MDA Aging 
+ 158           0         1          0  0.00%  0.00%  0.00%   0 802.1x Webauth F 
+ 159           0         2          0  0.00%  0.00%  0.00%   0 DTP Protocol     
+ 160           0         1          0  0.00%  0.00%  0.00%   0 EAP Framework    
+ 161           0         1          0  0.00%  0.00%  0.00%   0 EAP Test         
+ 162           0         1          0  0.00%  0.00%  0.00%   0 HRPC dai request 
+ 163           0         1          0  0.00%  0.00%  0.00%   0 HULC DAI Process 
+ 164           0         1          0  0.00%  0.00%  0.00%   0 HRPC ip device t 
+ 165           0         1          0  0.00%  0.00%  0.00%   0 HRPC ip source g 
+ 166           0         1          0  0.00%  0.00%  0.00%   0 HULC IP Source g 
+ 167           0       421          0  0.00%  0.00%  0.00%   0 UDLD             
+ 168           0        15          0  0.00%  0.00%  0.00%   0 Port-Security    
+ 169           0         4          0  0.00%  0.00%  0.00%   0 IP Host Track Pr 
+ 170           0         1          0  0.00%  0.00%  0.00%   0 Link State Group 
+ 171           0        44          0  0.00%  0.00%  0.00%   0 Ethchnl          
+ 172           0         1          0  0.00%  0.00%  0.00%   0 VMATM Callback   
+ 173           9      4146          2  0.00%  0.00%  0.00%   0 MDFS MFIB Proces 
+ 174           8         2       4000  0.00%  0.00%  0.00%   0 AAA Server       
+ 175           0         1          0  0.00%  0.00%  0.00%   0 AAA ACCT Proc    
+           PID Runtime(ms)   Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 176           0         1          0  0.00%  0.00%  0.00%   0 ACCT Periodic Pr 
+ 177           0         1          0  0.00%  0.00%  0.00%   0 AAA System Acct  
+ 178           0         1          0  0.00%  0.00%  0.00%   0 Auth-proxy AAA B 
+ 179           0         2          0  0.00%  0.00%  0.00%   0 IP Admin SM Proc 
+ 180          16        48        333  0.00%  0.00%  0.00%   0 CDP Protocol     
+ 181           8         2       4000  0.00%  0.00%  0.00%   0 SSH Event handle 
+ 182           0         1          0  0.00%  0.00%  0.00%   0 HRPC hl2mcm igmp 
+ 183           0         2          0  0.00%  0.00%  0.00%   0 AAA Dictionary R 
+ 184           0         4          0  0.00%  0.00%  0.00%   0 DHCP Snooping    
+ 185           0         2          0  0.00%  0.00%  0.00%   0 EAPoUDP Process  
+ 186           0         3          0  0.00%  0.00%  0.00%   0 CEF switching ba 
+ 187           0         8          0  0.00%  0.00%  0.00%   0 IP Input         
+ 188           0         1          0  0.00%  0.00%  0.00%   0 ICMP event handl 
+ 189           0       814          0  0.00%  0.00%  0.00%   0 IP ARP Track     
+ 190           0         3          0  0.00%  0.00%  0.00%   0 ADJ resolve proc 
+ 191           0         1          0  0.00%  0.00%  0.00%   0 IPv6 Echo event  
+ 193           0         2          0  0.00%  0.00%  0.00%   0 Spanning Tree    
+ 194           0         9          0  0.00%  0.00%  0.00%   0 Spanning Tree St 
+ 195           0         2          0  0.00%  0.00%  0.00%   0 KRB5 AAA         
+ 196           8        11        727  0.00%  0.00%  0.00%   0 CEF background p 
+ 197           0         1          0  0.00%  0.00%  0.00%   0 IP IRDP          
+ 198           0         1          0  0.00%  0.00%  0.00%   0 CEF RF HULC Conv 
+           PID Runtime(ms)   Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 199           0         2          0  0.00%  0.00%  0.00%   0 XDR mcast        
+ 200           0         1          0  0.00%  0.00%  0.00%   0 IPC LC Message H 
+ 201           0         1          0  0.00%  0.00%  0.00%   0 XDR RP Ping Back 
+ 202           0         4          0  0.00%  0.00%  0.00%   0 XDR RP backgroun 
+ 203           0         1          0  0.00%  0.00%  0.00%   0 XDR RP Test Back 
+ 204           0         3          0  0.00%  0.00%  0.00%   0 MDFS LC Process  
+ 205           0         1          0  0.00%  0.00%  0.00%   0 TCP Timer        
+ 206           0         1          0  0.00%  0.00%  0.00%   0 TCP Protocols    
+ 207           0       420          0  0.00%  0.00%  0.00%   0 Socket Timers    
+ 208           0         5          0  0.00%  0.00%  0.00%   0 HTTP CORE        
+ 209           0         8          0  0.00%  0.00%  0.00%   0 Cluster L2       
+ 210           0        43          0  0.00%  0.00%  0.00%   0 Cluster RARP     
+ 211           0        56          0  0.00%  0.00%  0.00%   0 Cluster Base     
+ 212           0         1          0  0.00%  0.00%  0.00%   0 RARP Input       
+ 213           0         2          0  0.00%  0.00%  0.00%   0 REP LSL Proc     
+ 214           0         2          0  0.00%  0.00%  0.00%   0 REP BPA/EPA Proc 
+ 215           0         1          0  0.00%  0.00%  0.00%   0 Critical Auth    
+ 216           0         2          0  0.00%  0.00%  0.00%   0 Dot1x Supplicant 
+ 217           0         2          0  0.00%  0.00%  0.00%   0 Dot1x Supplicant 
+ 218           0         2          0  0.00%  0.00%  0.00%   0 Dot1x Supplicant 
+ 219           0         1          0  0.00%  0.00%  0.00%   0 HRPC dhcp snoopi 
+ 220           0         4          0  0.00%  0.00%  0.00%   0 HULC DHCP Snoopi 
+           PID Runtime(ms)   Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 221           9         4       2250  0.00%  0.00%  0.00%   0 IGMPSN L2MCM     
+ 222           0         1          0  0.00%  0.00%  0.00%   0 IGMPSN MRD       
+ 223           0         1          0  0.00%  0.00%  0.00%   0 IGMPSN           
+ 224           0         1          0  0.00%  0.00%  0.00%   0 IGMPQR           
+ 225           0         2          0  0.00%  0.00%  0.00%   0 L2TRACE SERVER   
+ 226           0         4          0  0.00%  0.00%  0.00%   0 MLDSN L2MCM      
+ 227           0         1          0  0.00%  0.00%  0.00%   0 MRD              
+ 228           0         1          0  0.00%  0.00%  0.00%   0 MLD_SNOOP        
+ 229          51       846         60  0.00%  0.00%  0.00%   0 DHCPD Receive    
+ 230           0         1          0  0.00%  0.00%  0.00%   0 HRPC hl2mcm mlds 
+ 231           0         1          0  0.00%  0.00%  0.00%   0 IP RIB Update    
+ 232           0         1          0  0.00%  0.00%  0.00%   0 HRPC x_setup req 
+ 233           0      4268          0  0.00%  0.00%  0.00%   0 MDFS RP process  
+ 234           0         1          0  0.00%  0.00%  0.00%   0 LICENSE AGENT    
+ 235           0         1          0  0.00%  0.00%  0.00%   0 EPM MAIN PROCESS 
+ 236           0         2          0  0.00%  0.00%  0.00%   0 LOCAL AAA        
+ 237           0         2          0  0.00%  0.00%  0.00%   0 ENABLE AAA       
+ 238           0         2          0  0.00%  0.00%  0.00%   0 LINE AAA         
+ 240           0         2          0  0.00%  0.00%  0.00%   0 TPLUS            
+ 241           0         2          0  0.00%  0.00%  0.00%   0 REP Switch Helpe 
+ 242           8        12        666  0.00%  0.00%  0.00%   0 crypto engine pr 
+ 243        1700        14     121428  0.00%  0.00%  0.12%   0 Crypto CA        
+           PID Runtime(ms)   Invoked      uSecs   5Sec   1Min   5Min TTY Process
+ 244           0         1          0  0.00%  0.00%  0.00%   0 Crypto PKI-CRL   
+ 245           0         1          0  0.00%  0.00%  0.00%   0 Crypto SSL       
+ 246           0         1          0  0.00%  0.00%  0.00%   0 encrypt proc     
+ 247           0        10          0  0.00%  0.00%  0.00%   0 VTP Trap Process 
+ 248           0         2          0  0.00%  0.00%  0.00%   0 VTPMIB EDIT BUFF 
+ 249           0         2          0  0.00%  0.00%  0.00%   0 DHCP Security He 
+ 250           0         1          0  0.00%  0.00%  0.00%   0 HCD Process      
+ 251           0         1          0  0.00%  0.00%  0.00%   0 HRPC cable diagn 
+ 252           0         2          0  0.00%  0.00%  0.00%   0 DiagCard1/-1     
+ 253           0       540          0  0.00%  0.00%  0.00%   0 PM Callback      
+ 254          16         3       5333  0.00%  0.00%  0.00%   0 VLAN Manager     
+ 256           0        36          0  0.00%  0.00%  0.00%   0 dhcp snooping sw 
+ 257           0         1          0  0.00%  0.00%  0.00%   0 Licensing MIB pr 
+ 259           0         2          0  0.00%  0.00%  0.00%   0 AAA SEND STOP EV 
+ 260           0         1          0  0.00%  0.00%  0.00%   0 Syslog Traps     
+ 261           9         6       1500  0.00%  0.00%  0.00%   0 Syslog           
+ 263           0         2          0  0.00%  0.00%  0.00%   0 STP FAST TRANSIT 
+ 264           9         2       4500  0.00%  0.00%  0.00%   0 CSRT RAPID TRANS 
+ 266       10757       607      17721  0.00%  0.01%  0.85%   0 crypto sw pk pro 
+ 267           8       433         18  0.00%  0.00%  0.00%   0 NTP              
+ 268           0         1          0  0.00%  0.00%  0.00%   0 hulc cfg mgr mas 
+ 269           0         1          0  0.00%  0.00%  0.00%   0 hulc running con
+VoIP_POE_switch3#
+----- show env all -----
+show env all
+FAN is OK
+TEMPERATURE is OK
+SW  PID                 Serial#     Status           Sys Pwr  PoE Pwr  Watts
+--  ------------------  ----------  ---------------  -------  -------  -----
+ 1  Built-in                                         Good
+
+SW  Status          RPS Name          RPS Serial#  RPS Port#
+--  -------------   ----------------  -----------  ---------
+1   Not Present     <>
+
+VoIP_POE_switch3#
+----- show power inline -----
+show power inline
+
+Module   Available     Used     Remaining
+          (Watts)     (Watts)    (Watts) 
+------   ---------   --------   ---------
+1             n/a        n/a         n/a
+Interface Admin  Oper       Power   Device              Class Max
+                            (Watts)                            
+--------- ------ ---------- ------- ------------------- ----- ----
+Fa1/0/1   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/2   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/3   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/4   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/5   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/6   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/7   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/8   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/9   auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/10  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/11  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/12  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/13  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/14  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/15  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/16  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/17  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/18  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/19  auto   off        0.0     n/a                 n/a   15.4 
+          Interface Admin  Oper       Power   Device              Class Max
+                            (Watts)                            
+--------- ------ ---------- ------- ------------------- ----- ----
+Fa1/0/20  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/21  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/22  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/23  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/24  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/25  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/26  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/27  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/28  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/29  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/30  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/31  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/32  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/33  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/34  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/35  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/36  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/37  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/38  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/39  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/40  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/41  auto   off        0.0     n/a                 n/a   15.4 
+          Interface Admin  Oper       Power   Device              Class Max
+                            (Watts)                            
+--------- ------ ---------- ------- ------------------- ----- ----
+Fa1/0/42  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/43  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/44  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/45  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/46  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/47  auto   off        0.0     n/a                 n/a   15.4 
+Fa1/0/48  auto   off        0.0     n/a                 n/a   15.4 
+VoIP_POE_switch3#
+----- show power inline Fa1/0/1 -----
+show power inline Fa1/0/1
+Interface Admin  Oper       Power   Device              Class Max
+                            (Watts)                            
+--------- ------ ---------- ------- ------------------- ----- ----
+Fa1/0/1   auto   off        0.0     n/a                 n/a   15.4 
+
+Interface  AdminPowerMax   AdminConsumption    
+             (Watts)           (Watts)           
+---------- --------------- --------------------  
+
+Fa1/0/1               15.4                 15.4
+VoIP_POE_switch3#
+----- show post -----
+show post
+Stored system POST messages:
+
+Switch 1
+---------
+
+POST: CPU MIC register Tests : Begin
+POST: CPU MIC register Tests : End, Status Passed
+
+POST: PortASIC Memory Tests : Begin
+POST: PortASIC Memory Tests : End, Status Passed
+
+POST: CPU MIC interface Loopback Tests : Begin
+POST: CPU MIC interface Loopback Tests : End, Status Passed
+
+POST: PortASIC RingLoopback Tests : Begin
+POST: PortASIC RingLoopback Tests : End, Status Passed
+
+POST: Inline Power Controller Tests : Begin
+POST: Found inline power controller write failure, inst 6
+POST: Inline Power Controller Tests : End, Status Failed
+
+POST: Inline Power feature is disabled on this switch
+
+          POST: PortASIC CAM Subsystem Tests : Begin
+POST: PortASIC CAM Subsystem Tests : End, Status Passed
+
+POST: PortASIC Stack Port Loopback Tests : Begin
+POST: PortASIC Stack Port Loopback Tests : End, Status Passed
+
+POST: PortASIC Port Loopback Tests : Begin
+POST: PortASIC Port Loopback Tests : End, Status Passed
+
+VoIP_POE_switch3#
+----- configure terminal -----
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+VoIP_POE_switch3(config)#
+----- interface Fa1/0/1 -----
+interface Fa1/0/1
+VoIP_POE_switch3(config-if)#
+----- power inline auto -----
+power inline auto
+VoIP_POE_switch3(config-if)#
+----- end -----
+end
+VoIP_POE_switch3#
+*Mar  1 00:09:13: %SYS-5-CONFIG_I: Configured from console by console
+----- show power inline Fa1/0/1 -----
+show power inline Fa1/0/1
+Interface Admin  Oper       Power   Device              Class Max
+                            (Watts)                            
+--------- ------ ---------- ------- ------------------- ----- ----
+Fa1/0/1   auto   off        0.0     n/a                 n/a   15.4 
+
+Interface  AdminPowerMax   AdminConsumption    
+             (Watts)           (Watts)           
+---------- --------------- --------------------  
+
+Fa1/0/1               15.4                 15.4
+VoIP_POE_switch3#
+----- write erase -----
+write erase
+Erasing the nvram filesystem will remove all configuration files! Continue? [confirm]
+----- delete flash:config.text -----
+d
+VoIP_POE_switch3#elete flash:config.text
+                  ^
+% Invalid input detected at '^' marker.
+
+VoIP_POE_switch3#
+----- delete flash:config.text.renamed -----
+delete flash:config.text.renamed
+Delete filename [config.text.renamed]? 
+----- delete flash:vlan.dat -----
+delete flash:vlan.dat
+Delete flash:delete? [confirm]
+----- delete flash:vlan.dat.renamed -----
+d
+Delete of flash:delete aborted!
+VoIP_POE_switch3#elete flash:vlan.dat.renamed
+                  ^
+% Invalid input detected at '^' marker.
+
+VoIP_POE_switch3#
+----- delete flash:private-config.text -----
+delete flash:private-config.text
+Delete filename [private-config.text]? 
+----- delete flash:private-config.text.renamed -----
+delete flash:private-config.text.renamed
+Delete flash:delete? [confirm]
+----- dir flash: -----
+d
+Delete of flash:delete aborted!
+VoIP_POE_switch3#ir flash:
+                  ^
+% Invalid input detected at '^' marker.
+
+VoIP_POE_switch3#
+----- <ENTER> -----
+
+VoIP_POE_switch3#
+----- <ENTER> -----
+
+VoIP_POE_switch3#
+----- dir flash: -----
+dir flash:
+Directory of flash:/
+
+    2  -rwx    10294949   Mar 1 1993 00:11:42 +00:00  c3750-ipbasek9-mz.122-50.SE3.bin
+    3  -rwx        5405   Mar 1 1993 00:00:54 +00:00  config.text.renamed
+    4  -rwx        1934   Mar 1 1993 00:00:54 +00:00  private-config.text.renamed
+    5  -rwx         676   Mar 1 1993 00:07:02 +00:00  vlan.dat
+    6  -rwx         616   Mar 1 1993 00:01:53 +00:00  vlan.dat.renamed
+    7  -rwx        1934   Mar 1 1993 00:01:05 +00:00  private-config.text
+    8  -rwx        2072   Mar 1 1993 00:01:05 +00:00  multiple-fs
+    9  -rwx        6581   Mar 1 1993 00:01:05 +00:00  config.text
+
+15998976 bytes total (5681152 bytes free)
+VoIP_POE_switch3#
+----- write erase -----
+write erase
+Erasing the nvram filesystem will remove all configuration files! Continue? [confirm]
+----- <ENTER> -----
+
+[OK]
+Erase of nvram: complete
+VoIP_POE_switch3#
+*Mar  1 00:12:00: %SYS-7-NV_BLOCK_INIT: Initialized the geometry of nvram
+----- dir flash: -----
+dir flash:
+Directory of flash:/
+
+    2  -rwx    10294949   Mar 1 1993 00:11:42 +00:00  c3750-ipbasek9-mz.122-50.SE3.bin
+    3  -rwx        5405   Mar 1 1993 00:00:54 +00:00  config.text.renamed
+    4  -rwx        1934   Mar 1 1993 00:00:54 +00:00  private-config.text.renamed
+    5  -rwx         676   Mar 1 1993 00:07:02 +00:00  vlan.dat
+    6  -rwx         616   Mar 1 1993 00:01:53 +00:00  vlan.dat.renamed
+    7  -rwx        2072   Mar 1 1993 00:12:00 +00:00  multiple-fs
+
+15998976 bytes total (5690368 bytes free)
+VoIP_POE_switch3#
+----- delete flash:config.text.renamed -----
+delete flash:config.text.renamed
+Delete filename [config.text.renamed]? 
+----- <ENTER> -----
+
+Delete flash:config.text.renamed? [confirm]
+----- <ENTER> -----
+
+VoIP_POE_switch3#
+----- delete flash:private-config.text.renamed -----
+delete flash:private-config.text.renamed
+Delete filename [private-config.text.renamed]? 
+----- <ENTER> -----
+
+Delete flash:private-config.text.renamed? [confirm]
+----- <ENTER> -----
+
+VoIP_POE_switch3#
+----- delete flash:vlan.dat -----
+delete flash:vlan.dat
+Delete filename [vlan.dat]? 
+----- <ENTER> -----
+
+Delete flash:vlan.dat? [confirm]
+----- <ENTER> -----
+
+VoIP_POE_switch3#
+----- delete flash:vlan.dat.renamed -----
+delete flash:vlan.dat.renamed
+Delete filename [vlan.dat.renamed]? 
+----- <ENTER> -----
+
+Delete flash:vlan.dat.renamed? [confirm]
+----- <ENTER> -----
+
+VoIP_POE_switch3#
+----- dir flash: -----
+dir flash:
+Directory of flash:/
+
+    2  -rwx    10294949   Mar 1 1993 00:11:42 +00:00  c3750-ipbasek9-mz.122-50.SE3.bin
+    7  -rwx        2072   Mar 1 1993 00:12:00 +00:00  multiple-fs
+
+15998976 bytes total (5700096 bytes free)
+VoIP_POE_switch3#
+----- reload -----
+reload
+
+System configuration has been modified. Save? [yes/no]: 
+----- <ENTER> -----
+
+% Please answer 'yes' or 'no'.
+
+System configuration has been modified. Save? [yes/no]: 
+----- no -----
+no
+Proceed with reload? [confirm]
+----- <ENTER> -----
+
+
+*Mar  1 00:16:19: %SYS-5-RELOAD: Reload requested by console. Reload reason: Reload command
+----- pending -----
+Loading "flash:/c3750-ipbasek9-mz.122-50.SE3.bin"...@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+----- wait WAIT:60 -----
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+File "flash:/c3750-ipbasek9-mz.122-50.SE3.bin" uncompressed and installed, entry point: 0x1000000
+executing...
+
+              Restricted Rights Legend
+
+Use, duplication, or disclosure by the Government is
+subject to restrictions as set forth in subparagraph
+(c) of the Commercial Computer Software - Restricted
+Rights clause at FAR sec. 52.227-19 and subparagraph
+(c) (1) (ii) of the Rights in Technical Data and Computer
+Software clause at DFARS sec. 252.227-7013.
+
+           cisco Systems, Inc.
+           170 West Tasman Drive
+           San Jose, California 95134-1706
+
+
+
+Cisco IOS Software, C3750 Software (C3750-IPBASEK9-M), Version 12.2(50)SE3, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2009 by Cisco Systems, Inc.
+Compiled Wed 22-Jul-09 06:19 by prod_rel_team
+Image text-base: 0x01000000, data-base: 0x02900000
+
+Initializing flashfs...
+
+flashfs[1]: 2 files, 1 directories
+flashfs[1]: 0 orphaned files, 0 orphaned directories
+flashfs[1]: Total bytes: 15998976
+flashfs[1]: Bytes used: 10298880
+flashfs[1]: Bytes available: 5700096
+flashfs[1]: flashfs fsck took 1 seconds.
+flashfs[1]: Initialization complete....done Initializing flashfs.
+Checking for Bootloader upgrade.. not needed
+
+POST: CPU MIC register Tests : Begin
+POST: CPU MIC register Tests : End, Status Passed
+
+POST: PortASIC Memory Tests : Begin
+POST: PortASIC Memory Tests : End, Status Passed
+
+POST: CPU MIC interface Loopback Tests : Begin
+POST: CPU MIC interface Loopback Tests : End, Status Passed
+
+POST: PortASIC RingLoopback Tests : Begin
+POST: PortASIC RingLoopback Tests : End, Status Passed
+
+Waiting for Stack Master Election...
+POST: Inline Power Controller Tests : Begin
+POST: Found inline power controller write failure, inst 6
+POST: Inline Power Controller Tests : End, Status Failed
+
+POST: Inline Power feature is disabled on this switch
+
+POST: PortASIC CAM Subsystem Tests : Begin
+----- <ENTER> -----
+
+POST: PortASIC CAM Subsystem Tests : End, Status Passed
+
+----- wait WAIT:5 -----
+
+POST: No Cable found on stack port 1
+POST: No Cable found on stack port 2
+
+POST: PortASIC Stack Port Loopback Tests : Begin
+POST: PortASIC Stack Port Loopback Tests : End, Status Passed
+
+POST: PortASIC Port Loopback Tests : Begin
+----- no -----
+
+POST: PortASIC Port Loopback Tests : End, Status Passed
+
+Election Complete
+Switch 1 booting as Master
+Waiting for Port download...Complete
+
+
+----- <ENTER> -----
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+cisco WS-C3750-48P (PowerPC405) processor (revision L0) with 131072K bytes of memory.
+Processor board ID FDO1216Y3G0
+Last reset from power-on
+1 Virtual Ethernet interface
+48 FastEthernet interfaces
+4 Gigabit Ethernet interfaces
+The password-recovery mechanism is enabled.
+
+512K bytes of flash-simulated non-volatile configuration memory.
+Base ethernet MAC Address       : 00:21:55:D0:48:80
+Motherboard assembly number     : 73-9675-12
+Power supply part number        : 341-0029-05
+Motherboard serial number       : FDO12160JZQ
+Power supply serial number      : LIT121305V3
+Model revision number           : L0
+Motherboard revision number     : A0
+Model number                    : WS-C3750-48PS-S
+System serial number            : FDO1216Y3G0
+SFP Module assembly part number : 73-7757-03
+SFP Module revision Number      : A0
+SFP Module serial number        : FDO12150VFJ
+Top Assembly Part Number        : 800-25858-04
+Top Assembly Revision Number    : A0
+Version ID                      : V06
+CLEI Code Number                : COMUX10ARA
+Hardware Board Revision Number  : 0x01
+
+
+Switch Ports Model              SW Version            SW Image                 
+------ ----- -----              ----------            ----------               
+*    1 52    WS-C3750-48P       12.2(50)SE3           C3750-IPBASEK9-M         
+
+
+----- <ENTER> -----
+
+
+
+Press RETURN to get started!
+
+
+----- wait WAIT:4 -----
+
+*Mar  1 00:00:29.855: %STACKMGR-4-SWITCH_ADDED: Switch 1 has been ADDED to the stack
+*Mar  1 00:00:29.930: %ILPOWER-3-CONTROLLER_POST_ERR: Inline Power Feature is disabled on this switch because
+     Power On Self Test (POST) failed on this switch.
+     Please consult TECH support for further assistance
+*Mar  1 00:00:31.474: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+*Mar  1 00:00:32.799: %SPANTREE-5-EXTENDED_SYSID: Extended SysId enabled for type vlan
+*Mar  1 00:0
+
+
+         --- System Configuration Dialog ---
+
+Enable secret warning
+----------------------------------
+In order to access the device manager, an enable secret is required
+If you enter the initial configuration dialog, you will be prompted for the enable secret
+If you choose not to enter the intial configuration dialog, or if you exit setup without setting the enable secret,
+please set an enable secret using the following CLI in configuration mode-
+enable secret 0 <cleartext password>
+----------0:53.838: %STACKMGR-5-SWITCH_READY: Switch 1 is READY
+*Mar  1 00:00:53.838: %STACKMGR-4-STACK_LINK_CHANGE: Stack Port 1 Switch 1 has changed to state DOWN
+*Mar  1 00:00:53.838: %STACKMGR-4-STACK_LINK_CHANGE: Stack Port 2 Switch 1 has changed to state DOWN
+*Mar  1 00:00:54.609: %STACKMGR-5-MASTER_READY: Master Switch 1 is READY
+*Mar  1 00:00:54.727: %SYS-5-RE------------------------
+Would you like to enter the initial configuration dialog? [yes/no]: no
+Switch>
+Switch>
+Switch>
+Switch>START: System restarted --
+Cisco IOS Software, C3750 Software (C3750-IPBASEK9-M), Version 12.2(50)SE3, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2009 by Cisco Systems, Inc.
+Compiled Wed 22-Jul-09 06:19 by prod_rel_team
+----- no -----
+no
+        ^
+% Invalid input detected at '^' marker.
+
+Switch>
+*Mar  1 00:01:03.359: %LINK-5-CHANGED: Interface Vlan1, changed state to administratively down
+----- <ENTER> -----
+
+Switch>
+----- <ENTER> -----
+
+Switch>
+----- enable -----
+enable
+Switch#
+----- configure terminal -----
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#
+----- hostname SW2 -----
+hostname SW2
+SW2(config)#
+----- ip domain-name sw2.local -----
+ip domain-name sw2.local
+SW2(config)#
+----- crypto key generate rsa general-keys modulus 1024 -----
+crypto key generate rsa general-keys modulus 1024
+The name for the keys will be: SW2.sw2.local
+
+% The key modulus size is 1024 bits
+% Generating 1024 bit RSA keys, keys will be non-exportable...
+----- ip ssh version 2 -----
+[OK]
+
+*Mar  1 00:01:52.910: %SSH-5-ENABLED: SSH 1.99 has been enabled
+SW2(config)#ip ssh version 2
+SW2(config)#
+----- ip ssh time-out 60 -----
+ip ssh time-out 60
+SW2(config)#
+----- ip ssh authentication-retries 3 -----
+ip ssh authentication-retries 3
+SW2(config)#
+----- no ip http server -----
+no ip http server
+SW2(config)#
+----- no ip http secure-server -----
+no ip http secure-server
+SW2(config)#
+----- username admin secret award -----
+username admin secret award
+SW2(config)#
+----- vlan 99 -----
+vlan 99
+SW2(config-vlan)#
+----- name MGMT -----
+name MGMT
+SW2(config-vlan)#
+----- exit -----
+exit
+SW2(config)#
+----- interface vlan 99 -----
+interface vlan 99
+SW2(config-if)#
+*Mar  1 00:02:21.004: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan99, changed state to down
+----- ip address 172.16.1.21 255.255.255.0 -----
+ip address 172.16.1.21 255.255.255.0
+SW2(config-if)#
+----- no shutdown -----
+no shutdown
+SW2(config-if)#
+----- exit -----
+exit
+SW2(config)#
+----- interface range Fa1/0/47 - 48 -----
+interface range Fa1/0/47 - 48
+SW2(config-if-range)#
+----- switchport mode access -----
+switchport mode access
+SW2(config-if-range)#
+----- switchport access vlan 99 -----
+switchport access vlan 99
+SW2(config-if-range)#
+----- exit -----
+exit
+SW2(config)#
+----- line con 0 -----
+line con 0
+SW2(config-line)#
+----- login local -----
+login local
+SW2(config-line)#
+----- exit -----
+exit
+SW2(config)#
+----- line vty 0 15 -----
+line vty 0 15
+SW2(config-line)#
+----- transport input ssh -----
+transport input ssh
+SW2(config-line)#
+----- login local -----
+login local
+SW2(config-line)#
+----- exit -----
+exit
+SW2(config)#
+----- end -----
+end
+SW2#
+*Mar  1 00:03:07.879: %SYS-5-CONFIG_I: Configured from console by console
+----- write memory -----
+write memory
+Building configuration...
+[OK]
+SW2#
+----- show ip ssh -----
+show ip ssh
+SSH Enabled - version 2.0
+Authentication timeout: 60 secs; Authentication retries: 3
+SW2#
+----- show vlan -----
+show vlan
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa1/0/1, Fa1/0/2, Fa1/0/3
+                                                Fa1/0/4, Fa1/0/5, Fa1/0/6
+                                                Fa1/0/7, Fa1/0/8, Fa1/0/9
+                                                Fa1/0/10, Fa1/0/11, Fa1/0/12
+                                                Fa1/0/13, Fa1/0/14, Fa1/0/15
+                                                Fa1/0/16, Fa1/0/17, Fa1/0/18
+                                                Fa1/0/19, Fa1/0/20, Fa1/0/21
+                                                Fa1/0/22, Fa1/0/23, Fa1/0/24
+                                                Fa1/0/25, Fa1/0/26, Fa1/0/27
+                                                Fa1/0/28, Fa1/0/29, Fa1/0/30
+                                                Fa1/0/31, Fa1/0/32, Fa1/0/33
+                                                Fa1/0/34, Fa1/0/35, Fa1/0/36
+                                                Fa1/0/37, Fa1/0/38, Fa1/0/39
+                                                Fa1/0/40, Fa1/0/41, Fa1/0/42
+                                                Fa1/0/43, Fa1/0/44, Fa1/0/45
+                                                Fa1/0/46, Gi1/0/1, Gi1/0/2
+                                                Gi1/0/3, Gi1/0/4
+99   MGMT                             active    Fa1/0/47, Fa1/0/48
+1002 fddi-default                     act/unsup 
+1003 token-ring-default               act/unsup 
+          
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup 
+
+VLAN Type  SAID       MTU   Parent RingNo BridgeNo Stp  BrdgMode Trans1 Trans2
+---- ----- ---------- ----- ------ ------ -------- ---- -------- ------ ------
+1    enet  100001     1500  -      -      -        -    -        0      0   
+99   enet  100099     1500  -      -      -        -    -        0      0   
+1002 fddi  101002     1500  -      -      -        -    -        0      0   
+1003 tr    101003     1500  -      -      -        -    -        0      0   
+1004 fdnet 101004     1500  -      -      -        ieee -        0      0   
+1005 trnet 101005     1500  -      -      -        ibm  -        0      0   
+
+Remote SPAN VLANs
+------------------------------------------------------------------------------
+
+
+Primary Secondary Type              Ports
+------- --------- ----------------- ------------------------------------------
+
+SW2#
+----- show ip interface brief -----
+show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+Vlan1                  unassigned      YES unset  administratively down down    
+Vlan99                 172.16.1.21     YES manual up                    down    
+FastEthernet1/0/1      unassigned      YES unset  down                  down    
+FastEthernet1/0/2      unassigned      YES unset  down                  down    
+FastEthernet1/0/3      unassigned      YES unset  down                  down    
+FastEthernet1/0/4      unassigned      YES unset  down                  down    
+FastEthernet1/0/5      unassigned      YES unset  down                  down    
+FastEthernet1/0/6      unassigned      YES unset  down                  down    
+FastEthernet1/0/7      unassigned      YES unset  down                  down    
+FastEthernet1/0/8      unassigned      YES unset  down                  down    
+FastEthernet1/0/9      unassigned      YES unset  down                  down    
+FastEthernet1/0/10     unassigned      YES unset  down                  down    
+FastEthernet1/0/11     unassigned      YES unset  down                  down    
+FastEthernet1/0/12     unassigned      YES unset  down                  down    
+FastEthernet1/0/13     unassigned      YES unset  down                  down    
+FastEthernet1/0/14     unassigned      YES unset  down                  down    
+FastEthernet1/0/15     unassigned      YES unset  down                  down    
+FastEthernet1/0/16     unassigned      YES unset  down                  down    
+FastEthernet1/0/17     unassigned      YES unset  down                  down    
+FastEthernet1/0/18     unassigned      YES unset  down                  down    
+FastEthernet1/0/19     unassigned      YES unset  down                  down    
+FastEthernet1/0/20     unassigned      YES unset  down                  down    
+          FastEthernet1/0/21     unassigned      YES unset  down                  down    
+FastEthernet1/0/22     unassigned      YES unset  down                  down    
+FastEthernet1/0/23     unassigned      YES unset  down                  down    
+FastEthernet1/0/24     unassigned      YES unset  down                  down    
+FastEthernet1/0/25     unassigned      YES unset  down                  down    
+FastEthernet1/0/26     unassigned      YES unset  down                  down    
+FastEthernet1/0/27     unassigned      YES unset  down                  down    
+FastEthernet1/0/28     unassigned      YES unset  down                  down    
+FastEthernet1/0/29     unassigned      YES unset  down                  down    
+FastEthernet1/0/30     unassigned      YES unset  down                  down    
+FastEthernet1/0/31     unassigned      YES unset  down                  down    
+FastEthernet1/0/32     unassigned      YES unset  down                  down    
+FastEthernet1/0/33     unassigned      YES unset  down                  down    
+FastEthernet1/0/34     unassigned      YES unset  down                  down    
+FastEthernet1/0/35     unassigned      YES unset  down                  down    
+FastEthernet1/0/36     unassigned      YES unset  down                  down    
+FastEthernet1/0/37     unassigned      YES unset  down                  down    
+FastEthernet1/0/38     unassigned      YES unset  down                  down    
+FastEthernet1/0/39     unassigned      YES unset  down                  down    
+FastEthernet1/0/40     unassigned      YES unset  down                  down    
+FastEthernet1/0/41     unassigned      YES unset  down                  down    
+FastEthernet1/0/42     unassigned      YES unset  down                  down    
+FastEthernet1/0/43     unassigned      YES unset  down                  down    
+          FastEthernet1/0/44     unassigned      YES unset  down                  down    
+FastEthernet1/0/45     unassigned      YES unset  down                  down    
+FastEthernet1/0/46     unassigned      YES unset  down                  down    
+FastEthernet1/0/47     unassigned      YES unset  down                  down    
+FastEthernet1/0/48     unassigned      YES unset  down                  down    
+GigabitEthernet1/0/1   unassigned      YES unset  down                  down    
+GigabitEthernet1/0/2   unassigned      YES unset  down                  down    
+GigabitEthernet1/0/3   unassigned      YES unset  down                  down    
+GigabitEthernet1/0/4   unassigned      YES unset  down                  down    
+SW2#
+----- show run -----
+show run
+Building configuration...
+
+Current configuration : 2581 bytes
+!
+version 12.2
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname SW2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+username admin secret 5 $1$UTdl$6tk6H2319IAIKLb9rumAC0
+no aaa new-model
+switch 1 provision ws-c3750-48p
+system mtu routing 1500
+ip subnet-zero
+ip domain-name sw2.local
+!
+!
+          !
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree etherchannel guard misconfig
+spanning-tree extend system-id
+!
+vlan internal allocation policy ascending
+!
+ip ssh time-out 60
+ip ssh version 2
+!
+!
+interface FastEthernet1/0/1
+!
+interface FastEthernet1/0/2
+!
+interface FastEthernet1/0/3
+          !
+interface FastEthernet1/0/4
+!
+interface FastEthernet1/0/5
+!
+interface FastEthernet1/0/6
+!
+interface FastEthernet1/0/7
+!
+interface FastEthernet1/0/8
+!
+interface FastEthernet1/0/9
+!
+interface FastEthernet1/0/10
+!
+interface FastEthernet1/0/11
+!
+interface FastEthernet1/0/12
+!
+interface FastEthernet1/0/13
+!
+interface FastEthernet1/0/14
+!
+          interface FastEthernet1/0/15
+!
+interface FastEthernet1/0/16
+!
+interface FastEthernet1/0/17
+!
+interface FastEthernet1/0/18
+!
+interface FastEthernet1/0/19
+!
+interface FastEthernet1/0/20
+!
+interface FastEthernet1/0/21
+!
+interface FastEthernet1/0/22
+!
+interface FastEthernet1/0/23
+!
+interface FastEthernet1/0/24
+!
+interface FastEthernet1/0/25
+!
+interface FastEthernet1/0/26
+          !
+interface FastEthernet1/0/27
+!
+interface FastEthernet1/0/28
+!
+interface FastEthernet1/0/29
+!
+interface FastEthernet1/0/30
+!
+interface FastEthernet1/0/31
+!
+interface FastEthernet1/0/32
+!
+interface FastEthernet1/0/33
+!
+interface FastEthernet1/0/34
+!
+interface FastEthernet1/0/35
+!
+interface FastEthernet1/0/36
+!
+interface FastEthernet1/0/37
+!
+          interface FastEthernet1/0/38
+!
+interface FastEthernet1/0/39
+!
+interface FastEthernet1/0/40
+!
+interface FastEthernet1/0/41
+!
+interface FastEthernet1/0/42
+!
+interface FastEthernet1/0/43
+!
+interface FastEthernet1/0/44
+!
+interface FastEthernet1/0/45
+!
+interface FastEthernet1/0/46
+!
+interface FastEthernet1/0/47
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet1/0/48
+           switchport access vlan 99
+ switchport mode access
+!
+interface GigabitEthernet1/0/1
+!
+interface GigabitEthernet1/0/2
+!
+interface GigabitEthernet1/0/3
+!
+interface GigabitEthernet1/0/4
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ ip address 172.16.1.21 255.255.255.0
+!
+ip classless
+no ip http server
+no ip http secure-server
+!
+!
+          control-plane
+!
+!
+line con 0
+ login local
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 15
+ login local
+ transport input ssh
+!
+end
+
+SW2#
+----- show clock -----
+show clock
+*00:03:51.886 UTC Mon Mar 1 1993
+SW2#
+----- exit -----
+exit
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SW2 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+
+
+
+
+
+
+
+

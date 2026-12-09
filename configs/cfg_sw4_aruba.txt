@@ -1,0 +1,40 @@
+================================================================================
+cfg_sw4_aruba.txt -- Aruba 2530-24G "SW4" (офіс 4), ArubaOS-Switch (ProVision)
+Mgmt: 172.16.4.11/28 (SVI vlan99), шлюз 172.16.4.10 (core4)
+Накладання: copy-paste у консоль, потім write memory.
+Примітка: синтаксис ArubaOS-Switch; якщо команда не розпізнається --
+перевірити у документації версії ПЗ (show run / show version).
+================================================================================
+hostname "SW4"
+vlan 1
+   name "default"
+   untagged 24
+   exit
+vlan 3
+   name "Data"
+   untagged 1-2
+   tagged 24
+   exit
+vlan 4
+   name "Voice"
+   untagged 3-4
+   tagged 24
+   exit
+vlan 5
+   name "ASU"
+   untagged 5-6
+   tagged 24
+   exit
+vlan 99
+   name "MGMT"
+   untagged 23
+   tagged 24
+   ip address 172.16.4.11/28
+   exit
+ip default-gateway 172.16.4.10
+ip ssh
+no ip telnet server
+username admin password award privilege 15
+ntp server 172.16.4.10
+exit
+write memory

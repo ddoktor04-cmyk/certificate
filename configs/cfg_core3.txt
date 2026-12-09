@@ -1,0 +1,175 @@
+================================================================================
+cfg_core3.txt -- Cisco 2921 "core3" (офіс 3), ABR area 0 + area 3
+Mgmt: 172.16.3.10/28 (subif GE0/2.99), DHCP/DNS/NTP/OSPF на пристрої.
+ПЛЕЙСХОЛДЕРИ (замінити перед накладанням):
+  192.0.2.9/30      -- WAN-адреса офісу 3 у провайдера (GE0/0)
+  192.0.2.10         -- шлюз провайдера (next-hop)
+  203.0.113.1       -- WAN core5 (основний хаб)
+  198.51.100.1      -- WAN core6 (резервний хаб)
+  DIPLOMA-IPsec-KEY -- спільний PSK GRE+IPsec (усі 11 пристроїв)
+================================================================================
+hostname core3
+!
+ip domain name core3.local
+username admin secret award
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+no ip http server
+no ip http secure-server
+!
+!--- DNS-forwarder для клієнтів (DNS у DHCP = шлюз)
+ip dns server
+ip name-server 8.8.8.8
+!
+!--- Loopback (router-id OSPF)
+interface Loopback0
+ ip address 10.255.3.1 255.255.255.255
+!
+!--- WAN до провайдера (джерело GRE-тунелів)
+interface GigabitEthernet0/0
+ ip address 192.0.2.9 255.255.255.252
+ no shutdown
+!
+!--- Резерв
+interface GigabitEthernet0/1
+ shutdown
+!
+!--- Транк до SW3 (router-on-a-stick)
+interface GigabitEthernet0/2
+ no ip address
+ no shutdown
+!
+interface GigabitEthernet0/2.3
+ description DATA
+ encapsulation dot1Q 3
+ ip address 10.10.31.1 255.255.255.0
+!
+interface GigabitEthernet0/2.4
+ description VOICE
+ encapsulation dot1Q 4
+ ip address 10.10.32.1 255.255.255.0
+!
+interface GigabitEthernet0/2.5
+ description ASU-izolyaciya
+ encapsulation dot1Q 5
+ ip address 10.10.33.1 255.255.255.0
+ ip access-group ASU-IN in
+ ip access-group ASU-OUT out
+!
+interface GigabitEthernet0/2.99
+ description MGMT
+ encapsulation dot1Q 99
+ ip address 172.16.3.10 255.255.255.240
+!
+!--- Статика тільки до WAN хабів (default дає OSPF від хабів!)
+ip route 203.0.113.1 255.255.255.255 192.0.2.10
+ip route 198.51.100.1 255.255.255.255 192.0.2.10
+!
+!--- Ізоляція АСУ: дозволено тільки мережі vlan5 (без інтернету)
+ip access-list extended ASU-IN
+ permit udp any any eq bootps
+ permit udp any any eq domain
+ permit tcp any any eq domain
+ permit ospf any any
+ permit ip any 10.10.13.0 0.0.0.255
+ permit ip any 10.10.23.0 0.0.0.255
+ permit ip any 10.10.33.0 0.0.0.255
+ permit ip any 10.10.43.0 0.0.0.255
+ permit ip any 10.10.53.0 0.0.0.255
+ permit ip any 10.10.63.0 0.0.0.255
+ deny   ip any any
+!
+ip access-list extended ASU-OUT
+ permit ip 10.10.13.0 0.0.0.255 any
+ permit ip 10.10.23.0 0.0.0.255 any
+ permit ip 10.10.33.0 0.0.0.255 any
+ permit ip 10.10.43.0 0.0.0.255 any
+ permit ip 10.10.53.0 0.0.0.255 any
+ permit ip 10.10.63.0 0.0.0.255 any
+ deny   ip any any
+!
+!--- GRE+IPsec до core5 (основний, cost 10)
+interface Tunnel0
+ ip address 172.16.10.6 255.255.255.252
+ ip ospf cost 10
+ tunnel source GigabitEthernet0/0
+ tunnel destination 203.0.113.1
+ tunnel mode gre ip
+ tunnel protection ipsec profile GRE-PROF
+!
+!--- GRE+IPsec до core6 (резерв, cost 100)
+interface Tunnel1
+ ip address 172.16.20.6 255.255.255.252
+ ip ospf cost 100
+ tunnel source GigabitEthernet0/0
+ tunnel destination 198.51.100.1
+ tunnel mode gre ip
+ tunnel protection ipsec profile GRE-PROF
+!
+!--- IPsec (ISAKMP + transport для GRE)
+crypto isakmp policy 10
+ encr aes
+ hash sha256
+ authentication pre-share
+ group 14
+ lifetime 86400
+crypto isakmp key DIPLOMA-IPsec-KEY address 203.0.113.1
+crypto isakmp key DIPLOMA-IPsec-KEY address 198.51.100.1
+crypto ipsec transform-set TS esp-aes esp-sha256-hmac
+ mode transport
+crypto ipsec profile GRE-PROF
+ set transform-set TS
+!
+!--- OSPF: area 0 = тунелі+loopback, area 3 = LAN офісу
+router ospf 1
+ router-id 10.255.3.1
+ auto-cost reference-bandwidth 10000
+ passive-interface default
+ no passive-interface Tunnel0
+ no passive-interface Tunnel1
+ network 10.255.3.1 0.0.0.0 area 0
+ network 172.16.10.6 0.0.0.0 area 0
+ network 172.16.20.6 0.0.0.0 area 0
+ network 10.10.31.0 0.0.0.255 area 3
+ network 10.10.32.0 0.0.0.255 area 3
+ network 10.10.33.0 0.0.0.255 area 3
+ network 172.16.3.0 0.0.0.15 area 3
+!
+!--- DHCP: Data (.100-.200)
+ip dhcp excluded-address 10.10.31.1 10.10.31.99
+ip dhcp excluded-address 10.10.31.201 10.10.31.254
+ip dhcp pool DATA
+ network 10.10.31.0 255.255.255.0
+ default-router 10.10.31.1
+ dns-server 10.10.31.1
+ lease 0 8
+!--- Voice (option 150 -- за потреби, коли з'явиться SIP-сервер)
+ip dhcp excluded-address 10.10.32.1 10.10.32.99
+ip dhcp excluded-address 10.10.32.201 10.10.32.254
+ip dhcp pool VOICE
+ network 10.10.32.0 255.255.255.0
+ default-router 10.10.32.1
+ dns-server 10.10.32.1
+! option 150 ip 10.10.31.10
+ lease 0 8
+!--- АСУ
+ip dhcp excluded-address 10.10.33.1 10.10.33.99
+ip dhcp excluded-address 10.10.33.201 10.10.33.254
+ip dhcp pool ASU
+ network 10.10.33.0 255.255.255.0
+ default-router 10.10.33.1
+ dns-server 10.10.33.1
+ lease 1 0
+!
+ntp server 172.16.5.10 prefer
+ntp server 172.16.6.10
+!
+line con 0
+ login local
+line vty 0 15
+ login local
+ transport input ssh
+!
+end

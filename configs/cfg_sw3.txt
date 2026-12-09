@@ -1,0 +1,75 @@
+================================================================================
+cfg_sw3.txt -- Cisco Catalyst 2960-S 24 (офіс 3)
+Mgmt: 172.16.3.11/28 (SVI Vlan99), шлюз 172.16.3.10 (core3)
+================================================================================
+hostname SW3
+!
+no ip http server
+no ip http secure-server
+username admin secret award
+ip domain name sw3.local
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+!
+vlan 3
+ name Data
+vlan 4
+ name Voice
+vlan 5
+ name ASU
+vlan 99
+ name MGMT
+!
+!--- Робочі ПК
+interface range FastEthernet0/1 - 8
+ switchport mode access
+ switchport access vlan 3
+ spanning-tree portfast
+!
+!--- IP-телефони
+interface range FastEthernet0/9 - 16
+ switchport mode access
+ switchport access vlan 4
+ spanning-tree portfast
+!
+!--- АСУ
+interface range FastEthernet0/17 - 21
+ switchport mode access
+ switchport access vlan 5
+ spanning-tree portfast
+!
+!--- Порт керування
+interface FastEthernet0/22
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+!
+!--- Резерв (невикористовуваний)
+interface FastEthernet0/23
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+!
+!--- Аплинк до core3 (GE0/2), trunk
+interface FastEthernet0/24
+ switchport mode trunk
+ switchport trunk allowed vlan 3,4,5,99
+ switchport trunk native vlan 1
+ no shutdown
+!
+interface Vlan99
+ ip address 172.16.3.11 255.255.255.240
+ no shutdown
+!
+ip default-gateway 172.16.3.10
+ntp server 172.16.3.10
+!
+line con 0
+ login local
+line vty 0 15
+ login local
+ transport input ssh
+!
+end
