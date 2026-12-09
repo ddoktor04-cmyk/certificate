@@ -1,0 +1,212 @@
+================================================================================
+Звіт з діагностики та переналаштування роутера Cisco ISR G2 2921  (core3)
+Файл: core3_log.txt
+Дата виконання: 09.12.2026
+Консоль: кабель COM3 (USB-SERIAL CH340), 9600 8N1
+Повний транскрипт сесії: core3_boot.log
+================================================================================
+
+1. ДІАГНОСТИКА ПРИСТРОЮ (до втручання)
+--------------------------------------------------------------------------------
+Платформа ........... CISCO2921/K9 (ISR G2), ревізія 1.0
+Пам'ять ............. Cisco CISCO2921/K9, 483328K/40960K bytes of memory
+                      (512 MB DRAM, 64 bit; DIMM0 = 0 MB)
+IOS ................. Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M),
+                      Version 15.2(4)M2, RELEASE SOFTWARE (fc2)
+ROM ................. System Bootstrap 15.0(1r)M16, RELEASE SOFTWARE (fc1)
+Образ ............... flash0:c2900-universalk9-mz.SPA.152-4.M2.bin (97 991 400)
+Серійний номер ...... FCZ171160GA
+Інтерфейси .......... 3x GigabitEthernet (Gi0/0, Gi0/1, Gi0/2)
+                      1x PVDM3 (voice-card 0, hw-module pvdm 0/0)
+Конфіг-регистр ...... 0x2102 (штатний)
+Ліцензії до втручання: ipbasek9 (yes), uck9 (yes)
+                      securityk9 -> Enabled: NO  (Enforcement yes, Eval yes,
+                      RightToUse yes -> EULA не прийнято)
+Флеш ................. c2900-universalk9-mz.SPA.152-4.M2.bin, cpconfig-29xx.cfg,
+                      ccpexp/ (Cisco CP Express), home.shtml
+                      256 487 424 Б всього, 156 315 648 Б вільно
+
+2. АПАРАТНА ДІАГНОСТИКА -- УСЕ СПРАВНЕ
+--------------------------------------------------------------------------------
+2.1 Живлення (show environment all):
+      Internal Power Supply Type: AC
+      Internal Power Supply 12V Output Status: Normal
+      External Redundant Power Supply: absent (RPS немає)
+      Motherboard power consumption = 60.3 W / Total = 60.3 W
+      REAL TIME CLOCK BATTERY: Battery OK (checked at power up)
+2.2 Вентилятори: Fan 1..4 OK, Low speed setting  -> УСІ 4 OK
+2.3 Температура (усе Normal):
+      Intake Left 18 C, Intake Right 17 C, Exhaust Left 22 C,
+      Exhaust Right 22 C, CPU 46 C, PSU 35 C
+2.4 Навантаження: процеси 0.00-0.55% (Check heaps, Environmental mon,
+      Licensing Auto Upgrade, SMART, PrstVbl) -> норма
+2.5 Інтерфейси (show interfaces summary): усі черги 0, RXBS/TXBS = 0
+      (кабелів не підключено)
+2.6 show cdp neighbors: порожньо (сусідів немає)
+2.7 Лог: 0 dropped / 0 flushes / 0 overruns, 3 rate-limited.
+      Жодних помилок/аварій. Лише штатні %IOS_LICENSE..., %IFMGR-7-NO_IFINDEX_FILE
+      (після wipe -- норма), %PVDM-6-UNSUPPORTED G.723 (інформ.)
+2.8 Час: *00:57:30 UTC Wed Dec 9 2026 -> RTC справний, час правильний
+2.9 ВИСНОВОК: апаратно пристрій 100% справний, зауважень немає.
+
+3. ДОСТУП І СТАРИЙ КОНФІГ
+--------------------------------------------------------------------------------
+3.1 Пристрій завантажувався зі старим CP-конфігом (hostname yourname,
+    5351 Б), логін -- one-time юзер Cisco CP:
+        Username: cisco / Password: cisco -> yourname#    [OK]
+    (на відміну від core2, тут one-time юзер ще НЕ був вичерпаний --
+    пристрій, ймовірно, не перезавантажувався після останнього використання)
+3.2 Повний старий конфіг знято "show run" у core3_boot.log. Зміст:
+    hostname yourname, ip domain name yourdomain.com
+    ip dhcp pool ccp-pool (10.10.10.0/29, default-router 10.10.10.1)
+    Gi0/0 = 10.10.10.1 255.255.255.248  (description $ETH-LAN$..., ! no shut)
+    Gi0/1, Gi0/2 -- shutdown, без IP
+    ip http server + ip http secure-server, ip http access-class 23,
+    ip http authentication local, access-list 23 permit 10.10.10.0 0.0.0.7
+    banner exec + banner login (текст Cisco CP)
+    line con 0 -> login local
+    line vty 0 4 / 5 15 -> access-class 23 in, privilege level 15,
+                           login local, transport input telnet ssh
+    crypto pki trustpoint TP-self-signed-2829221920 + самопідписаний сертифікат
+    voice-card 0, hw-module pvdm 0/0
+    (username у конфігу НЕ було)
+3.3 СТАРИЙ КОНФІГ НЕ ЗБЕРЕЖЕНО У ФЛЕШІ -- за вимогою завдання старі конфіги
+    стираємо повністю (архів у флеші робився тільки на core1). Повний текст
+    збережено у транскрипті core3_boot.log -> можна відтворити вручну.
+
+4. ЩО ЗРОБЛЕНО (порядок робіт)
+--------------------------------------------------------------------------------
+4.1 show run + show version + show license feature + show environment all
+    + show processes cpu + show interfaces summary + show cdp neighbors
+    + dir flash0: + show logging + show clock   -> усе у core3_boot.log  [OK]
+4.2 write erase -> "Erasing the nvram filesystem ... [OK]"
+                   "Erase of nvram: complete"
+4.3 reload -> "System configuration has been modified. Save? [no]"
+              -> завантаження 208 с, порожній конфіг (промпт "Router>")
+              -> System Configuration Dialog -> no
+4.4 АКТИВАЦІЯ ЛІЦЕНЗІЇ securityk9 (до накладання конфігу!):
+      configure terminal
+      license accept end user agreement
+          -> ACCEPT? [yes/no]: yes
+          -> %LICENSE-6-EULA_ACCEPT_ALL: The Right to Use End User
+             License Agreement is accepted
+      license boot module c2900 technology-package securityk9
+          -> % use 'write' command to make license boot config take effect
+          -> %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL:
+             Next reboot level = securityk9 and License = securityk9
+          -> %LICENSE-6-EULA_ACCEPTED: EULA for feature securityk9 1.0
+             UDI=CISCO2921/K9:FCZ171160GA
+      write memory -> [OK]
+      reload -> завантаження 128 с
+          -> "1 Virtual Private Network (VPN) Module" у show version
+          -> %VPN_HW-6-INFO_LOC: Crypto engine: onboard 0
+             State changed to: Initialized -> Enabled
+          -> show license feature: securityk9  yes/yes/no/yes/yes   [OK]
+4.5 Накладення робочого конфігу cfg_core3.txt -- ОДИН ПРОХІД:
+      131 з 131 командного рядка, ПОМИЛОК 0
+      (на відміну від core2, де 14 рядків IPsec-блоку впали: тут ліцензія
+       була активована ЗАВЧАСНО, а блок IPsec уже стояв ПЕРЕД GRE-тунелями)
+      Застосовано:
+        hostname core3, ip domain name core3.local
+        username admin secret award
+        license accept end user agreement / license boot module securityk9
+        crypto key generate rsa general-keys modulus 1024 -> [OK], core3.core3.local
+        ip ssh version 2 / time-out 60 / authentication-retries 3
+        no ip http server / no ip http secure-server
+        ip dns server + ip name-server 8.8.8.8 (DNS-forwarder для клієнтів)
+        Loopback0 = 10.255.3.1/32 (router-id OSPF)
+        Gi0/0 = 192.0.2.9/30 (WAN, джерело GRE) + no shutdown
+        Gi0/1 shutdown; Gi0/2 no ip + no shutdown (trunk до SW3)
+        Gi0/2.3  10.10.31.1/24  DATA
+        Gi0/2.4  10.10.32.1/24  VOICE
+        Gi0/2.5  10.10.33.1/24  ASU (+ ACL ASU-IN/ASU-OUT -- ізоляція АСУ)
+        Gi0/2.99 172.16.3.10/28 MGMT
+        статики: 203.0.113.1/32 і 198.51.100.1/32 via 192.0.2.10 (gw офісу)
+        ACL ASU-IN / ASU-OUT (6 дозволів + deny any any в обидва боки)
+        IPsec: crypto isakmp policy 10 (aes / sha256 / pre-share / group 14 /
+               lifetime 86400), crypto isakmp key DIPLOMA-IPsec-KEY
+               до 203.0.113.1 і 198.51.100.1,
+               transform-set TS = esp-aes esp-sha256-hmac, mode transport,
+               crypto ipsec profile GRE-PROF -> set transform-set TS
+        Tunnel0 172.16.10.6/30 -> 203.0.113.1 (core5, cost 10),
+               tunnel protection ipsec profile GRE-PROF
+        Tunnel1 172.16.20.6/30 -> 198.51.100.1 (core6, cost 100),
+               tunnel protection ipsec profile GRE-PROF
+        router ospf 1, router-id 10.255.3.1,
+               auto-cost reference-bandwidth 10000,
+               area 0 = Tu0/Tu1/Lo0, area 3 = LAN офісу,
+               passive-interface default + no passive-interface Tu0/Tu1
+        DHCP: пули DATA (.100-.200), VOICE, ASU (lease 1 0),
+               excluded .1-.99 і .201-.254, DNS = шлюз
+        ntp server 172.16.5.10 prefer / 172.16.6.10
+        line con 0 -> login local; line vty 0-15 -> login local,
+               transport input ssh   (telnet/HTTP ВИМКНЕНО)
+      %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is ON  (під час tunnel protection)
+4.6 write memory -> [OK]  (фінальна верифікація -- розділ 5).
+
+5. ФІНАЛЬНА ВЕРИФІКАЦІЯ
+--------------------------------------------------------------------------------
+show license feature:  securityk9 -> yes  yes  no  yes  yes
+show crypto isakmp policy:
+    Protection suite of priority 10
+      encryption: AES-128, hash: SHA-256, auth: Pre-Shared Key,
+      DH group #14 (2048 bit), lifetime 86400 s
+show ip interface brief:
+    Gi0/0     192.0.2.9       down/down      (WAN, кабелю немає)
+    Gi0/1     unassigned      administratively down/down
+    Gi0/2     unassigned      down/down      (trunk до SW3)
+    Gi0/2.3   10.10.31.1      down/down      DATA
+    Gi0/2.4   10.10.32.1      down/down      VOICE
+    Gi0/2.5   10.10.33.1      down/down      ASU
+    Gi0/2.99  172.16.3.10     down/down      MGMT
+    Loopback0 10.255.3.1      up/up
+    Tunnel0   172.16.10.6     up/down        (до core5, лінка немає)
+    Tunnel1   172.16.20.6     up/down        (до core6, лінка немає)
+show ip ospf interface brief:
+    Lo0   area 0 10.255.3.1/32    cost 1   LOOP
+    Tu0   area 0 172.16.10.6/30   cost 10  DOWN
+    Tu1   area 0 172.16.20.6/30   cost 100 DOWN
+    Gi0/2.3/.4/.5/.99  area 3 ... cost 10  DOWN
+show run:
+    hostname core3
+    username admin secret 4 h.0KMg.FPOlD3uVXJBnjmnLM1S8jKNWDIUzUQfGlDWc
+    ip ssh time-out 60 / ip ssh version 2
+    no ip http server / no ip http secure-server
+    tunnel protection ipsec profile GRE-PROF   (на Tunnel0 і Tunnel1)
+    line con 0 -> login local; line vty 0-15 -> login local, transport input ssh
+write memory -> [OK]
+ПОВНА ЗВІРКА: 131/131 командний рядок, 0 помилок, ліцензія активна,
+crypto-профіль створений, тунелі захищені.
+
+6. ПОРІВНЯННЯ З core2 (чому тут вийшло з першого разу)
+--------------------------------------------------------------------------------
+На core2 14 IPsec-рядків впали, бо ліцензія securityk9 активувалася тільки
+ПІСЛЯ reload, а конфіг накладали раніше. На core3 порядок виправлено:
+    (1) write erase + reload              -> чистий пристрій
+    (2) EULA + license boot + write + reload  -> ліцензія АКТИВНА
+    (3) повний конфіг одним проходом      -> 131/131, 0 помилок
+Цей порядок (розділ 4.4-4.5) -- РЕКОМЕНДОВАНИЙ для core4.
+
+7. ЗНАЙДЕНІ ЗАУВАЖЕННЯ ТА РЕКОМЕНДАЦІЇ
+--------------------------------------------------------------------------------
+[1] enable secret не заданий -- "enable" дає "#" без пароля (як на core1,
+    core2, SW1, SW2). За потреби:  enable secret <пароль>
+
+[2] Ліцензія securityk9 -- EvalRightToUse, 60 ДІБ. Після 60 днів для
+    постійної роботи потрібен RTU-ключ Cisco. У лабораторії не критично,
+    але зафіксовано (див. також core2_log.txt, розділ 5).
+
+[3] NTP вказано (172.16.5.10 prefer, 172.16.6.10) -- синхронізація
+    запрацює після появи тунелів. Час зараз правильний (RTC з батареєю OK).
+
+[4] Старий конфіг у флеші не архівувався (вимога завдання -- стирати
+    повністю); текст є у core3_boot.log.
+
+[5] Gi0/1 -- shutdown без IP; Gi0/2 -- trunk (router-on-a-stick) до SW3;
+    Gi0/0 -- WAN 192.0.2.9/30 (шлюз 192.0.2.10).
+
+[6] Доступ: тільки SSH (telnet/HTTP/HTTPS вимкнено), логін admin/award,
+    enable без пароля. Тест SSH після підключення кабелю:
+        ssh admin@172.16.3.10     (MGMT, VLAN 99)
+    або в Gi0/0 (WAN 192.0.2.9).
+================================================================================
