@@ -23,37 +23,37 @@ vlan 99
  name MGMT
 !
 !--- Робочі ПК
-interface range FastEthernet0/1 - 8
+interface range GigabitEthernet1/0/1 - 8
  switchport mode access
  switchport access vlan 3
  spanning-tree portfast
 !
 !--- IP-телефони
-interface range FastEthernet0/9 - 16
+interface range GigabitEthernet1/0/9 - 16
  switchport mode access
  switchport access vlan 4
  spanning-tree portfast
 !
 !--- АСУ
-interface range FastEthernet0/17 - 21
+interface range GigabitEthernet1/0/17 - 21
  switchport mode access
  switchport access vlan 5
  spanning-tree portfast
 !
 !--- Порт керування
-interface FastEthernet0/22
+interface GigabitEthernet1/0/22
  switchport mode access
  switchport access vlan 99
  spanning-tree portfast
 !
 !--- Резерв (невикористовуваний)
-interface FastEthernet0/23
+interface GigabitEthernet1/0/23
  switchport mode access
  switchport access vlan 99
  spanning-tree portfast
 !
 !--- Аплинк до core3 (GE0/2), trunk
-interface FastEthernet0/24
+interface GigabitEthernet1/0/24
  switchport mode trunk
  switchport trunk allowed vlan 3,4,5,99
  switchport trunk native vlan 1

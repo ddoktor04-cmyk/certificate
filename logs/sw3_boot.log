@@ -1,0 +1,1067 @@
+----- wait WAIT:4 -----
+
+Using driver version 1 for media type 1
+Base ethernet MAC Address: b4:e9:b0:4b:11:00
+Xmodem file system is available.
+The password-recovery mechanism is enabled.
+
+----- enable -----
+Initializing Flash...
+mifs[2]: 10 files, 1 directories
+mifs[2]: Total bytes     :    1806336
+mifs[2]: Bytes used      :     612352
+mifs[2]: Bytes available :    1193984
+mifs[2]: mifs fsck took 2 seconds.
+
+----- wait WAIT:3 -----
+mifs[3]: 0 files, 1 directories
+mifs[3]: Total bytes     :    3870720
+mifs[3]: Bytes used      :       1024
+mifs[3]: Bytes available :    3869696
+mifs[3]: mifs fsck took 1 seconds.
+mifs[4]: 5 files, 1 directories
+mifs[4]: Total bytes     :     258048
+mifs[4]: Bytes used      :       9216
+mifs[4]: Bytes available :     248832
+mifs[4]: mifs fsck took 0 seconds.
+mifs[5]: 5 files, 1 directories
+mifs[5]: Total bytes     :     258048
+mifs[5]: Bytes used      :       9216
+mifs[5]: Bytes available :     248832
+mifs[5]: mifs fsck took 1 seconds.
+
+----- wait WAIT:90 -----
+mifs[6]: 563 files, 19 directories
+mifs[6]: Total bytes     :   57931776
+mifs[6]: Bytes used      :   15256064
+mifs[6]: Bytes available :   42675712
+mifs[6]: mifs fsck took 30 seconds.
+...done Initializing Flash.
+done.
+Loading "flash:/c2960s-universalk9-mz.122-55.SE5/c2960s-universalk9-mz.122-55.SE5.bin"...@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+File "flash:/c2960s-universalk9-mz.122-55.SE5/c2960s-universalk9-mz.122-55.SE5.bin" uncompressed and installed, entry point: 0x3000
+executing...
+
+              Restricted Rights Legend
+
+Use, duplication, or disclosure by the Government is
+subject to restrictions as set forth in subparagraph
+(c) of the Commercial Computer Software - Restricted
+Rights clause at FAR sec. 52.227-19 and subparagraph
+(c) (1) (ii) of the Rights in Technical Data and Computer
+Software clause at DFARS sec. 252.227-7013.
+
+           cisco Systems, Inc.
+           170 West Tasman Drive
+           San Jose, California 95134-1706
+
+
+
+Cisco IOS Software, C2960S Software (C2960S-UNIVERSALK9-M), Version 12.2(55)SE5, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Thu 09-Feb-12 19:22 by prod_rel_team
+Image text-base: 0x00003000, data-base: 0x01B00000
+
+Initializing flashfs...
+Using driver version 1 for media type 1
+mifs[3]: 10 files, 1 directories
+mifs[3]: Total bytes     : 1806336   
+mifs[3]: Bytes used      : 612352    
+mifs[3]: Bytes available : 1193984   
+mifs[3]: mifs fsck took 0 seconds.
+mifs[3]: Initialization complete.
+
+mifs[4]: 0 files, 1 directories
+mifs[4]: Total bytes     : 3870720   
+mifs[4]: Bytes used      : 1024      
+mifs[4]: Bytes available : 3869696   
+mifs[4]: mifs fsck took 0 seconds.
+mifs[4]: Initialization complete.
+
+mifs[5]: 5 files, 1 directories
+mifs[5]: Total bytes     : 258048    
+mifs[5]: Bytes used      : 9216      
+mifs[5]: Bytes available : 248832    
+mifs[5]: mifs fsck took 0 seconds.
+mifs[5]: Initialization complete.
+
+mifs[6]: 5 files, 1 directories
+mifs[6]: Total bytes     : 258048    
+mifs[6]: Bytes used      : 9216      
+mifs[6]: Bytes available : 248832    
+mifs[6]: mifs fsck took 0 seconds.
+mifs[6]: Initialization complete.
+
+mifs[7]: 563 files, 19 directories
+mifs[7]: Total bytes     : 57931776  
+mifs[7]: Bytes used      : 15256064  
+mifs[7]: Bytes available : 42675712  
+mifs[7]: mifs fsck took 0 seconds.
+mifs[7]: Initialization complete.
+
+...done Initializing flashfs.
+
+POST: MA BIST : Begin
+  FC 1   MBIST Test Passed.
+  DP Sg1 MBIST Test Passed.
+  DP Xg1 MBIST Test Passed.
+  NI 1   MBIST Test Passed.
+  FC 0   MBIST Test Passed.
+  DP Sg0 MBIST Test Passed.
+  DP Xg0 MBIST Test Passed.
+  NI 0   MBIST Test Passed.
+  UPB    MBIST Test Passed.
+POST: MA BIST : End, Status Passed
+
+POST: TCAM BIST : Begin
+POST: TCAM BIST : End, Status Passed
+
+extracting front_end/front_end_ucode_info (43 bytes)
+----- wait WAIT:75 -----
+
+Waiting for Stack Master Election...
+POST: Thermal, Fan Tests : Begin
+POST: Thermal, Fan Tests : End, Status Passed
+
+POST: PortASIC Stack Port Loopback Tests : Begin
+POST: PortASIC Stack Port Loopback Tests : End, Status Passed
+
+POST: PortASIC Port Loopback Tests : Begin
+POST: PortASIC Port Loopback Tests : End, Status Passed
+
+POST: EMAC Loopback Tests : Begin
+POST: EMAC Loopback Tests : End, Status Passed
+
+Election Complete
+Switch 1 booting as Master
+Waiting for Port download...Complete
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+cisco WS-C2960S-24TS-L (PowerPC) processor (revision E0) with 131072K bytes of memory.
+Processor board ID FOC1652Z38D
+Last reset from power-on
+1 Virtual Ethernet interface
+1 FastEthernet interface
+28 Gigabit Ethernet interfaces
+The password-recovery mechanism is enabled.
+
+512K bytes of flash-simulated non-volatile configuration memory.
+Base ethernet MAC Address       : B4:E9:B0:4B:11:00
+Motherboard assembly number     : 73-11910-08
+Power supply part number        : 341-0328-02
+Motherboard serial number       : FOC165219SZ
+Power supply serial number      : DCA1647M15J
+Model revision number           : E0
+Motherboard revision number     : A0
+Model number                    : WS-C2960S-24TS-L
+Daughterboard assembly number   : 73-11933-04
+Daughterboard serial number     : FOC165182N4
+System serial number            : FOC1652Z38D
+Top Assembly Part Number        : 800-30954-03
+Top Assembly Revision Number    : A0
+Version ID                      : V03
+CLEI Code Number                : COMGG00ARC
+Daughterboard revision number   : A0
+Hardware Board Revision Number  : 0x01
+
+
+Switch Ports Model              SW Version            SW Image                 
+------ ----- -----              ----------            ----------               
+*    1 28    WS-C2960S-24TS-L   12.2(55)SE5           C2960S-UNIVERSALK9-M     
+
+
+----- wait WAIT:6 -----
+
+
+
+Press RETURN to get started!
+
+
+----- enable -----
+enable
+% Please answer 'yes' or 'no'.
+Would you like to enter the initial configuration dialog? [yes/no]: 
+----- show run -----
+show run
+% Please answer 'yes' or 'no'.
+Would you like to enter the initial configuration dialog? [yes/no]: 
+----- wait WAIT:12 -----
+
+*Mar  1 00:02:59.956: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to up
+----- no -----
+no
+Switch>
+----- enable -----
+enable
+Switch#
+----- show run -----
+show run
+Building configuration...
+
+Current configuration : 1461 bytes
+!
+version 12.2
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname Switch
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+!
+no aaa new-model
+switch 1 provision ws-c2960s-24ts-l
+!
+!
+!
+!
+          !
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+!
+!
+!
+vlan internal allocation policy ascending
+!
+!
+!
+interface FastEthernet0
+ no ip address
+!
+interface GigabitEthernet1/0/1
+!
+interface GigabitEthernet1/0/2
+!
+interface GigabitEthernet1/0/3
+!
+interface GigabitEthernet1/0/4
+!
+interface GigabitEthernet1/0/5
+          !
+interface GigabitEthernet1/0/6
+!
+interface GigabitEthernet1/0/7
+!
+interface GigabitEthernet1/0/8
+!
+interface GigabitEthernet1/0/9
+!
+interface GigabitEthernet1/0/10
+!
+interface GigabitEthernet1/0/11
+!
+interface GigabitEthernet1/0/12
+!
+interface GigabitEthernet1/0/13
+!
+interface GigabitEthernet1/0/14
+!
+interface GigabitEthernet1/0/15
+!
+interface GigabitEthernet1/0/16
+!
+          interface GigabitEthernet1/0/17
+!
+interface GigabitEthernet1/0/18
+!
+interface GigabitEthernet1/0/19
+!
+interface GigabitEthernet1/0/20
+!
+interface GigabitEthernet1/0/21
+!
+interface GigabitEthernet1/0/22
+!
+interface GigabitEthernet1/0/23
+!
+interface GigabitEthernet1/0/24
+!
+interface GigabitEthernet1/0/25
+!
+interface GigabitEthernet1/0/26
+!
+interface GigabitEthernet1/0/27
+!
+interface GigabitEthernet1/0/28
+          !
+interface Vlan1
+ no ip address
+!
+ip http server
+ip http secure-server
+!
+line con 0
+line vty 5 15
+!
+end
+
+Switch#
+----- show version | include Configuration register|Processor board|WS-C -----
+show version | include Configuration register|Processor board|WS-C
+cisco WS-C2960S-24TS-L (PowerPC) processor (revision E0) with 131072K bytes of memory.
+Processor board ID FOC1652Z38D
+Model number                    : WS-C2960S-24TS-L
+*    1 28    WS-C2960S-24TS-L   12.2(55)SE5           C2960S-UNIVERSALK9-M     
+Configuration register is 0xF
+Switch#
+----- show environment all -----
+show environment all
+               ^
+% Invalid input detected at '^' marker.
+
+Switch#
+----- show power inline -----
+show power inline
+
+Module   Available     Used     Remaining
+          (Watts)     (Watts)    (Watts) 
+------   ---------   --------   ---------
+1             n/a        n/a         n/a
+Interface Admin  Oper       Power   Device              Class Max
+                            (Watts)                            
+--------- ------ ---------- ------- ------------------- ----- ----
+Switch#
+----- show clock -----
+show clock
+*00:04:31.754 UTC Mon Mar 1 1993
+Switch#
+----- dir flash: -----
+dir flash:
+Directory of flash:/
+
+  583  -rwx        1048   Mar 1 1993 00:02:32 +00:00  multiple-fs
+    3  drwx         512   Mar 1 1993 00:17:02 +00:00  c2960s-universalk9-mz.122-55.SE5
+
+57931776 bytes total (42675712 bytes free)
+Switch#
+----- show version | include Configuration register -----
+show version | include Configuration register
+Configuration register is 0xF
+Switch#
+----- show environment temperature -----
+show environment temperature
+               ^
+% Invalid input detected at '^' marker.
+
+Switch#
+----- show environment fans -----
+show environment fans
+               ^
+% Invalid input detected at '^' marker.
+
+Switch#
+----- show version -----
+show version
+Cisco IOS Software, C2960S Software (C2960S-UNIVERSALK9-M), Version 12.2(55)SE5, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Thu 09-Feb-12 19:22 by prod_rel_team
+Image text-base: 0x00003000, data-base: 0x01B00000
+
+ROM: Bootstrap program is Alpha board boot loader
+BOOTLDR: C2960S Boot Loader (C2960S-HBOOT-M) Version 12.2(55r)SE, RELEASE SOFTWARE (fc1)
+
+Switch uptime is 5 minutes
+System returned to ROM by power-on
+System image file is "flash:/c2960s-universalk9-mz.122-55.SE5/c2960s-universalk9-mz.122-55.SE5.bin"
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+          agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+cisco WS-C2960S-24TS-L (PowerPC) processor (revision E0) with 131072K bytes of memory.
+Processor board ID FOC1652Z38D
+Last reset from power-on
+1 Virtual Ethernet interface
+1 FastEthernet interface
+28 Gigabit Ethernet interfaces
+The password-recovery mechanism is enabled.
+
+512K bytes of flash-simulated non-volatile configuration memory.
+Base ethernet MAC Address       : B4:E9:B0:4B:11:00
+Motherboard assembly number     : 73-11910-08
+Power supply part number        : 341-0328-02
+Motherboard serial number       : FOC165219SZ
+          Power supply serial number      : DCA1647M15J
+Model revision number           : E0
+Motherboard revision number     : A0
+Model number                    : WS-C2960S-24TS-L
+Daughterboard assembly number   : 73-11933-04
+Daughterboard serial number     : FOC165182N4
+System serial number            : FOC1652Z38D
+Top Assembly Part Number        : 800-30954-03
+Top Assembly Revision Number    : A0
+Version ID                      : V03
+CLEI Code Number                : COMGG00ARC
+Daughterboard revision number   : A0
+Hardware Board Revision Number  : 0x01
+
+
+Switch Ports Model              SW Version            SW Image                 
+------ ----- -----              ----------            ----------               
+*    1 28    WS-C2960S-24TS-L   12.2(55)SE5           C2960S-UNIVERSALK9-M     
+
+
+Configuration register is 0xF
+
+Switch#
+----- show environment -----
+show environment
+               ^
+% Invalid input detected at '^' marker.
+
+Switch#
+----- show interfaces status -----
+show interfaces status
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi1/0/1                      notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/2                      notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/3                      notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/4                      notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/5                      notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/6                      notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/7                      notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/8                      notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/9                      notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/10                     notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/11                     notconnect   1            auto   auto 10/100/1000BaseTX
+          
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi1/0/12                     notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/13                     notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/14                     notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/15                     notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/16                     notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/17                     notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/18                     notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/19                     notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/20                     notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/21                     notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/22                     notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/23                     notconnect   1            auto   auto 10/100/1000BaseTX
+          
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi1/0/24                     connected    1          a-full a-1000 10/100/1000BaseTX
+Gi1/0/25                     notconnect   1            auto   auto Not Present
+Gi1/0/26                     notconnect   1            auto   auto Not Present
+Gi1/0/27                     notconnect   1            auto   auto Not Present
+Gi1/0/28                     notconnect   1            auto   auto Not Present
+Fa0                          notconnect   routed       auto   auto 10/100BaseTX
+Switch#
+----- show cdp neighbors -----
+show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 
+                  D - Remote, C - CVTA, M - Two-port Mac Relay 
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+core3.core3.local
+                 Gig 1/0/24        151             R S I  CISCO2921 Gig 0/2
+Switch#
+----- show spanning-tree summary -----
+show spanning-tree summary
+Switch is in pvst mode
+Root bridge for: VLAN0001
+EtherChannel misconfig guard is enabled
+Extended system ID           is enabled
+Portfast Default             is disabled
+PortFast BPDU Guard Default  is disabled
+Portfast BPDU Filter Default is disabled
+Loopguard Default            is disabled
+UplinkFast                   is disabled
+BackboneFast                 is disabled
+Configured Pathcost method used is short
+
+Name                   Blocking Listening Learning Forwarding STP Active
+---------------------- -------- --------- -------- ---------- ----------
+VLAN0001                     0         0        0          1          1
+---------------------- -------- --------- -------- ---------- ----------
+1 vlan                       0         0        0          1          1
+Switch#
+----- configure terminal -----
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#
+----- hostname SW3 -----
+hostname SW3
+SW3(config)#
+----- no ip http server -----
+no ip http server
+SW3(config)#
+----- no ip http secure-server -----
+no ip http secure-server
+SW3(config)#
+----- username admin secret award -----
+username admin secret award
+SW3(config)#
+----- ip domain name sw3.local -----
+ip domain name sw3.local
+SW3(config)#
+----- crypto key generate rsa general-keys modulus 1024 -----
+crypto key generate rsa general-keys modulus 1024
+The name for the keys will be: SW3.sw3.local
+
+% The key modulus size is 1024 bits
+% Generating 1024 bit RSA keys, keys will be non-exportable...
+----- ip ssh time-out 60 -----
+[OK]
+
+*Mar  1 00:08:02.785: %SSH-5-ENABLED: SSH 1.99 has been enabled
+SW3(config)#ip ssh version 2
+SW3(config)#ip ssh time-out 60
+SW3(config)#
+----- ip ssh authentication-retries 3 -----
+ip ssh authentication-retries 3
+SW3(config)#
+----- vlan 3 -----
+vlan 3
+SW3(config-vlan)#
+-----  name Data -----
+ name Data
+SW3(config-vlan)#
+----- vlan 4 -----
+vlan 4
+SW3(config-vlan)#
+-----  name Voice -----
+ name Voice
+SW3(config-vlan)#
+----- vlan 5 -----
+vlan 5
+SW3(config-vlan)#
+-----  name ASU -----
+ name ASU
+SW3(config-vlan)#
+----- vlan 99 -----
+vlan 99
+SW3(config-vlan)#
+-----  name MGMT -----
+ name MGMT
+SW3(config-vlan)#
+----- interface range GigabitEthernet1/0/1 - 8 -----
+interface range GigabitEthernet1/0/1 - 8
+SW3(config-if-range)#
+-----  switchport mode access -----
+ switchport mode access
+SW3(config-if-range)#
+-----  switchport access vlan 3 -----
+ switchport access vlan 3
+SW3(config-if-range)#
+-----  spanning-tree portfast -----
+ spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast will be configured in 8 interfaces due to the range command 
+ but will only have effect when the interfaces are in a non-trunking mode.
+SW3(config-if-range)#
+----- interface range GigabitEthernet1/0/9 - 16 -----
+interface range GigabitEthernet1/0/9 - 16
+SW3(config-if-range)#
+-----  switchport mode access -----
+ switchport mode access
+SW3(config-if-range)#
+-----  switchport access vlan 4 -----
+ switchport access vlan 4
+SW3(config-if-range)#
+-----  spanning-tree portfast -----
+ spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast will be configured in 8 interfaces due to the range command 
+ but will only have effect when the interfaces are in a non-trunking mode.
+SW3(config-if-range)#
+----- interface range GigabitEthernet1/0/17 - 21 -----
+interface range GigabitEthernet1/0/17 - 21
+SW3(config-if-range)#
+-----  switchport mode access -----
+ switchport mode access
+SW3(config-if-range)#
+-----  switchport access vlan 5 -----
+ switchport access vlan 5
+SW3(config-if-range)#
+-----  spanning-tree portfast -----
+ spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast will be configured in 5 interfaces due to the range command 
+ but will only have effect when the interfaces are in a non-trunking mode.
+SW3(config-if-range)#
+----- interface GigabitEthernet1/0/22 -----
+interface GigabitEthernet1/0/22
+SW3(config-if)#
+-----  switchport mode access -----
+ switchport mode access
+SW3(config-if)#
+-----  switchport access vlan 99 -----
+ switchport access vlan 99
+SW3(config-if)#
+-----  spanning-tree portfast -----
+ spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/0/22 but will only
+ have effect when the interface is in a non-trunking mode.
+SW3(config-if)#
+----- interface GigabitEthernet1/0/23 -----
+interface GigabitEthernet1/0/23
+SW3(config-if)#
+-----  switchport mode access -----
+ switchport mode access
+SW3(config-if)#
+-----  switchport access vlan 99 -----
+ switchport access vlan 99
+SW3(config-if)#
+-----  spanning-tree portfast -----
+ spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/0/23 but will only
+ have effect when the interface is in a non-trunking mode.
+SW3(config-if)#
+----- interface GigabitEthernet1/0/24 -----
+interface GigabitEthernet1/0/24
+SW3(config-if)#
+-----  switchport mode trunk -----
+ switchport mode trunk
+SW3(config-if)#
+*Mar  1 00:08:53.269: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+*Mar  1 00:08:54.259: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/24, changed state to down
+-----  switchport trunk allowed vlan 3,4,5,99 -----
+ switchport trunk allowed vlan 3,4,5,99
+SW3(config-if)#
+-----  switchport trunk native vlan 1 -----
+ switchport trunk native vlan 1
+SW3(config-if)#
+-----  no shutdown -----
+ no shutdown
+SW3(config-if)#
+*Mar  1 00:08:57.269: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/24, changed state to up
+----- interface Vlan99 -----
+interface Vlan99
+SW3(config-if)#
+-----  ip address 172.16.3.11 255.255.255.240 -----
+ ip address 172.16.3.11 255.255.255.240
+SW3(config-if)#
+*Mar  1 00:08:59.497: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan99, changed state to down
+-----  no shutdown -----
+ no shutdown
+SW3(config-if)#
+----- ip default-gateway 172.16.3.10 -----
+ip default-gateway 172.16.3.10
+SW3(config)#
+----- ntp server 172.16.3.10 -----
+ntp server 172.16.3.10
+SW3(config)#
+----- line con 0 -----
+line con 0
+SW3(config-line)#
+-----  login local -----
+ login local
+SW3(config-line)#
+----- line vty 0 15 -----
+line vty 0 15
+SW3(config-line)#
+-----  login local -----
+ login local
+SW3(config-line)#
+-----  transport input ssh -----
+ transport input ssh
+SW3(config-line)#
+----- end -----
+end
+SW3#
+----- pending -----
+
+*Mar  1 00:09:26.272: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan99, changed state to up
+----- write memory -----
+write memory
+Building configuration...
+[OK]
+SW3#
+----- <ENTER> -----
+
+SW3#
+----- show ip int br -----
+show ip int br
+Interface              IP-Address      OK? Method Status                Protocol
+Vlan1                  unassigned      YES unset  up                    down    
+Vlan99                 172.16.3.11     YES manual up                    up      
+FastEthernet0          unassigned      YES unset  down                  down    
+GigabitEthernet1/0/1   unassigned      YES unset  down                  down    
+GigabitEthernet1/0/2   unassigned      YES unset  down                  down    
+GigabitEthernet1/0/3   unassigned      YES unset  down                  down    
+GigabitEthernet1/0/4   unassigned      YES unset  down                  down    
+GigabitEthernet1/0/5   unassigned      YES unset  down                  down    
+GigabitEthernet1/0/6   unassigned      YES unset  down                  down    
+GigabitEthernet1/0/7   unassigned      YES unset  down                  down    
+GigabitEthernet1/0/8   unassigned      YES unset  down                  down    
+GigabitEthernet1/0/9   unassigned      YES unset  down                  down    
+GigabitEthernet1/0/10  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/11  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/12  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/13  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/14  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/15  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/16  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/17  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/18  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/19  unassigned      YES unset  down                  down    
+          GigabitEthernet1/0/20  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/21  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/22  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/23  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/24  unassigned      YES unset  up                    up      
+GigabitEthernet1/0/25  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/26  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/27  unassigned      YES unset  down                  down    
+GigabitEthernet1/0/28  unassigned      YES unset  down                  down    
+SW3#
+----- show vlan brief -----
+show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi1/0/25, Gi1/0/26, Gi1/0/27
+                                                Gi1/0/28
+3    Data                             active    Gi1/0/1, Gi1/0/2, Gi1/0/3
+                                                Gi1/0/4, Gi1/0/5, Gi1/0/6
+                                                Gi1/0/7, Gi1/0/8
+4    Voice                            active    Gi1/0/9, Gi1/0/10, Gi1/0/11
+                                                Gi1/0/12, Gi1/0/13, Gi1/0/14
+                                                Gi1/0/15, Gi1/0/16
+5    ASU                              active    Gi1/0/17, Gi1/0/18, Gi1/0/19
+                                                Gi1/0/20, Gi1/0/21
+99   MGMT                             active    Gi1/0/22, Gi1/0/23
+1002 fddi-default                     act/unsup 
+1003 token-ring-default               act/unsup 
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup 
+SW3#
+----- show interfaces status -----
+show interfaces status
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi1/0/1                      notconnect   3            auto   auto 10/100/1000BaseTX
+Gi1/0/2                      notconnect   3            auto   auto 10/100/1000BaseTX
+Gi1/0/3                      notconnect   3            auto   auto 10/100/1000BaseTX
+Gi1/0/4                      notconnect   3            auto   auto 10/100/1000BaseTX
+Gi1/0/5                      notconnect   3            auto   auto 10/100/1000BaseTX
+Gi1/0/6                      notconnect   3            auto   auto 10/100/1000BaseTX
+Gi1/0/7                      notconnect   3            auto   auto 10/100/1000BaseTX
+Gi1/0/8                      notconnect   3            auto   auto 10/100/1000BaseTX
+Gi1/0/9                      notconnect   4            auto   auto 10/100/1000BaseTX
+Gi1/0/10                     notconnect   4            auto   auto 10/100/1000BaseTX
+Gi1/0/11                     notconnect   4            auto   auto 10/100/1000BaseTX
+          
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi1/0/12                     notconnect   4            auto   auto 10/100/1000BaseTX
+Gi1/0/13                     notconnect   4            auto   auto 10/100/1000BaseTX
+Gi1/0/14                     notconnect   4            auto   auto 10/100/1000BaseTX
+Gi1/0/15                     notconnect   4            auto   auto 10/100/1000BaseTX
+Gi1/0/16                     notconnect   4            auto   auto 10/100/1000BaseTX
+Gi1/0/17                     notconnect   5            auto   auto 10/100/1000BaseTX
+Gi1/0/18                     notconnect   5            auto   auto 10/100/1000BaseTX
+Gi1/0/19                     notconnect   5            auto   auto 10/100/1000BaseTX
+Gi1/0/20                     notconnect   5            auto   auto 10/100/1000BaseTX
+Gi1/0/21                     notconnect   5            auto   auto 10/100/1000BaseTX
+Gi1/0/22                     notconnect   99           auto   auto 10/100/1000BaseTX
+Gi1/0/23                     notconnect   99           auto   auto 10/100/1000BaseTX
+          
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi1/0/24                     connected    trunk      a-full a-1000 10/100/1000BaseTX
+Gi1/0/25                     notconnect   1            auto   auto Not Present
+Gi1/0/26                     notconnect   1            auto   auto Not Present
+Gi1/0/27                     notconnect   1            auto   auto Not Present
+Gi1/0/28                     notconnect   1            auto   auto Not Present
+Fa0                          notconnect   routed       auto   auto 10/100BaseTX
+SW3#
+----- show run | include hostname|transport input|username|ssh -----
+show run | include hostname|transport input|username|ssh
+hostname SW3
+username admin secret 5 $1$THUE$TyxY4IskksPbvbm1SB9uj/
+ip ssh time-out 60
+ip ssh version 2
+ transport input ssh
+ transport input ssh
+SW3#
+----- ping 172.16.3.10 -----
+ping 172.16.3.10
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 172.16.3.10, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/5 ms
+SW3#
+----- show cdp neighbors -----
+show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 
+                  D - Remote, C - CVTA, M - Two-port Mac Relay 
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+core3.core3.local
+                 Gig 1/0/24        158             R S I  CISCO2921 Gig 0/2
+SW3#
+----- show interfaces trunk -----
+show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Gi1/0/24    on               802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gi1/0/24    3-5,99
+
+Port        Vlans allowed and active in management domain
+Gi1/0/24    3-5,99
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi1/0/24    3-5,99
+SW3#
+----- show ip ssh -----
+show ip ssh
+SSH Enabled - version 2.0
+Authentication timeout: 60 secs; Authentication retries: 3
+SW3#
+----- show run -----
+show run
+Building configuration...
+
+Current configuration : 3552 bytes
+!
+version 12.2
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname SW3
+!
+boot-start-marker
+boot-end-marker
+!
+!
+username admin secret 5 $1$THUE$TyxY4IskksPbvbm1SB9uj/
+!
+!
+no aaa new-model
+switch 1 provision ws-c2960s-24ts-l
+!
+!
+ip domain-name sw3.local
+          !
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+!
+!
+!
+vlan internal allocation policy ascending
+!
+ip ssh time-out 60
+ip ssh version 2
+!
+!
+interface FastEthernet0
+ no ip address
+!
+interface GigabitEthernet1/0/1
+ switchport access vlan 3
+ switchport mode access
+ spanning-tree portfast
+!
+          interface GigabitEthernet1/0/2
+ switchport access vlan 3
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/3
+ switchport access vlan 3
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/4
+ switchport access vlan 3
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/5
+ switchport access vlan 3
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/6
+ switchport access vlan 3
+ switchport mode access
+           spanning-tree portfast
+!
+interface GigabitEthernet1/0/7
+ switchport access vlan 3
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/8
+ switchport access vlan 3
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/9
+ switchport access vlan 4
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/10
+ switchport access vlan 4
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/11
+           switchport access vlan 4
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/12
+ switchport access vlan 4
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/13
+ switchport access vlan 4
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/14
+ switchport access vlan 4
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/15
+ switchport access vlan 4
+ switchport mode access
+ spanning-tree portfast
+          !
+interface GigabitEthernet1/0/16
+ switchport access vlan 4
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/17
+ switchport access vlan 5
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/18
+ switchport access vlan 5
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/19
+ switchport access vlan 5
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/20
+ switchport access vlan 5
+           switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/21
+ switchport access vlan 5
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/22
+ switchport access vlan 99
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/23
+ switchport access vlan 99
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/24
+ switchport trunk allowed vlan 3-5,99
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/25
+          !
+interface GigabitEthernet1/0/26
+!
+interface GigabitEthernet1/0/27
+!
+interface GigabitEthernet1/0/28
+!
+interface Vlan1
+ no ip address
+!
+interface Vlan99
+ ip address 172.16.3.11 255.255.255.240
+!
+ip default-gateway 172.16.3.10
+no ip http server
+no ip http secure-server
+!
+line con 0
+ login local
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 15
+           login local
+ transport input ssh
+!
+ntp server 172.16.3.10
+end
+
+SW3#

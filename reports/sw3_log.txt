@@ -1,0 +1,196 @@
+================================================================================
+Звіт з діагностики та переналаштування свічка Cisco Catalyst 2960-S 24 (SW3)
+Файл: sw3_log.txt
+Дата виконання: 09.12.2026
+Консоль: кабель COM3 (USB-SERIAL CH340), 9600 8N1
+Повний транскрипт сесії: sw3_boot.log
+================================================================================
+
+1. ДІАГНОСТИКА ПРИСТРОЮ
+--------------------------------------------------------------------------------
+Модель .............. cisco WS-C2960S-24TS-L (PowerPC), ревізія E0
+                      24x GigabitEthernet (Gi1/0/1-24) + 4x SFP (Gi1/0/25-28)
+                      + 1x FastEthernet0 (routed, management)
+                      "TS" = БЕЗ PoE (show power inline: n/a -- модель не
+                      підтримує живлення портів, це нормально)
+Пам'ять ............. 131072K bytes of memory (128 MB)
+IOS ................. Cisco IOS Software, C2960S Software (C2960S-UNIVERSALK9-M),
+                      Version 12.2(55)SE5, RELEASE SOFTWARE (fc1)
+ROM ................. C2960S Boot Loader (C2960S-HBOOT-M) 12.2(55r)SE
+Образ ............... flash:/c2960s-universalk9-mz.122-55.SE5/
+                      c2960s-universalk9-mz.122-55.SE5.bin
+Серійний номер ...... System serial FOC1652Z38D
+                      Motherboard FOC165219SZ, Daughterboard FOC165182N4
+                      Power supply DCA1647M15J
+MAC .................. B4:E9:B0:4B:11:00
+Конфіг-регистр ...... 0xF  (див. розділ 7, зауваження [3])
+Апаратна пам'ять ..... 512K bytes flash-simulated NVRAM
+Флеш ................. 57 931 776 Б всього, 42 675 712 Б вільно
+                      (містить образ 12.2(55)SE5 + multiple-fs)
+
+2. АПАРАТНА ДІАГНОСТИКА -- УСЕ СПРАВНЕ
+--------------------------------------------------------------------------------
+2.1 POST під час завантаження -- усі тести Passed:
+      MA BIST: FC 1, DP Sg1, DP Xg1, NI 1, FC 0, DP Sg0, DP Xg0, NI 0, UPB
+      TCAM BIST: Passed
+      Thermal, Fan Tests: Passed
+      PortASIC Stack Port Loopback: Passed
+      PortASIC Port Loopback: Passed
+      EMAC Loopback: Passed
+2.2 Стек: "Waiting for Stack Master Election... Election Complete
+      Switch 1 booting as Master" -- одиночний стек, master обрано  [OK]
+2.3 Живлення/температура: команда "show environment" на 12.2(55)SE5
+      НЕ підтримується (% Invalid input) -- у цій ревізії IOS немає
+      CLI для датчиків. Стан вивчається через POST (вище) і LED.
+      show power inline: Module 1 Available/Used/Remaining = n/a
+      (модель TS без PoE -- норма).
+2.4 Інтерфейси (show interfaces status) -- ДО конфігурації:
+      Gi1/0/1-23: notconnect, vlan 1, auto/auto
+      Gi1/0/24:   connected, a-full a-1000   <-- аплинк (кабель до core3)
+      Gi1/0/25-28: notconnect, Type "Not Present" (SFP-модулів немає)
+      Fa0:        notconnect, routed
+2.5 show cdp neighbors (ДО конфігу):
+      core3.core3.local  Gig 1/0/24  CISCO2921  Gig 0/2
+      --> кабель аплинка вже підключений до core3 Gi0/2  [OK]
+2.6 Час: *00:04:31 UTC Mon Mar 1 1993  <-- ЧАС НЕВІРНИЙ
+      (у свічків 2960S немає батареї RTC -- годинник скидається при
+       вимкненні живлення; нормалізується після NTP-синхронізації)
+2.7 ВИСНОВОК: апаратно свічок справний, POST без помилок, кабель аплинка
+      на місці, сусід core3 бачиться.
+
+3. СТАНИЙ КОНФІГ -- ЗАВОДСЬКИЙ (ПОРОЖНІЙ)
+--------------------------------------------------------------------------------
+Свічок стартував у System Configuration Dialog ("Would you like to enter
+the initial configuration dialog? [yes/no]: no") -- startup-config був
+порожнім/відсутнім, тобто СТАРИЙ КОНФІГУ НЕ БУЛО (пристрій, ймовірно,
+був відновлений до заводського стану раніше або ніколи не налаштовувався).
+Зміст factory-конфігу (1461 Б) -- у sw3_boot.log:
+    hostname Switch
+    switch 1 provision ws-c2960s-24ts-l
+    spanning-tree mode pvst, spanning-tree extend system-id
+    vlan internal allocation policy ascending
+    усі Gi1/0/1-28 -- без конфігурації (default vlan 1)
+    ip http server / ip http secure-server (увімкнені -- ЗНЯТО в новому)
+    line con 0 / line vty 5 15 -- БЕЗ пароля і без transport
+    username/enable-пароля НЕ було (enable відкритий)
+ВИСНОВОК: вайп (write erase) не потрібен -- конфіг і так порожній.
+Однак ВИКОНАНО повне накладання нового конфігу поверх.
+
+4. ЩО ЗРОБЛЕНО
+--------------------------------------------------------------------------------
+4.1 Діагностика: show version / show run / show interfaces status /
+    show cdp neighbors / show spanning-tree summary / dir flash: /
+    show clock / show power inline  -> усе у sw3_boot.log       [OK]
+4.2 ВИПРАВЛЕННЯ КОНФІГУ ПЕРЕД НАКЛАДАННЯМ (суттєво!):
+    У cfg_sw3.txt інтерфейси були названі "FastEthernet0/1-24" -- це
+    назви для СТАРОЇ моделі (2960 24x10/100). Реальний пристрій --
+    WS-C2960S-24TS-L з ГІГАБІТНИМИ портами "GigabitEthernet1/0/1-24".
+    Замінено 6 входжень FastEthernet0/ -> GigabitEthernet1/0/
+    (у тому числі аплинковий Gi1/0/24). Після цього -- накладання.
+4.3 Накладення cfg_sw3.txt: 53 з 53 командних рядків, ПОМИЛОК 0
+      hostname SW3
+      no ip http server / no ip http secure-server
+      username admin secret award
+      ip domain-name sw3.local
+      crypto key generate rsa general-keys modulus 1024
+          -> The name for the keys will be: SW3.sw3.local  [OK]
+      ip ssh version 2 / time-out 60 / authentication-retries 3
+          -> %SSH-5-ENABLED: SSH 1.99 has been enabled
+      vlan 3 Data / vlan 4 Voice / vlan 5 ASU / vlan 99 MGMT
+      Gi1/0/1-8   -> access vlan 3 (Data),   spanning-tree portfast
+      Gi1/0/9-16  -> access vlan 4 (Voice),  spanning-tree portfast
+      Gi1/0/17-21 -> access vlan 5 (ASU),    spanning-tree portfast
+      Gi1/0/22    -> access vlan 99 (MGMT),  spanning-tree portfast
+      Gi1/0/23    -> access vlan 99 (резерв),spanning-tree portfast
+      Gi1/0/24    -> trunk, allowed vlan 3,4,5,99, native vlan 1,
+                     no shutdown  --> %LINEPROTO-5-UPDOWN: Gi1/0/24 up
+      Vlan99      -> 172.16.3.11 255.255.255.240, no shutdown
+                     --> %LINEPROTO-5-UPDOWN: Vlan99 up
+      ip default-gateway 172.16.3.10 (core3, MGMT)
+      ntp server 172.16.3.10
+      line con 0 -> login local; line vty 0-15 -> login local,
+                    transport input ssh  (telnet ВИМКНЕНО)
+      (попередження %Warning: portfast -- очікувані, це штатне
+       застереження IOS, не помилка)
+4.4 write memory -> [OK]  (Current configuration : 3552 bytes)
+
+5. ФІНАЛЬНА ВЕРИФІКАЦІЯ
+--------------------------------------------------------------------------------
+show ip ssh:
+    SSH Enabled - version 2.0
+    Authentication timeout: 60 secs; Authentication retries: 3
+show ip int brief:
+    Vlan1    unassigned   up/down
+    Vlan99   172.16.3.11  up/up       <-- MGMT SVI працює
+    Gi1/0/24 unassigned   up/up       <-- аплинк trunk up
+    Fa0      unassigned   down/down
+    (усі інші Gi -- down/down, кабелів немає)
+show vlan brief:
+    3   Data   active  Gi1/0/1-8
+    4   Voice  active  Gi1/0/9-16
+    5   ASU    active  Gi1/0/17-21
+    99  MGMT   active  Gi1/0/22-23
+    1   default active Gi1/0/25-28 (SFP, порожні)
+show interfaces status:
+    Gi1/0/1-8   -> vlan 3    Gi1/0/9-16  -> vlan 4
+    Gi1/0/17-21 -> vlan 5    Gi1/0/22-23 -> vlan 99
+    Gi1/0/24    -> trunk, connected, a-full a-1000
+show interfaces trunk:
+    Gi1/0/24  on  802.1q  trunking  native vlan 1
+    Vlans allowed on trunk: 3-5,99
+    Vlans allowed and active: 3-5,99
+    Vlans in STP forwarding state and not pruned: 3-5,99
+ping 172.16.3.10 (core3, MGMT):
+    Success rate is 100 percent (5/5), min/avg/max = 1/2/5 ms   [OK]
+show cdp neighbors:
+    core3.core3.local  Gig 1/0/24  CISCO2921  Gig 0/2
+show run: hostname SW3, username admin secret 5 $1$THUE$..., ip ssh version 2,
+    line vty 0-15 -> login local + transport input ssh,
+    no ip http server / no ip http secure-server, ntp server 172.16.3.10
+write memory -> [OK]
+ЗВІРКА ЗАДАННЯ (netplan.txt): MGMT 172.16.3.11/28 (SVI Vlan99),
+    шлюз/ntp 172.16.3.10 -- ВІДПОВІДАЄ; VLAN 3/4/5/99 -- ВІДПОВІДАЄ;
+    порти 1-8 / 9-16 / 17-21 / 22 / 24 -- ВІДПОВІДАЄ.
+
+6. ПЕРЕВІРКА SSH (за потреби)
+--------------------------------------------------------------------------------
+SSH-сервіс увімкнено (version 2.0), тільки SSH на VTY, логін admin/award.
+Для тесту -- ПК з VLAN 99 (напр. 172.16.3.100/28, шлюз 172.16.3.10)
+або з MGMT-сегмента:
+      ssh admin@172.16.3.11
+    (пароль award; enable без пароля -> одразу #)
+    або через шлюз:  ssh -p 22 admin@172.16.3.11
+HTTP/HTTPS вимкнено, telnet вимкнено.
+
+7. ЗНАЙДЕНІ ЗАУВАЖЕННЯ ТА РЕКОМЕНДАЦІЇ
+--------------------------------------------------------------------------------
+[1] У cfg_sw3.txt були назви портів "FastEthernet0/x" (не підходять для
+    WS-C2960S-24TS-L). ВИПРАВЛЕНО на "GigabitEthernet1/0/x" ПЕРЕД
+    накладанням (6 входжень). ФАЙЛ cfg_sw3.txt У РЕПОЗИТОРІ ВЖЕ
+    ВИПРАВЛЕНИЙ -- при повторному використанні помилки не буде.
+    [!!!] Перевірити назви портів на SW4 (Aruba) і SW5 (MikroTik)
+    перед накладанням -- там може бути аналогічна ситуація.
+
+[2] Час невірний (Mar 1 1993) -- у 2960S немає батареї RTC.
+    ntp server 172.16.3.10 задано; синхронізація запрацює, коли
+    core3 матиме доступ до NTP-джерела (через тунелі до core5/core6).
+
+[3] Configuration register відображається як 0xF (не типове 0x2102).
+    Пристрій при цьому ЗАВАНТАЖУЄТЬСЯ з флеш коректно (boot field
+    інтерпретується як "boot з flash"), password-recovery mechanism
+    enabled. Якщо захочеться привести до стандарту:
+        config-register 0x2102
+      (значення 0xF не заважає роботі, змінювати НЕ обов'язково)
+
+[4] enable secret не заданий -- "enable" дає "#" без пароля (як на
+    core1-core4, SW1, SW2). За потреби:  enable secret <пароль>
+
+[5] Gi1/0/25-28 -- SFP-порти без модулів (Type "Not Present"),
+    залишені в default vlan 1. Якщо SFP з'являться -- розкрити окремо.
+
+[6] Старий (factory) конфіг у флеші не архівувався -- він порожній,
+    відновлювати нічого. Повний вміст -- у sw3_boot.log.
+
+[7] Підтверджено роботу аплинка: CDP бачить core3, trunk 3-5,99 up,
+    пінг до 172.16.3.10 -- 100%. SW3 повністю готовий до роботи.
+================================================================================
