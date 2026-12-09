@@ -64,6 +64,11 @@ scripts/               — Python-скрипти роботи з консолл�
 3. MikroTik: paste у термінал або `/import file-name=...`.
 4. Старі конфіги SW1/SW2/core1 стерто повністю; резерв старого конфігу core1
    збережено у флеші пристрою: `flash0:old-config-20261208.text`.
+5. **Ліцензія IPsec**: Cisco 2921 вимагає фічу `securityk9` для `crypto isakmp`.
+   У конфігах core1–4 додано `license accept end user agreement` +
+   `license boot module c2900 technology-package securityk9` (активація при
+   першому завантаженні). Тип ліцензії на цих пристроях — *EvalRightToUse*
+   (60 днів оцінки); для постійної роботи потрібен RTU-ключ Cisco.
 
 ### Доступ
 - Усі пристрої: `admin` / `award` (SSH v2, telnet/HTTP вимкнено).
@@ -124,6 +129,12 @@ scripts/               — Python console tooling + config generator
 3. MikroTik: paste into terminal or `/import file-name=...`.
 4. Old configs of SW1/SW2/core1 were fully erased; core1's old config is kept
    on the device as `flash0:old-config-20261208.text`.
+5. **IPsec license**: the Cisco 2921 requires the `securityk9` feature for
+   `crypto isakmp`. Configs of core1–core4 include
+   `license accept end user agreement` + `license boot module c2900
+   technology-package securityk9` (activated on first boot). The license type
+   on these routers is *EvalRightToUse* (60-day evaluation); a permanent
+   Cisco RTU license is required for ongoing use.
 
 ### Access
 - All devices: `admin` / `award` (SSH v2 only, telnet/HTTP disabled).

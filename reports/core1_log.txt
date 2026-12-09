@@ -301,3 +301,46 @@ Config register  0xF (ненорм.)            0xF (ненорм.)            0
 ================================================================================
 Кінець звіту. Деталі сесії: core1_boot.log
 ================================================================================
+
+================================================================================
+8. NAKLADANNYA KONFIGU (09.12.2026)
+================================================================================
+Skriptom com_apply.py nakladeno cfg_core1.txt (143 ryadky):
+  - 129 ryadkiv zakhistano bez pomylok.
+  - 14 pomylok VSNO: 12 ryadkiv crypto bloku vikonano ne v tomu konteksti
+    (config-if zamist globalnogo) + "tunnel protection" ranishe za stvorennia
+    profiliu. Doslano okremo z globalnogo kontekstu -- VSI pryinyato.
+  - Dodatkovo: no ip domain-lookup (bulo "Translating..." na zayvi komandy).
+
+LICENZIYA securityk9 (IPsec ne pratsyuvav bez nei):
+  - Post ANE: securityk9 Enabled=no, EvalRightToUse, "EULA not accepted".
+  - Vykonano: license accept end user agreement (EULA prinyato,
+    %LICENSE-6-EULA_ACCEPT_ALL) + license boot module c2900
+    technology-package securityk9 + write memory + reload.
+  - Pislya reboot: securityk9 Enabled=YES, krypto-dvizhok Enabled,
+    crypto isakmp policy / transform-set / profile pryinato bez pomylok.
+  - ZAUAGA: typ licenzii -- EvalRightToUse (60 dniv otsinky). Dlya postiinoyi
+    roboti potriben postiyniy RTU-kluch (PAK/lic file) vid Cisco.
+
+FAYALNYI STAN (show run, show ip interface brief):
+  - hostname core1, admin/award, SSH v2, line con 0 login local, VTY ssh.
+  - Gi0/0 = 192.0.2.1/30 (WAN, placeholder), Gi0/2 = trunk, subifi
+    .3=10.10.11.1, .4=10.10.12.1, .5=10.10.13.1 (ASU-IN/OUT), .99=172.16.1.10/28.
+  - Loopback0 = 10.255.1.1/32 (router-id).
+  - Tunnel0 -> 203.0.113.1 (core5), addr 172.16.10.14/30, cost 10;
+    Tunnel1 -> 198.51.100.1 (core6), addr 172.16.20.14/30, cost 100;
+    oboe z tunnel protection ipsec profile GRE-PROF (transport).
+  - ISAKMP: aes / sha256 / pre-share / group 14; klyuchi DIPLOMA-IPsec-KEY
+    do 203.0.113.1 ta 198.51.100.1 (MENYATI PERED RABOTOYU).
+  - OSPF 1: router-id 10.255.1.1, ref-bandwidth 10000, passive-interface
+    default + no passive Tunnel0/1; area 1 = 10.10.11/12/13 + 172.16.1.0/28;
+    area 0 = loopback + oba tuneli.
+  - Static host-route do 203.0.113.1 / 198.51.100.1 cherez 192.0.2.2.
+  - ACL ASU-IN/ASU-OUT (6 dozvol ASU-meresh + DHCP/DNS/OSPF, deny any).
+  - DHCP pooly DATA/VOICE/ASU (.100-.200), DNS=shlyuz.
+  - NTP: 172.16.5.10 (core5), 172.16.6.10 (core6).
+  - write memory VYKONANO (startup = noviy config).
+
+Stan portiv: Gi0/0/2 i sabyfy -- down (kabeli/switch ne pidklyucheni),
+Tunnel0/1 up/down (haby ne dosyazhni -- 192.0.2.x / 203.0.113.x = placeholder,
+realni WAN potribni). OSPF sosediv nemae -- chekaty pislya pidklyuchennya.

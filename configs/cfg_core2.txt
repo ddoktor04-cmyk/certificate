@@ -12,6 +12,9 @@ hostname core2
 !
 ip domain name core2.local
 username admin secret award
+!--- Ліцензія securityk9 (IPsec); на core2 вже виконано, для core2-4 потрібно
+license accept end user agreement
+license boot module c2900 technology-package securityk9
 crypto key generate rsa general-keys modulus 1024
 ip ssh version 2
 ip ssh time-out 60
