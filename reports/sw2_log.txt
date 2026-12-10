@@ -431,3 +431,72 @@ show interfaces ... switchport / show power inline):
     show interfaces status, end-to-end трафіком не тестувалося.
 
 Далі: SW4 (Aruba) - лишилось 2 команди, потім SW5, core5, core6.
+
+================================================================================
+SW2: end-to-end перевірка SSH з ноутбука (11.12.2026)
+================================================================================
+Ноутбук переставлено в порт Fa1/0/47 SW2 (VLAN 99 MGMT). Лінк Up 100 Mbps,
+але адреса ноутбука була в іншій підмережі (172.16.1.12/28), тому додано
+тимчасову 172.16.2.12/28 (адмін-права, UAC):
+    New-NetIPAddress -InterfaceAlias Ethernet -IPAddress 172.16.2.12 -PrefixLength 28
+Після цього:
+    ping 172.16.2.11 -> True
+
+Як отримати host key пристрою (ПОТРІБНО ЗНАТИ - проблема цієї сесії):
+  * ssh-keyscan за замовчуванням НЕ працює: "kex: algorithm: (no match)" -
+    IOS 12.2(50) пропонує лише SHA1-KEX, які сучасний OpenSSH відкидає.
+  * ssh-keyscan не приймає -o, а -O KexAlgorithms -> "Unsupported -O option".
+  * Рішення - ssh-кліент із явними старими алгоритми (записує ключ у
+    known_hosts до автентифікації, автентифікація падає і це нормально):
+
+    ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=<файл> `
+        -o GlobalKnownHostsFile=NUL `
+        -o KexAlgorithms=diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1,diffie-hellman-group1-sha1 `
+        -o HostKeyAlgorithms=+ssh-rsa `
+        -o Ciphers=+aes128-cbc,aes192-cbc,aes256-cbc,3des-cbc `
+        -o MACs=+hmac-sha1,hmac-sha1-96,hmac-md5 `
+        -o PreferredAuthentications=none -o ConnectTimeout=8 admin@172.16.2.11
+
+    Очікуваний вивід: "Warning: Permanently added '172.16.2.11' (RSA) ...
+    Permission denied (keyboard-interactive,password)."  <- ключ уже збережено
+
+  * Потім fingerprint для plink обчислюється з base64-блоба known_hosts:
+        SHA256:+base64(sha256(base64decode(blob))).rstrip('=')
+    SW2 -> SHA256:lOVXfjO8KQFhT3IREubyZtLaBlON/1H6pubjge0ft9U
+    SW1 -> SHA256:Wjm/TjK6/l4vwKLBQb3/DaAq/vb92M66znAl3v7S5ug
+    Скрипти scripts/ssh_run.py і scripts/plink_interactive.py тепер беруть
+    це значення зі змінної середовища PLINK_HOSTKEY (fallback - ключ SW1).
+
+РЕЗУЛЬТАТ ТЕСТУ (ssh admin@172.16.2.11 з ноутбука, scripts/ssh_run.py):
+  [OK] логін -> одразу SW2# (enable НЕ потрібен)
+       show privilege   -> Current privilege level is 15
+       show users       -> * 1 vty 0  admin  idle  00:00:00  172.16.2.12
+                           (сесія саме з ноутбука; con0 - наша консольна)
+       show ip int brief Vlan99 -> Vlan99 172.16.2.11  up  up
+       show cdp neighbors -> core2.core2.local  Fas 1/0/48 <-> Gig 0/2
+                             (CISCO2921) - аплинк до core2 фізично є
+
+  [OK] show interfaces trunk:
+       Fa1/0/48  on  802.1q  trunking  native 1, allowed 3-5,99
+       Vlans in spanning tree forwarding state: 3-5,99
+  [OK] show interfaces Fa1/0/48 switchport:
+       Administrative Mode = trunk, Operational Mode = trunk
+       Administrative/Operational Encapsulation = dot1q
+       Trunking VLANs Enabled = 3-5,99, Native VLAN = 1
+  [OK] show spanning-tree interface Fa1/0/48:
+       VLAN0003 / VLAN0004 / VLAN0005 / VLAN0099 -> Desg FWD 19
+
+  Нотатка: під час першої верифікації (11.12.2026, до підключення аплинку)
+  Fa1/0/48 був "notconnect" / Operational Mode = down, і саме тому
+  show interfaces trunk був порожній. Після підключення кабелю до core2
+  порт піднявся - конфіг був правильним з самого початку.
+
+  Нотатка: Vlan99 protocol спершу був down (у VLAN 99 не було жодного
+  активного порту), після підключення ноутбука в Fa1/0/47 - up/up.
+
+ВИСНОВОК: SW2 повністю готовий. Конфіг застосовано, збережено (write memory),
+SSH працює зовні, trunk до core2 транспортить VLAN 3,4,5,99.
+
+Залишилось на майбутнє: прибрати тимчасову адресу 172.16.2.12/28 з ноутбука
+(зникне після перезавантаження) і повернути кабель Ethernet у SW1, якщо
+потрібен доступ до 172.16.1.11.

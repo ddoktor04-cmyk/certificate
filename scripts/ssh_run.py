@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
 # ssh_run.py <host> <user> <pass> <out-file> <cmd> [cmd...]
 # SSH-сесія через plink з обробкою пагінатора --More-- і terminal length 0.
-import subprocess, sys, time, threading
+import subprocess, sys, time, threading, os
 
 HOST, USER, PWD, OUT = sys.argv[1:5]
 CMDS = sys.argv[5:]
-HOSTKEY = 'SHA256:Wjm/TjK6/l4vwKLBQb3/DaAq/vb92M66znAl3v7S5ug'
+HOSTKEY = os.environ.get(
+    'PLINK_HOSTKEY',
+    'SHA256:Wjm/TjK6/l4vwKLBQb3/DaAq/vb92M66znAl3v7S5ug')
 PLINK = r'C:\Program Files\PuTTY\plink.exe'
 
 p = subprocess.Popen([PLINK, '-ssh', '-hostkey', HOSTKEY, '-pw', PWD,

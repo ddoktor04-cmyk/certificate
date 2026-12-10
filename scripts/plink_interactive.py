@@ -3,10 +3,11 @@
 # Керована інтерактивна сесія plink: [(зачекати, надіслати), ...], друкує все, що прийшло.
 # Використання: python plink_interactive.py 172.16.1.11 admin award 3 "enable" 3 "show run"
 # Аргументи парними: <пауза_сек> <рядок_або_-> ; "-" = нічого не слати, тільки читати.
-import subprocess, sys, time, threading
+import subprocess, sys, time, threading, os
 
 HOST, USER, PWD = sys.argv[1], sys.argv[2], sys.argv[3]
-HOSTKEY = 'SHA256:Wjm/TjK6/l4vwKLBQb3/DaAq/vb92M66znAl3v7S5ug'
+HOSTKEY = os.environ.get('PLINK_HOSTKEY',
+                         'SHA256:Wjm/TjK6/l4vwKLBQb3/DaAq/vb92M66znAl3v7S5ug')
 PLINK = r'C:\Program Files\PuTTY\plink.exe'
 
 args = sys.argv[4:]
