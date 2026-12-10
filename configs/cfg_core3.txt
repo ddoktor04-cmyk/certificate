@@ -11,7 +11,7 @@ Mgmt: 172.16.3.10/28 (subif GE0/2.99), DHCP/DNS/NTP/OSPF на пристрої.
 hostname core3
 !
 ip domain name core3.local
-username admin secret award
+username admin privilege 15 secret award
 !--- Ліцензія securityk9 (IPsec); на core3 вже виконано, для core2-4 потрібно
 license accept end user agreement
 license boot module c2900 technology-package securityk9

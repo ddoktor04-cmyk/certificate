@@ -347,3 +347,126 @@ SNMP, безпеку VTY/HTTP та виправити config-register і BOOT (�
 ================================================================================
 Кінець звіту. Деталі сесії: com3_boot.log
 ================================================================================
+
+================================================================================
+Повторне накладання конфігу через SSH + відновлення доступу (11.12.2026)
+================================================================================
+Симптом: захід по SSH (admin/award @ 172.16.1.11) давав лише рівень SW1>
+і команду enable супроводжувало повідомлення:
+
+    SW1>enable
+    % No password set
+    SW1>
+
+Причина (не збій, штатна поведінка Cisco IOS): якщо enable secret /
+enable password не задані, у privileged exec (#) по SSH/Telnet не пускають
+взагалі - тільки з консолі. Цитата з Cisco IOS XE User Security
+Configuration Guide, розділ Privileged EXEC Mode:
+
+    "If an enable password has not been set, privileged EXEC mode can be
+     accessed only by a local CLI session (terminal connected to the
+     console port)."
+    "If you attempt to access privileged EXEC mode ... over a remote
+     connection ... you will see the % No password set error message."
+
+Через це недоступні show run, show startup-config, configure terminal,
+more flash:config.text - усе на рівні 1 повертало % Invalid input detected.
+AAA не причетний: show aaa servers - порожній.
+
+Що було на пристрої (знімок до виправлення, рівень 1 + консоль):
+  - Fa1/0/1-46 і Gi1/0/1-4 -> VLAN 1 default (свій конфіг не було застосовано)
+  - Fa1/0/47 і Fa1/0/48 -> ОБИДВА access vlan 99 (48 мав бути trunk)
+  - сторонній VLAN 210 "PZ_Local" (у cfg_sw1.txt його немає)
+  - VLAN 3/4/5 відсутні
+  - SVI Vlan99 172.16.1.11/24 замість /28
+  - немає ip default-gateway, ntp server, ip ssh authentication-retries
+  - config.text у флеші 2497 Б, cfg_sw1.txt - 1707 Б (теж не наш)
+  - uptime 49 хв, "System returned to ROM by power-on"
+
+Крок 1. Відновлення консолі COM3
+  Пряме відкриття порту падало з PermissionError(13) / ERROR_GEN_FAILURE(31).
+  Обхід: спочатку  cmd /c mode COM3 baud=9600 parity=n data=8 stop=1 to=off
+  (він виставляє DTR/RTS ON), потім pyserial відкриває на 115200 і одразу
+  перекладає на 9600. Скрипт: scripts/con_run.py.
+
+Крок 2. Один раз через консоль - і SSH став самодостатнім
+    enable
+    configure terminal
+    username admin privilege 15 secret award
+    end
+    write memory
+  Після цього логін по SSH одразу дає SW1# (privilege 15), enable не
+  потрібен. Перевірено: show privilege -> Current privilege level is 15.
+  *** ВИСНОВОК: без privilege 15 будь-яке повторне накладання конфігу
+  знову "закриє" SSH (сядемо на > без можливості enable). Тому рядок
+  username admin privilege 15 secret award додано у cfg_sw1/sw2/sw3 та
+  cfg_core1-core4.txt. На Aruba SW4 це вже було.
+
+Крок 3. Накладання cfg_sw1.txt по SSH (scripts/ssh_run.py, terminal length 0)
+  Застосовано без помилок, крім однієї відмови:
+    switchport mode trunk
+      -> Command rejected: An interface whose trunk encapsulation is "Auto"
+         can not be configured to "trunk" mode.
+  Виправлено двома командами (спочатку інкапсуляція):
+    switchport trunk encapsulation dot1q
+    switchport mode trunk
+  Усі інші команди прийнято з першим же рядком (portfast попереджує
+  стандартним warning - це очікувано).
+
+Результат верифікації (show run знято 11.12.2026):
+  [OK] hostname SW1, ip domain-name sw1.local, RSA-ключі на місці (SSH 2.0)
+  [OK] username admin privilege 15 secret 5 $1$... (пароль award)
+  [OK] ip ssh version 2, time-out 60, authentication-retries 3
+       (show ip ssh: "Authentication retries: 3" - значення за замовчуванням,
+        тому в show run не виводиться)
+  [OK] VLAN 3 Data    -> Fa1/0/1-16   access + portfast
+  [OK] VLAN 4 Voice   -> Fa1/0/17-32  access + portfast + power inline auto
+  [OK] VLAN 5 ASU     -> Fa1/0/33-46  access + portfast
+  [OK] VLAN 99 MGMT   -> Fa1/0/47     access + portfast
+  [OK] VLAN 210 PZ_Local -> видалено (no vlan 210)
+  [OK] Fa1/0/48 -> trunk, dot1q, allowed 3-5,99, native vlan 1, no shut
+       show interfaces trunk: Fa1/0/48 on/802.1q/trunking, 3-5,99
+       show interfaces ... switchport: Admin=trunk Oper=trunk, dot1q
+       STP: VLAN0003/0004/0005/0099 -> Desg FWD
+  [OK] SVI Vlan99 -> 172.16.1.11 255.255.255.240 (/28), up/up
+  [OK] ip default-gateway 172.16.1.10
+  [OK] ntp server 172.16.1.10
+  [OK] line con 0 -> login local
+       line vty 0 4 і line vty 5 15 -> login local + transport input ssh
+       (IOS показує старий розбитий блок, але покрито усі 16 ліній;
+        функціонально еквівалентно line vty 0 15 з конфігу)
+  [OK] no ip http server / no ip http secure-server
+  [OK] write memory -> Building configuration... [OK]
+
+  PoE: show power inline -> Fa1/0/1-48 Admin=auto, бюджет 370.0 W,
+       Used 0.0 W (пристроїв не підключено). power inline auto - це
+       значення за замовчуванням, тому в show run не виводиться.
+
+  Мережа: ping 172.16.1.10 (core1) -> Success rate 100 percent (5/5),
+          min/avg/max = 1/2/9 ms  -- аплинк Fa1/0/48 <-> core1 GE0/2 живий.
+
+  NTP: show ntp status -> Clock is unsynchronized, stratum 16,
+       no reference clock. Налаштовано лише джерело (core1), а сам core1
+       ще не є NTP-сервером і має годинник 1993 р. -> SW1 поки не
+       синхронізується. show clock: *01:44 UTC Mon Mar 1 1993.
+
+Що НЕ збігається з cfg_sw1.txt (пояснення, не помилки):
+  - "interface range ..." у show run IOS розгортає в окремі interface-
+    блоки на кожен порт - самі range-команди running-config не показує.
+  - vlan 3/4/5/99 + name ... зберігаються у VLAN-базі (vlan.dat), а не в
+    running-config; наявність імен підтверджує show vlan brief.
+  - ip ssh authentication-retries 3, power inline auto - значення за
+    замовчуванням, IOS їх не друкує (підтверджено show ip ssh /
+    show power inline).
+  - crypto key generate rsa ... - команда, а не конфіг; ключі існують,
+    бо SSH працює.
+  - "switchport trunk allowed vlan 3-5,99" vs "3,4,5,99" - IOS
+    канонічно записує діапазоном, значення ті самі.
+  - порти Gi1/0/1-4 залишаються у VLAN 1 default - конфіг їх не чіпає.
+
+Інструменти цієї сесії (scripts/):
+  con_run.py  - консоль COM3 з обходом ERROR_GEN_FAILURE(31) + автологін
+  ssh_run.py  - SSH через plink з terminal length 0 та обробкою --More--
+  compare_cfg.py - звірка show run з цільовим конфігом (MISSING/EXTRA)
+
+Далі: SW4 (Aruba) - лишилось 2 команди, потім SW5, core5, core6.

@@ -6,7 +6,7 @@ hostname SW3
 !
 no ip http server
 no ip http secure-server
-username admin secret award
+username admin privilege 15 secret award
 ip domain name sw3.local
 crypto key generate rsa general-keys modulus 1024
 ip ssh version 2
