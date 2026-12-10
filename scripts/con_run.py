@@ -47,9 +47,14 @@ def send(s, line, idle=0.7, maxwait=25.0):
 def main():
     args = sys.argv[1:]
     user = pwd = None
-    if args and args[0] == '--login':
-        user, pwd = args[1], args[2]
-        args = args[3:]
+    outfile = None
+    while args and args[0] in ('--login', '--out'):
+        if args[0] == '--login':
+            user, pwd = args[1], args[2]
+            args = args[3:]
+        else:
+            outfile = args[1]
+            args = args[2:]
 
     s = open_port()
     time.sleep(0.3)
@@ -60,22 +65,34 @@ def main():
     if boot:
         print(boot, end='')
 
+    out = []
+
+    def emit(t):
+        print(t, end='')
+        out.append(t)
+
+    emit(boot)
+
     if user:
         buf = boot
         if 'Username' in buf or 'username' in buf:
             r = send(s, user, idle=1.0, maxwait=10.0)
-            print(r, end='')
+            emit(r)
             buf += r
         if 'Password' in buf or 'password' in buf:
             r = send(s, pwd, idle=1.0, maxwait=10.0)
-            print(r, end='')
+            emit(r)
             buf += r
 
     for c in args:
-        print(f'>>> {c}')
-        r = send(s, c)
-        print(r, end='')
+        emit(f'>>> {c}\n')
+        emit(send(s, c, idle=1.2, maxwait=45))
     s.close()
+
+    if outfile:
+        with open(outfile, 'w', encoding='utf-8') as f:
+            f.write(''.join(out))
+        print(f'[saved {outfile}]', file=sys.stderr)
 
 
 if __name__ == '__main__':

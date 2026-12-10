@@ -328,3 +328,106 @@ Config register         0xF                     0xF
 ================================================================================
 Кінець звіту. Деталі сесії: sw2_boot.log
 ================================================================================
+
+================================================================================
+Накладання конфігу на SW2 через консоль (11.12.2026)
+================================================================================
+Доступ: SW2 недоступний по мережі з ноутбука (172.16.2.11 не пінгається,
+маршрутів між офісами немає - GRE/OSPF ще не підняті, у ноутбука взагалі
+немає шлюзу в 172.16.0.0/16 через core1). Тому робота велась виключно
+через консоль COM3 (scripts/con_run.py). Кабель підключено користувачем.
+
+СТАН ДО (show running-config, знімок 11.12.2026):
+  - hostname SW2, ip domain-name sw2.local, SSH v2 - вже були
+  - username admin secret 5 $1$... БЕЗ privilege 15  -> SSH сів би на ">"
+    і enable дав би "% No password set" (та сама пастка, що й на SW1)
+  - SVI Vlan99 = 172.16.1.21 255.255.255.0   <- ВІДЧУЖА АДРЕСА (офіс 1!)
+    замість 172.16.2.11/28 (офіс 2)
+  - Fa1/0/1-46 + Gi1/0/1-4 -> VLAN 1 default
+  - Fa1/0/47 і Fa1/0/48 -> ОБИДВА access vlan 99 (48 мав бути trunk)
+  - VLAN 3/4/5 відсутні (лише 1, 99, 1002-1005; VLAN 210 тут НЕМАЄ)
+  - немає ip default-gateway, ntp server, ip ssh authentication-retries
+  - interface Vlan1 shutdown, ip subnet-zero
+  - конфіг частково збігається з cfg_sw1 (схоже, накатували чужий/старий
+    конфіг з іншого вузла)
+
+ЩО ЗАСТОСОВАНО (cfg_sw2.txt, через консоль, без жодної відмови):
+  enable / terminal length 0
+  vlan 3 Data, vlan 4 Voice, vlan 5 ASU, vlan 99 MGMT
+  Fa1/0/1-16  -> access vlan 3 + portfast
+  Fa1/0/17-32 -> access vlan 4 + portfast + power inline auto
+  Fa1/0/33-46 -> access vlan 5 + portfast
+  Fa1/0/47    -> access vlan 99 + portfast
+  Fa1/0/48    -> switchport trunk encapsulation dot1q
+                 switchport mode trunk
+                 switchport trunk allowed vlan 3,4,5,99
+                 switchport trunk native vlan 1
+                 no shutdown
+  interface Vlan99 -> ip address 172.16.2.11 255.255.255.240, no shutdown
+  ip default-gateway 172.16.2.10
+  ntp server 172.16.2.10
+  ip ssh authentication-retries 3
+  username admin privilege 15 secret award
+  line vty 0 15 -> login local, transport input ssh
+  end / write memory -> Building configuration... [OK]
+
+  Єдине повідомлення, не помилка: "% Command exited out of interface range
+  and its sub-modes." (IOS сповіщає про вихід з контексту interface range).
+  Команду "crypto key generate rsa" НЕ виконував - ключі вже є
+  (show ip ssh: "SSH Enabled - version 2.0"), повторна генерація змінила
+  б fingerprint host key.
+
+  Робота "switchport trunk encapsulation dot1q" перед "switchport mode
+  trunk" - обов'язкова на 3750 (на SW1 перша спроба була відхилена:
+  "An interface whose trunk encapsulation is Auto can not be configured
+  to trunk mode"). Тут одразу з першої спроби.
+
+ВЕРИФІКАЦІЯ (show run / show vlan brief / show interfaces status /
+show interfaces ... switchport / show power inline):
+  [OK] hostname SW2
+  [OK] username admin privilege 15 secret 5 $1$... (пароль award)
+  [OK] ip domain-name sw2.local, ip ssh version 2, time-out 60
+  [OK] VLAN 3 Data  -> Fa1/0/1-16   (show interfaces status: VLAN=3)
+  [OK] VLAN 4 Voice -> Fa1/0/17-32  (VLAN=4)
+  [OK] VLAN 5 ASU   -> Fa1/0/33-46  (VLAN=5)
+  [OK] VLAN 99 MGMT -> Fa1/0/47
+  [OK] SVI Vlan99   -> 172.16.2.11 255.255.255.240
+       (show ip int brief: Vlan99 172.16.2.11 Status=up Protocol=down -
+        protocol down очікувано: у VLAN 99 немає жодного порту зі
+        з'єднанням, кабелів не підключено)
+  [OK] ip default-gateway 172.16.2.10
+  [OK] ntp server 172.16.2.10
+  [OK] line con 0 -> login local; line vty 0 4 / 5 15 -> login local +
+       transport input ssh (покрито усі 16 ліній, еквівалентно vty 0 15)
+  [OK] Fa1/0/48: Administrative Mode = trunk, Operational Mode = down,
+       Encapsulation = dot1q, Trunking VLANs Enabled = 3-5,99,
+       Native VLAN = 1.  Operational down = кабель не вставлено;
+       show interfaces trunk порожній саме тому (порт не піднявся),
+       а не через незастосований конфіг.
+  [OK] show power inline: усі 48 портів Admin = auto, бюджет 370.0 W.
+       "power inline auto" у show run не друкується - це значення за
+       замовчуванням (підтверджено show power inline, Fa1/0/17-32 = auto).
+  [OK] write memory -> [OK]
+
+Що НЕ збігається з cfg_sw1.txt / виглядає дивно (пояснення):
+  - show vlan brief показує Fa1/0/48 у VLAN 99: на порту лишилось
+    "switchport access vlan 99" зі старого конфігу. Неактивно, бо
+    Administrative Mode = trunk; після появи кабелю і переходу в trunking
+    порт зі списку VLAN 99 зникне (на SW1 так і сталося).
+  - interface Vlan1 administratively down - у cfg_sw2.txt його немає,
+    лишився зі старого конфігу. VLAN 1 не використовується.
+  - ip subnet-zero, spanning-tree etherchannel guard misconfig,
+    control-plane - службові рядки IOS, у cfg_sw2.txt їх немає.
+
+ОБМЕЖЕННЯ:
+  - SSH на SW2 перевірити НЕМОЖЛИВО: 172.16.2.11 недоступний з ноутбука
+    (немає маршруту). Готовність підтверджено складом running-config
+    (username admin privilege 15) + досвідом на SW1, де після цієї ж
+    команди SSH одразу дав SW1#.
+  - PoE на SW2 апаратно несправне (POST: inline power controller write
+    failure) - див. cfg_sw2.txt. Команда power inline auto застосована
+    для повноти, живлення телефонів не буде.
+  - Порти 1-46 і 47/48 без кабелів -> VLAN-и перевірено конфігом та
+    show interfaces status, end-to-end трафіком не тестувалося.
+
+Далі: SW4 (Aruba) - лишилось 2 команди, потім SW5, core5, core6.
