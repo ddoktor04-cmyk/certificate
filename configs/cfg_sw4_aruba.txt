@@ -1,40 +1,58 @@
 ================================================================================
 cfg_sw4_aruba.txt -- Aruba 2530-24G "SW4" (офіс 4), ArubaOS-Switch (ProVision)
 Mgmt: 172.16.4.11/28 (SVI vlan99), шлюз 172.16.4.10 (core4)
-Накладання: copy-paste у консоль, потім write memory.
-Примітка: синтаксис ArubaOS-Switch; якщо команда не розпізнається --
-перевірити у документації версії ПЗ (show run / show version).
+Накладання: com_apply.py БЕЗ --cfg (команда "configure" є у самому файлі).
+Примітка (досвід 09.12.2026): на ревізії YA.16.05 команди hostname/vlan
+НЕ працюють на рівні manager exec -- потрібен спочатку контекст configure
+(promp t HP-2530-24G(config)#). Відступи прибрано.
+Примітка (досвід 11.12.2026): команди НЕ мають префікса "ip"/"username":
+  * вимкнення telnet  -> "no telnet-server"  (НЕ "no ip telnet server")
+  * юзер manager      -> "password manager user-name admin plaintext award"
+                         (НЕ "username admin password ... privilege 15";
+                          еквівалент Cisco "username ... privilege 15 secret")
+  * show-команди: "show ip ssh" (стан SSH-сервера), "show ip" (шлюз/VLAN-и),
+    "show telnet" (сесії), "show password" (політика паролів).
+    НЕМАЄ: "show users", "show privilege", "show ip telnet".
+  * "?" не приймається як токен у рядку ("Invalid input: ?") -- допомагає
+    лише самостійний "?" на порожньому рядку (список команд контексту).
+  * "show running-config" потребує "no page" (пагінатор "-- MORE --").
+  * після входу в SSH-клієнт на пристрої банер "Press any key to continue"
+    з'їдає наступний токен -- треба додатковий токен-заповнювач.
+  * старий залишок: snmp-server community "public" unrestricted (write!),
+    vlan 1 ip address dhcp-bootp, management-vlan 10 + vlan 10 -- прибрано.
 ================================================================================
+configure
 hostname "SW4"
 vlan 1
-   name "default"
-   untagged 24
-   exit
+name "default"
+untagged 24
+exit
 vlan 3
-   name "Data"
-   untagged 1-2
-   tagged 24
-   exit
+name "Data"
+untagged 1-2
+tagged 24
+exit
 vlan 4
-   name "Voice"
-   untagged 3-4
-   tagged 24
-   exit
+name "Voice"
+untagged 3-4
+tagged 24
+exit
 vlan 5
-   name "ASU"
-   untagged 5-6
-   tagged 24
-   exit
+name "ASU"
+untagged 5-6
+tagged 24
+exit
 vlan 99
-   name "MGMT"
-   untagged 23
-   tagged 24
-   ip address 172.16.4.11/28
-   exit
+name "MGMT"
+untagged 23
+tagged 24
+ip address 172.16.4.11/28
+exit
 ip default-gateway 172.16.4.10
 ip ssh
-no ip telnet server
-username admin password award privilege 15
+no telnet-server
+password manager user-name admin plaintext award
+no snmp-server community "public"
 ntp server 172.16.4.10
 exit
 write memory

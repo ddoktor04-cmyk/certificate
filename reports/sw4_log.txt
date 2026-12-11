@@ -1,0 +1,117 @@
+
+================================================================================
+SW4 (Aruba 2530-24G, J9776A, ArubaOS-Switch YA.16.05.0008) -- офіс 4
+Mgmt: 172.16.4.11/28 (SVI vlan99), шлюз 172.16.4.10 (core4)
+Робота 11.12.2026 через консоль COM3 (scripts/con_run.py), облікові дані admin/award.
+================================================================================
+
+ДОСТУП
+  172.16.4.11 з ноутбука НЕ пінгається (маршрутів між офісами нема:
+  GRE/OSPF ще не підняті) -- тому тільки консоль.
+  Консоль: команда "page" вимикає пагінатор, далі -- звичайні show.
+
+СТАН ДО (show running-config, знімок 11.12.2026)
+  Було правильно (не чіпав):
+    hostname "SW4"
+    ntp server 172.16.4.10
+    ip default-gateway 172.16.4.10
+    vlan 3 Data  untagged 1-2,  tagged 24
+    vlan 4 Voice untagged 3-4,  tagged 24
+    vlan 5 ASU   untagged 5-6,  tagged 24
+    vlan 99 MGMT untagged 23,   tagged 24, ip 172.16.4.11 255.255.255.240
+    vlan 1 default: no untagged 1-6,23 / untagged 7-22,24-28 (порт 24 --
+      він же trunk, залишено як є: native vlan 1 на стороні Cisco)
+  Було зайве / небезпечне:
+    snmp-server community "public" unrestricted   <- WRITE-доступ без пароля!
+    vlan 1 ip address dhcp-bootp                  <- vlan1 міг отримати адресу
+    vlan 10 "vlan10" tagged 25-28 + management-vlan 10  <- VLAN немає в плані
+  Було відсутнє:
+    telnet-server: БУЛО УВІМКНЕНО (дефолт), вимкнення не було
+    username/manager-юзер: НЕ БУЛО (пароль manager взагалі не заданий)
+    ip ssh: не заданий явно
+
+ЩО ЗАСТОСОВАНО (cfg_sw4_aruba.txt, усі команди прийнято без відмови)
+  configure
+  password manager user-name admin plaintext award
+      -> повідомлення IOS: "DHCP-based image file download from a TFTP server
+         is disabled when an operator or manager password is set" + аналогічні
+         для ACS URL / config file / TFTP server. Це НЕ помилки -- просто
+         мережеве завантаження конфігу вимкнено (краще для безпеки).
+  ip ssh
+  no telnet-server
+  no management-vlan 10
+  no vlan 10
+  no snmp-server community "public"
+  vlan 1 -> no ip address
+  exit / write memory -> [OK]
+
+СИНТАКСИС (важливо для інших Aruba -- див. cfg_sw4_aruba.txt)
+  * НЕ існує "username ... privilege 15" і "no ip telnet server".
+    Правильно:  password manager user-name admin plaintext award
+                no telnet-server
+  * show-команди, які Є:  show ip ssh, show ip, show telnet, show password,
+    show interfaces brief, show vlan, show running-config.
+    Якіх НЕМА (Invalid input): show users, show privilege, show ip telnet,
+    show tcp, show crypto.
+  * "?" як токен у рядку не працює ("Invalid input: ?"); допомагає лише
+    самостійний "?" на порожньому рядку -- виводить список команд контексту.
+  * "show running-config" без "no page" зупиняється на "-- MORE --".
+  * консоль за замовчуванням на рівні operator (SW4>): "enable" потім
+    питає Username/Password -> admin/award -> SW4#.
+
+ВЕРИФІКАЦІЯ
+  [OK] show running-config:
+       hostname "SW4"
+       ntp server 172.16.4.10
+       no telnet-server
+       ip default-gateway 172.16.4.10
+       БЕЗ snmp-server community, БЕЗ vlan 10, БЕЗ management-vlan 10
+       vlan 1  no ip address
+       vlan 3 Data  untagged 1-2  tagged 24
+       vlan 4 Voice untagged 3-4  tagged 24
+       vlan 5 ASU   untagged 5-6  tagged 24
+       vlan 99 MGMT untagged 23   tagged 24  ip 172.16.4.11 255.255.255.240
+       password manager   (юзер admin/award задано; у show run plaintext
+                           не друкується -- include-credentials вимкнено)
+  [OK] show ip:
+       Default Gateway : 172.16.4.10
+       MGMT | Manual 172.16.4.11 255.255.255.240
+       Data/Voice/ASU | Disabled (без IP -- правильно, тільки L2)
+  [OK] show vlan:  1 default, 3 Data, 4 Voice, 5 ASU, 99 MGMT
+       Management VLAN: (порожньо -- management-vlan 10 прибрано)
+  [OK] show interfaces brief:
+       порт 24 (trunk до core4)  Enabled / Up / 1000FDx
+       порти 1-23, 25-28 -- Down (кабелів немає, очікувано)
+  [OK] write memory -> [OK]
+
+ТЕСТ SSH (self-test з самого пристрою через консоль, як на SW2)
+  show ip ssh:
+       SSH Enabled : Yes     TCP Port : 22   Timeout : 120 s
+       Host Key : RSA 2048
+       Ciphers : aes256-ctr/cbc, aes192-*, aes128-*, 3des-cbc
+       MACs : hmac-sha1-96, hmac-md5, hmac-sha1, hmac-md5-96
+       Ses 1 console | Ses 2 ssh 172.16.4.11:56487   <- наш test-сеанс
+  ssh admin@172.16.4.11  ->  "RSA key fingerprint is
+       d1:fb:e0:6d:98:36:43:97:65:0e:46:a4:93:e4:e5:80"  (MD5-формат Aruba)
+       -> привітання "HP J9776A 2530-24G Switch / Software revision
+       YA.16.05.0008" -> "Your previous successful login (as manager)..."
+       -> SW4#   ПІДТВЕРДЖЕНО: логін admin/award дає рівень manager.
+  Telnet: "telnet 172.16.4.11" -> "Telnet failed: Can't send after
+       socket shutdown"  == telnet-сервер вимкнено, з'єднання не приймається.
+
+Що НЕ перевірено / обмеження
+  - SSH з ноутбука end-to-end: 172.16.4.11 недосяжний (немає маршруту з
+    172.16.2.0/28, де зараз ноутбук). Тест здійснено self-підключенням
+    пристрою до власної адреси -- сервер, автентифікація і рівень manager
+    підтверджені; для зовнішнього тесту треба переставити кабель ноутбука
+    у порт 23 SW4 (VLAN 99) і поставити 172.16.4.12/28.
+  - Порти 1-23 без кабелів -> VLAN-и перевірено конфігом і show interfaces
+    brief, end-to-end трафіком не тестувалося.
+  - NTP: server 172.16.4.10 задано, але core4 ще не має "ntp master" ->
+    синхронізації не буде до налаштування NTP на core4 (спільне завдання).
+  - SSH-хост-ключ Aruba відмінний від Cisco (MD5-фінгерпрінт вище);
+    scripts/ssh_run.py (plink) для SW4 не застосовувався -- при потребі
+    треба отримати SHA256-fingerprint аналогічно процедурі для SW2
+    (див. reports/sw2_log.txt, розділ "Як отримати host key").
+
+Далі: SW5 (MikroTik CRS112), core5, core6 (MikroTik) -- накладання .rsc.
